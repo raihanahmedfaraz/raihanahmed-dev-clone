@@ -5,12 +5,20 @@
 export HOME=/home/u737823270
 SITE=$HOME/domains/capable-olive-cassowary-35.hostingersite.com/public_html
 LOG=$SITE/_sync-log.txt
-[ -e $HOME/site-sync.done ] && exit 0
-touch $HOME/site-sync.done
+[ -e $HOME/site-sync2.done ] && exit 0
+touch $HOME/site-sync2.done
 exec > "$LOG" 2>&1
 set -x
 date -u; id; command -v wget python3 git ssh; python3 -V
-export GIT_SSH_COMMAND="ssh -o StrictHostKeyChecking=accept-new"
+ls -la $HOME/.ssh
+KEYS=""
+for k in $HOME/.ssh/*; do
+  case "$k" in *.pub|*known_hosts*|*config*|*authorized_keys*) continue;; esac
+  head -c 40 "$k" 2>/dev/null | grep -q "PRIVATE KEY" && KEYS="$KEYS -i $k"
+done
+echo "keys:$KEYS"
+export GIT_SSH_COMMAND="ssh -o StrictHostKeyChecking=accept-new -o IdentitiesOnly=yes$KEYS"
+ssh -o StrictHostKeyChecking=accept-new -o IdentitiesOnly=yes $KEYS -T git@github.com
 rm -rf $HOME/site-sync-work
 git clone --depth 1 git@github.com:raihanahmedfaraz/raihanahmed-dev-clone.git $HOME/site-sync-work || exit 1
 bash $HOME/site-sync-work/tools/sync.sh || exit 1
