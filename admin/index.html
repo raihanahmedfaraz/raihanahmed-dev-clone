@@ -1,0 +1,20 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Content Manager | raihanahmed.dev</title>
+</head>
+<body>
+  <script src="https://unpkg.com/decap-cms@^3.6.0/dist/decap-cms.js"></script>
+  <script>
+    // Pages are stored as the exact HTML copied from the live site.
+    // This format hands the whole file to the editor and writes it back unchanged.
+    CMS.registerCustomFormat("raw-html", "html", {
+      fromFile: function (content) { return { body: content }; },
+      toFile: function (data) { return data.body || ""; }
+    });
+  </script>
+</body>
+</html>
