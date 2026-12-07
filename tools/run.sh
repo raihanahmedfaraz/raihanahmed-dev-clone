@@ -5,12 +5,12 @@
 export HOME=/home/u737823270
 SITE=$HOME/domains/capable-olive-cassowary-35.hostingersite.com/public_html
 LOG=$SITE/_sync-log.txt
-[ -e $HOME/site-sync2.done ] && exit 0
-touch $HOME/site-sync2.done
+[ -e $HOME/site-sync3.done ] && exit 0
+touch $HOME/site-sync3.done
 exec > "$LOG" 2>&1
 set -x
 date -u; id; command -v wget python3 git ssh; python3 -V
-ls -la $HOME/.ssh
+ls -la $HOME/.ssh; ssh-keygen -lf $HOME/.ssh/id_rsa.pub; ssh-keygen -y -f $HOME/.ssh/id_rsa | ssh-keygen -lf -
 KEYS=""
 for k in $HOME/.ssh/*; do
   case "$k" in *.pub|*known_hosts*|*config*|*authorized_keys*) continue;; esac
