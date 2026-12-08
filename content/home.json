@@ -3,38 +3,39 @@
   "seo_description": "I help businesses grow with high-converting websites, SEO, marketing, and automations powered by design, data, and development.",
   "nav": [
     {
-      "label": "About",
-      "href": "#about"
+      "label": "Process",
+      "href": "#process"
     },
     {
-      "label": "Roles",
-      "href": "#roles"
+      "label": "Growth",
+      "href": "#growth"
+    },
+    {
+      "label": "AI",
+      "href": "#ai"
     },
     {
       "label": "Work",
       "href": "#work"
     },
     {
-      "label": "Startups",
-      "href": "#startups"
+      "label": "Play",
+      "href": "#play"
     },
     {
-      "label": "Writing",
-      "href": "#writing"
-    },
-    {
-      "label": "Mentorship",
-      "href": "/mentorship/"
+      "label": "Contact",
+      "href": "#contact"
     }
   ],
-  "contact_cta": {
-    "label": "Say hello",
-    "href": "/contact/"
+  "header_cta": {
+    "text": "Open for new projects",
+    "button_label": "Say hi",
+    "button_href": "/contact/"
   },
   "hero": {
     "line1": "I build websites,",
     "line2": "grow brands & automate busywork.",
-    "sub": "Entrepreneur, full stack developer & sales strategist. Still hands-on.",
+    "sub": "Entrepreneur, full stack developer & sales strategist in Dhaka. Still hands-on.",
     "portrait": "/wp-content/uploads/2026/05/rai-e1779136927676-768x881.png",
     "note": "Raihan Ahmed, if we're being formal",
     "bubble": "Hi, I'm Raihan",
@@ -43,138 +44,266 @@
       "SEO",
       "<div>",
       "Next.js",
-      "CTR +38%",
+      "CTR ↗",
       "FlutterFlow",
       "Strapi",
       "PHP",
       "workflow()",
-      "ROAS 4.2x",
+      "ROAS",
       "Laravel",
       "git push",
       "Sanity",
       "Firebase",
+      "200 OK",
+      "Tailwind",
+      "utm_source",
       "API",
-      "Tailwind"
-    ]
+      "Shopify",
+      "→ webhook"
+    ],
+    "after1": "That's me.",
+    "after2": "Here's how I work."
   },
-  "about": {
-    "kicker": "Nice to meet you",
-    "title1": "That's me.",
-    "title2": "Here's what I do.",
+  "intro": {
+    "lead": [
+      {
+        "text": "I run",
+        "logo": ""
+      },
+      {
+        "text": "Pelstack",
+        "logo": "/wp-content/uploads/2026/05/1-1.webp"
+      },
+      {
+        "text": "and build for brands like",
+        "logo": ""
+      },
+      {
+        "text": "Enabloo",
+        "logo": "/wp-content/uploads/2024/11/ENABLOO-by-Raihan-Ahmed.png"
+      },
+      {
+        "text": "&",
+        "logo": ""
+      },
+      {
+        "text": "Tonal",
+        "logo": "/wp-content/uploads/2024/11/Tonal-by-Raihan-Ahmed.png"
+      },
+      {
+        "text": ".",
+        "logo": ""
+      }
+    ],
     "lines": [
-      "I'm Raihan, a digital entrepreneur and full stack developer.",
-      "I automate workflows with n8n, ship cross-platform apps in FlutterFlow,",
-      "and build on headless CMS platforms like Strapi and Sanity.",
-      "I help businesses and startups scale fast",
-      "with custom workflows, blazing-fast websites, SEO and automation,",
-      "built around results, not just code."
+      {
+        "pre": "I",
+        "pill": "plan",
+        "post": "ideas into startups,",
+        "color": "blue"
+      },
+      {
+        "pre": "",
+        "pill": "build",
+        "post": "fast websites & apps,",
+        "color": "pink"
+      },
+      {
+        "pre": "and",
+        "pill": "grow",
+        "post": "them with SEO & ads,",
+        "color": "green"
+      },
+      {
+        "pre": "while",
+        "pill": "n8n",
+        "post": "does the busywork.",
+        "color": "orange"
+      }
     ]
   },
-  "roles": {
+  "process": {
     "title1": "Three hats,",
     "title2": "one job: growth that lasts.",
-    "items": [
+    "icon": "/wp-content/uploads/2024/11/Untitled-design-2.png",
+    "window_title": "Raihan · how a project moves",
+    "steps": [
       {
-        "name": "Entrepreneur",
-        "icon": "spark",
-        "summary": "I turn ideas into scalable impact by blending business strategy, innovation, and execution.",
-        "groups": [
+        "name": "Plan",
+        "kind": "notes",
+        "caption_title": "Entrepreneur.",
+        "caption": "I turn ideas into scalable impact by blending business strategy, innovation, and execution.",
+        "cards": [
           {
-            "label": "Things I enjoy",
-            "items": [
-              "Ideation & innovation",
-              "Startup planning",
-              "Mentoring & leadership"
-            ]
+            "label": "Founder",
+            "text": "I have an idea. Is it a business?"
           },
           {
-            "label": "People I've helped",
-            "items": [
-              "Founders & freelancers",
-              "Small businesses & startups",
-              "Students & agencies"
-            ]
+            "label": "Startup",
+            "text": "We need an MVP before the next pitch."
+          },
+          {
+            "label": "Student",
+            "text": "How do I start freelancing?"
+          },
+          {
+            "label": "Agency",
+            "text": "Can you take overflow work?"
+          },
+          {
+            "label": "Small business",
+            "text": "Our site doesn't bring leads."
+          },
+          {
+            "label": "Freelancer",
+            "text": "I need a plan, not just tasks."
           }
         ]
       },
       {
-        "name": "Full Stack Developer",
-        "icon": "code",
-        "summary": "I design and develop fast, functional, and scalable websites and apps from front to back.",
-        "groups": [
+        "name": "Build",
+        "kind": "code",
+        "caption_title": "Full stack developer.",
+        "caption": "I design and develop fast, functional, and scalable websites and apps from front to back.",
+        "cards": [
           {
             "label": "Languages",
-            "items": [
-              "Python",
-              "PHP",
-              "C",
-              "JS",
-              "Java",
-              "Ruby",
-              "Kotlin"
-            ]
+            "text": "Python, PHP, C, JS, Java, Ruby, Kotlin"
           },
           {
             "label": "Tools & platforms",
-            "items": [
-              "WordPress",
-              "Elementor",
-              "Crocoblock",
-              "Shopify",
-              "Wix",
-              "FlutterFlow",
-              "Firebase",
-              "Next.js",
-              "Laravel",
-              "Strapi",
-              "Sanity",
-              "Tailwind CSS",
-              "Netlify",
-              "GitHub"
-            ]
+            "text": "WordPress, Elementor, Crocoblock, Shopify, Wix, FlutterFlow, Firebase, Next.js, Laravel, Strapi, Sanity, Tailwind CSS, Netlify, GitHub"
           },
           {
             "label": "What I build",
-            "items": [
-              "Websites & e-commerce",
-              "Mobile & web apps",
-              "Headless CMS platforms"
-            ]
+            "text": "Websites & e-commerce, mobile & web apps, headless CMS platforms"
           }
         ]
       },
       {
-        "name": "Growth Strategist",
-        "icon": "chart",
-        "summary": "I help businesses grow through digital marketing, sales automation, and smart systems.",
-        "groups": [
+        "name": "Grow",
+        "kind": "growth",
+        "caption_title": "Growth strategist.",
+        "caption": "I help businesses grow through digital marketing, sales automation, and smart systems.",
+        "cards": [
           {
             "label": "Expertise",
-            "items": [
-              "Lead generation & funnels",
-              "Email & CRM automation",
-              "SEO: on-page, off-page, technical",
-              "Google Ads, Meta Ads, PPC",
-              "n8n & API workflows"
-            ]
+            "text": "Lead generation & funnels, email & CRM automation, SEO (on-page, off-page & technical), Google Ads, Meta Ads, PPC, n8n & API workflows"
           },
           {
             "label": "Perfect for",
-            "items": [
-              "Coaches",
-              "Agencies",
-              "SaaS",
-              "Product launches",
-              "Teams that want growth with less manual work"
-            ]
+            "text": "Coaches, agencies, SaaS, product launches, teams that want growth with less manual work"
           }
         ]
       }
     ]
   },
+  "growth": {
+    "title1": "Growth,",
+    "title2": "start to finish.",
+    "text": "I work on the whole path, from the first search to the repeat customer. Every stage gets one job, and the site, the ads and the automations each do theirs.",
+    "stages": [
+      {
+        "label": "Find",
+        "q": "Can people find you?"
+      },
+      {
+        "label": "Visit",
+        "q": "Does the page load fast?"
+      },
+      {
+        "label": "Trust",
+        "q": "Do they believe you?"
+      },
+      {
+        "label": "Convert",
+        "q": "Is it easy to say yes?"
+      },
+      {
+        "label": "Follow up",
+        "q": "Does anyone reply?"
+      },
+      {
+        "label": "Return",
+        "q": "Do they come back?"
+      }
+    ],
+    "tiles": [
+      {
+        "title": "Get found",
+        "text": "SEO on-page, off-page and technical, so the right people land on you.",
+        "art": "search"
+      },
+      {
+        "title": "Buy reach",
+        "text": "Google Ads, Meta Ads and PPC campaigns that are built to convert, not just to spend.",
+        "art": "ads"
+      },
+      {
+        "title": "Capture leads",
+        "text": "Funnels and landing pages that turn visitors into conversations.",
+        "art": "funnel"
+      },
+      {
+        "title": "Never drop one",
+        "text": "Email and CRM automation that follows up while you sleep.",
+        "art": "mail"
+      }
+    ]
+  },
+  "ai": {
+    "title1": "Automation is my new toolkit.",
+    "title2": "The judgment is still mine.",
+    "text": "I build n8n workflows and AI agents that take repetitive work off a team's plate: security checks, reports, alerts and digests. Each one has clear inputs, clear outputs and a human in the loop where it matters.",
+    "items": [
+      {
+        "title": "AWS key compromise response",
+        "text": "Secure web form with auth, Slack-based approval, instant key deactivation, credential invalidation, policy analysis, AI-powered reports, real-time notifications, and full audit trails for fast, compliant response.",
+        "image": "/wp-content/uploads/2025/09/n8n2.png",
+        "link": "/project-planner/",
+        "link_label": "Plan a project"
+      },
+      {
+        "title": "Security news digest",
+        "text": "An AI assistant workflow that fetches the latest Security, Privacy & Compliance news from RSS feeds, summarizes key insights, removes duplicates, organizes by category, and sends polished HTML digests via Gmail. Fully customizable.",
+        "image": "/wp-content/uploads/2025/09/n8n.png",
+        "link": "/project-planner/",
+        "link_label": "Plan a project"
+      },
+      {
+        "title": "Exposed AWS key scanner",
+        "text": "Continuously scans GitHub repos for exposed AWS IAM keys, detects compromised keys, sends Slack alerts with remediation steps, generates detailed security reports, and supports interactive Slack buttons for rapid response and key disabling.",
+        "image": "/wp-content/uploads/2025/09/n8n3.png",
+        "link": "/project-planner/",
+        "link_label": "Plan a project"
+      },
+      {
+        "title": "WebSecScan",
+        "text": "AI-powered website security auditor. Uses OpenAI agents to detect vulnerabilities, misconfigurations, and header issues. Generates detailed HTML security reports with grades, recommendations, and remediation guidance, delivered via Gmail.",
+        "image": "/wp-content/uploads/2025/09/n8n4.png",
+        "link": "/project-planner/",
+        "link_label": "Plan a project"
+      },
+      {
+        "title": "AI Scam Detector",
+        "text": "Submit a URL and 4 GPT-4o agents analyze domain, search results, pricing, and content. A fifth agent aggregates findings, scores scam likelihood 1–10, and delivers a clear, structured report.",
+        "image": "/wp-content/uploads/2025/09/n8n5.png",
+        "link": "/project-planner/",
+        "link_label": "Plan a project"
+      },
+      {
+        "title": "AI JavaScript Scanner",
+        "text": "Enter a URL and the workflow uses Puppeteer to extract JS links, filters relevant ones, and an AI agent scans for API keys, emails, and PII. Generates a Gmail report for developers and ethical hackers.",
+        "image": "/wp-content/uploads/2025/09/n8n6.png",
+        "link": "/project-planner/",
+        "link_label": "Plan a project"
+      }
+    ]
+  },
   "work": {
     "title1": "Selected work.",
-    "title2": "A few things I've shipped.",
+    "title2": "",
+    "text": "Websites, apps, campaigns and SEO I've shipped for clients around the world.",
     "more_label": "See more on Behance",
     "more_href": "https://www.behance.net/raihanahmedfaraz",
     "categories": [
@@ -220,53 +349,6 @@
             "title": "YMCA",
             "text": "Together we work to ensure that everyone, regardless of ability, age, cultural background, ethnicity, faith, gender, gender identity, ideology, income, national origin, race or sexual orientation has the opportunity to reach their full potential with dignity.",
             "image": "/wp-content/uploads/2024/11/347_1x_shots_so.png",
-            "link": "/project-planner/",
-            "link_label": "Plan a project"
-          }
-        ]
-      },
-      {
-        "name": "AI agents",
-        "items": [
-          {
-            "title": "AWS key compromise response",
-            "text": "Secure web form with auth, Slack-based approval, instant key deactivation, credential invalidation, policy analysis, AI-powered reports, real-time notifications, and full audit trails for fast, compliant response.",
-            "image": "/wp-content/uploads/2025/09/n8n2.png",
-            "link": "/project-planner/",
-            "link_label": "Plan a project"
-          },
-          {
-            "title": "Security news digest",
-            "text": "An AI assistant workflow that fetches the latest Security, Privacy & Compliance news from RSS feeds, summarizes key insights, removes duplicates, organizes by category, and sends polished HTML digests via Gmail. Fully customizable.",
-            "image": "/wp-content/uploads/2025/09/n8n.png",
-            "link": "/project-planner/",
-            "link_label": "Plan a project"
-          },
-          {
-            "title": "Exposed AWS key scanner",
-            "text": "Continuously scans GitHub repos for exposed AWS IAM keys, detects compromised keys, sends Slack alerts with remediation steps, generates detailed security reports, and supports interactive Slack buttons for rapid response and key disabling.",
-            "image": "/wp-content/uploads/2025/09/n8n3.png",
-            "link": "/project-planner/",
-            "link_label": "Plan a project"
-          },
-          {
-            "title": "WebSecScan",
-            "text": "AI-powered website security auditor. Uses OpenAI agents to detect vulnerabilities, misconfigurations, and header issues. Generates detailed HTML security reports with grades, recommendations, and remediation guidance, delivered via Gmail.",
-            "image": "/wp-content/uploads/2025/09/n8n4.png",
-            "link": "/project-planner/",
-            "link_label": "Plan a project"
-          },
-          {
-            "title": "AI Scam Detector",
-            "text": "Submit a URL and 4 GPT-4o agents analyze domain, search results, pricing, and content. A fifth agent aggregates findings, scores scam likelihood 1–10, and delivers a clear, structured report.",
-            "image": "/wp-content/uploads/2025/09/n8n5.png",
-            "link": "/project-planner/",
-            "link_label": "Plan a project"
-          },
-          {
-            "title": "AI JavaScript Scanner",
-            "text": "Enter a URL and the workflow uses Puppeteer to extract JS links, filters relevant ones, and an AI agent scans for API keys, emails, and PII. Generates a Gmail report for developers and ethical hackers.",
-            "image": "/wp-content/uploads/2025/09/n8n6.png",
             "link": "/project-planner/",
             "link_label": "Plan a project"
           }
@@ -460,6 +542,41 @@
           }
         ]
       }
+    ],
+    "clients_title": "Proud to have worked with",
+    "clients": [
+      {
+        "name": "Enabloo",
+        "image": "/wp-content/uploads/2024/11/ENABLOO-by-Raihan-Ahmed.png"
+      },
+      {
+        "name": "Erita",
+        "image": "/wp-content/uploads/2024/11/ERITA-by-Raihan-Ahmed.png"
+      },
+      {
+        "name": "be beau",
+        "image": "/wp-content/uploads/2024/11/be-beau-by-Raihan-Ahmed.png"
+      },
+      {
+        "name": "Tonal",
+        "image": "/wp-content/uploads/2024/11/Tonal-by-Raihan-Ahmed.png"
+      },
+      {
+        "name": "taz blogs",
+        "image": "/wp-content/uploads/2024/11/taz-blogs-by-Raihan-Ahmed-1.png"
+      },
+      {
+        "name": "fastaction",
+        "image": "/wp-content/uploads/2024/11/fastaction-by-Raihan-Ahmed.png"
+      },
+      {
+        "name": "Holzweiler",
+        "image": "/wp-content/uploads/2024/11/Holzweiler-by-Raihan-Ahmed.png"
+      },
+      {
+        "name": "GenixCell",
+        "image": "/wp-content/uploads/2025/10/GenixCell.png"
+      }
     ]
   },
   "startups": {
@@ -511,48 +628,12 @@
       }
     ]
   },
-  "clients": {
-    "title": "Proud to have worked with",
-    "logos": [
-      {
-        "name": "Enabloo",
-        "image": "/wp-content/uploads/2024/11/ENABLOO-by-Raihan-Ahmed.png"
-      },
-      {
-        "name": "Erita",
-        "image": "/wp-content/uploads/2024/11/ERITA-by-Raihan-Ahmed.png"
-      },
-      {
-        "name": "be beau",
-        "image": "/wp-content/uploads/2024/11/be-beau-by-Raihan-Ahmed.png"
-      },
-      {
-        "name": "Tonal",
-        "image": "/wp-content/uploads/2024/11/Tonal-by-Raihan-Ahmed.png"
-      },
-      {
-        "name": "taz blogs",
-        "image": "/wp-content/uploads/2024/11/taz-blogs-by-Raihan-Ahmed-1.png"
-      },
-      {
-        "name": "fastaction",
-        "image": "/wp-content/uploads/2024/11/fastaction-by-Raihan-Ahmed.png"
-      },
-      {
-        "name": "Holzweiler",
-        "image": "/wp-content/uploads/2024/11/Holzweiler-by-Raihan-Ahmed.png"
-      },
-      {
-        "name": "GenixCell",
-        "image": "/wp-content/uploads/2025/10/GenixCell.png"
-      }
-    ]
-  },
-  "books": {
-    "title1": "I also write fiction.",
-    "title2": "For fun, mostly.",
-    "more_href": "https://www.ebay.com",
-    "items": [
+  "play": {
+    "kicker": "About me",
+    "title1": "Off the clock.",
+    "title2": "Mostly.",
+    "sub": "Books I wrote for fun and kind words from clients. Drag them around, they don't mind.",
+    "books": [
       {
         "title": "Whispers in the Shadows: An Unforgivable Crime",
         "genre": "Thrillers & Suspense",
@@ -571,12 +652,8 @@
         "published": "March 4, 2023",
         "link": "http://ebay.com/itm/397162788063"
       }
-    ]
-  },
-  "testimonials": {
-    "title1": "Kind words.",
-    "title2": "From people I've worked with.",
-    "items": [
+    ],
+    "testimonials": [
       {
         "quote": "I cannot say anything but great things about Raihan. He is very responsive, reliable and very talented. he gets the job done no matter what I throw at him. I would highly recommend Noman.",
         "name": "Paul Young",
@@ -622,13 +699,34 @@
     ]
   },
   "footer": {
-    "title1": "Let's build something.",
-    "title2": "I'll buy the coffee.",
-    "cta_label": "Start a project",
+    "line1": "Based in Dhaka.",
+    "line2": "Working with founders in the US, Europe & Australia, on their time too.",
+    "clocks": [
+      {
+        "city": "Dhaka",
+        "tz": "Asia/Dhaka",
+        "code": "BD"
+      },
+      {
+        "city": "London",
+        "tz": "Europe/London",
+        "code": "UK"
+      },
+      {
+        "city": "New York",
+        "tz": "America/New_York",
+        "code": "US"
+      },
+      {
+        "city": "Sydney",
+        "tz": "Australia/Sydney",
+        "code": "AU"
+      }
+    ],
+    "cta_label": "Plan a project",
     "cta_href": "/project-planner/",
     "secondary_label": "Book mentorship",
     "secondary_href": "/mentorship/",
-    "tagline": "Living, learning & leveling up, one day at a time.",
     "socials": [
       {
         "label": "LinkedIn",
@@ -646,6 +744,8 @@
         "label": "Facebook",
         "href": "https://www.facebook.com/raihanahmedfaraz/"
       }
-    ]
+    ],
+    "wordmark": "Raihan Ahmed",
+    "tagline": "Living, learning & leveling up, one day at a time."
   }
 }

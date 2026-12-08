@@ -27,11 +27,17 @@ collections:
           - label: "Menu"
             name: nav
             widget: list
-            fields: [{ label: Label, name: label, widget: string }, { label: "Link", name: href, widget: string }]
-          - label: "Top-right button"
-            name: contact_cta
+            summary: "{{fields.label}}"
+            fields:
+              - { label: "Label", name: label, widget: string }
+              - { label: "Link (#section or /page/)", name: href, widget: string }
+          - label: "Top-right pill"
+            name: header_cta
             widget: object
-            fields: [{ label: Label, name: label, widget: string }, { label: Link, name: href, widget: string }]
+            fields:
+              - { label: "Text", name: text, widget: string }
+              - { label: "Button label", name: button_label, widget: string }
+              - { label: "Button link", name: button_href, widget: string }
           - label: "Hero"
             name: hero
             widget: object
@@ -39,45 +45,102 @@ collections:
               - { label: "Headline (dark line)", name: line1, widget: string }
               - { label: "Headline (grey line)", name: line2, widget: string }
               - { label: "Subtitle", name: sub, widget: string }
-              - { label: "Portrait (PNG with white or transparent background works best)", name: portrait, widget: image }
+              - { label: "Portrait (white or transparent background works best)", name: portrait, widget: image }
               - { label: "Handwritten note", name: note, widget: string }
               - { label: "Speech bubble", name: bubble, widget: string }
-              - { label: "Floating words", name: glyphs, widget: list, field: { label: Word, name: word, widget: string } }
-          - label: "About"
-            name: about
+              - { label: "Floating words", name: glyphs, widget: list, field: { label: Item, name: item, widget: string } }
+              - { label: "Title after scrolling (dark)", name: after1, widget: string }
+              - { label: "Title after scrolling (grey)", name: after2, widget: string }
+          - label: "Intro sentence"
+            name: intro
             widget: object
             fields:
-              - { label: "Small handwritten kicker", name: kicker, widget: string }
-              - { label: "Title (dark)", name: title1, widget: string }
-              - { label: "Title (grey)", name: title2, widget: string }
-              - { label: "Bio lines (light up one by one on scroll)", name: lines, widget: list, field: { label: Line, name: line, widget: string } }
-          - label: "Roles"
-            name: roles
+              - label: "Small grey line (text and logo pills)"
+                name: lead
+                widget: list
+                summary: "{{fields.text}}"
+                fields:
+                  - { label: "Text (or logo name)", name: text, widget: string }
+                  - { label: "Logo (optional, turns this part into a pill)", name: logo, widget: image, required: false }
+              - label: "Big lines (light up on scroll)"
+                name: lines
+                widget: list
+                summary: "{{fields.pill}}"
+                fields:
+                  - { label: "Before pill", name: pre, widget: string, required: false }
+                  - { label: "Pill word", name: pill, widget: string }
+                  - { label: "After pill", name: post, widget: string }
+                  - { label: "Pill colour", name: color, widget: select, options: [blue, pink, green, orange] }
+          - label: "Process (pinned story)"
+            name: process
             widget: object
             fields:
               - { label: "Title (dark)", name: title1, widget: string }
-              - { label: "Title (grey)", name: title2, widget: string }
-              - label: "Roles"
-                name: items
+              - { label: "Title (second line, grey after the colon)", name: title2, widget: string }
+              - { label: "Icon", name: icon, widget: image }
+              - { label: "Window title", name: window_title, widget: string }
+              - label: "Steps"
+                name: steps
                 widget: list
                 summary: "{{fields.name}}"
                 fields:
-                  - { label: Name, name: name, widget: string }
-                  - { label: Icon, name: icon, widget: select, options: [spark, code, chart] }
-                  - { label: Summary, name: summary, widget: text }
-                  - label: "Chip groups"
-                    name: groups
+                  - { label: "Step name", name: name, widget: string }
+                  - { label: "Scene", name: kind, widget: select, options: [notes, code, growth] }
+                  - { label: "Caption title", name: caption_title, widget: string }
+                  - { label: "Caption", name: caption, widget: text }
+                  - label: "Cards (for code/growth scenes, separate chips with a comma and space)"
+                    name: cards
                     widget: list
                     summary: "{{fields.label}}"
                     fields:
-                      - { label: Label, name: label, widget: string }
-                      - { label: Chips, name: items, widget: list, field: { label: Chip, name: chip, widget: string } }
+                      - { label: "Label", name: label, widget: string }
+                      - { label: "Text", name: text, widget: text }
+          - label: "Growth"
+            name: growth
+            widget: object
+            fields:
+              - { label: "Title (dark)", name: title1, widget: string }
+              - { label: "Title (grey)", name: title2, widget: string }
+              - { label: "Text", name: text, widget: text }
+              - label: "Stages"
+                name: stages
+                widget: list
+                summary: "{{fields.label}}"
+                fields:
+                  - { label: "Label", name: label, widget: string }
+                  - { label: "Question", name: q, widget: string }
+              - label: "Tiles"
+                name: tiles
+                widget: list
+                summary: "{{fields.title}}"
+                fields:
+                  - { label: "Title", name: title, widget: string }
+                  - { label: "Text", name: text, widget: text }
+                  - { label: "Illustration", name: art, widget: select, options: [search, ads, funnel, mail] }
+          - label: "AI & automation"
+            name: ai
+            widget: object
+            fields:
+              - { label: "Title (dark)", name: title1, widget: string }
+              - { label: "Title (grey)", name: title2, widget: string }
+              - { label: "Text", name: text, widget: text }
+              - label: "Workflows (first two are shown big)"
+                name: items
+                widget: list
+                summary: "{{fields.title}}"
+                fields:
+                  - { label: "Title", name: title, widget: string }
+                  - { label: "Description", name: text, widget: text }
+                  - { label: "Image", name: image, widget: image }
+                  - { label: "Link", name: link, widget: string }
+                  - { label: "Link label", name: link_label, widget: string }
           - label: "Work"
             name: work
             widget: object
             fields:
               - { label: "Title (dark)", name: title1, widget: string }
-              - { label: "Title (grey)", name: title2, widget: string }
+              - { label: "Title (grey, optional)", name: title2, widget: string, required: false }
+              - { label: "Text", name: text, widget: text }
               - { label: "More button label", name: more_label, widget: string }
               - { label: "More button link", name: more_href, widget: string }
               - label: "Categories (tabs)"
@@ -86,97 +149,109 @@ collections:
                 summary: "{{fields.name}}"
                 fields:
                   - { label: "Tab name", name: name, widget: string }
-                  - label: Projects
+                  - label: "Projects"
                     name: items
                     widget: list
                     summary: "{{fields.title}}"
                     fields:
-                      - { label: Title, name: title, widget: string }
-                      - { label: Description, name: text, widget: text }
-                      - { label: Image, name: image, widget: image }
-                      - { label: Link, name: link, widget: string }
+                      - { label: "Title", name: title, widget: string }
+                      - { label: "Description", name: text, widget: text }
+                      - { label: "Image", name: image, widget: image }
+                      - { label: "Link", name: link, widget: string }
                       - { label: "Link label", name: link_label, widget: string }
-          - label: "Client logos"
-            name: clients
-            widget: object
-            fields:
-              - { label: Title, name: title, widget: string }
-              - { label: Logos, name: logos, widget: list, summary: "{{fields.name}}", fields: [{ label: Name, name: name, widget: string }, { label: Logo, name: image, widget: image }] }
+              - { label: "Client logos title", name: clients_title, widget: string }
+              - label: "Client logos"
+                name: clients
+                widget: list
+                summary: "{{fields.name}}"
+                fields:
+                  - { label: "Name", name: name, widget: string }
+                  - { label: "Logo", name: image, widget: image }
           - label: "Startups"
             name: startups
             widget: object
             fields:
               - { label: "Title (dark)", name: title1, widget: string }
               - { label: "Title (grey)", name: title2, widget: string }
-              - { label: Intro, name: intro, widget: text }
-              - label: Startups
-                name: items
-                widget: list
-                summary: "{{fields.name}} ({{fields.status}})"
-                fields:
-                  - { label: Name, name: name, widget: string }
-                  - { label: Description, name: text, widget: string }
-                  - { label: Logo, name: logo, widget: image }
-                  - { label: Status, name: status, widget: select, options: ["live", "in progress", "on hold"] }
-                  - { label: "Link (optional)", name: link, widget: string, required: false }
-          - label: "Books"
-            name: books
-            widget: object
-            fields:
-              - { label: "Title (dark)", name: title1, widget: string }
-              - { label: "Title (grey)", name: title2, widget: string }
-              - { label: "More link", name: more_href, widget: string, required: false }
-              - label: Books
-                name: items
-                widget: list
-                summary: "{{fields.title}}"
-                fields:
-                  - { label: Title, name: title, widget: string }
-                  - { label: Genre, name: genre, widget: string }
-                  - { label: Published, name: published, widget: string }
-                  - { label: Link, name: link, widget: string }
-          - label: "Testimonials"
-            name: testimonials
-            widget: object
-            fields:
-              - { label: "Title (dark)", name: title1, widget: string }
-              - { label: "Title (grey)", name: title2, widget: string }
-              - label: Testimonials
+              - { label: "Intro", name: intro, widget: text }
+              - label: "Startups"
                 name: items
                 widget: list
                 summary: "{{fields.name}}"
                 fields:
-                  - { label: Quote, name: quote, widget: text }
-                  - { label: Name, name: name, widget: string }
-                  - { label: Role, name: role, widget: string }
-                  - { label: Photo, name: photo, widget: image }
+                  - { label: "Name", name: name, widget: string }
+                  - { label: "Description", name: text, widget: string }
+                  - { label: "Logo", name: logo, widget: image }
+                  - { label: Status, name: status, widget: select, options: ["live", "in progress", "on hold"] }
+                  - { label: "Link (optional)", name: link, widget: string, required: false }
+          - label: "Play board (books & testimonials)"
+            name: play
+            widget: object
+            fields:
+              - { label: "Pill", name: kicker, widget: string }
+              - { label: "Title (dark)", name: title1, widget: string }
+              - { label: "Title (grey)", name: title2, widget: string }
+              - { label: "Subtitle", name: sub, widget: string }
+              - label: "Books"
+                name: books
+                widget: list
+                summary: "{{fields.title}}"
+                fields:
+                  - { label: "Title", name: title, widget: string }
+                  - { label: "Genre", name: genre, widget: string }
+                  - { label: "Published", name: published, widget: string }
+                  - { label: "Link", name: link, widget: string }
+              - label: "Testimonials"
+                name: testimonials
+                widget: list
+                summary: "{{fields.name}}"
+                fields:
+                  - { label: "Quote", name: quote, widget: text }
+                  - { label: "Name", name: name, widget: string }
+                  - { label: "Role", name: role, widget: string }
+                  - { label: "Photo", name: photo, widget: image }
           - label: "Articles"
             name: articles
             widget: object
             fields:
               - { label: "Title (dark)", name: title1, widget: string }
               - { label: "Title (grey)", name: title2, widget: string }
-              - label: Articles
+              - label: "Articles"
                 name: items
                 widget: list
                 summary: "{{fields.title}}"
                 fields:
-                  - { label: Title, name: title, widget: string }
-                  - { label: Date, name: date, widget: string }
-                  - { label: Image, name: image, widget: image }
-                  - { label: Link, name: link, widget: string }
-          - label: "Footer"
+                  - { label: "Title", name: title, widget: string }
+                  - { label: "Date", name: date, widget: string }
+                  - { label: "Image", name: image, widget: image }
+                  - { label: "Link", name: link, widget: string }
+          - label: "Contact footer"
             name: footer
             widget: object
             fields:
-              - { label: "Title (dark)", name: title1, widget: string }
-              - { label: "Title (grey)", name: title2, widget: string }
+              - { label: "Line 1 (white)", name: line1, widget: string }
+              - { label: "Line 2 (faded)", name: line2, widget: string }
+              - label: "Clocks"
+                name: clocks
+                widget: list
+                summary: "{{fields.city}}"
+                fields:
+                  - { label: "City", name: city, widget: string }
+                  - { label: "Time zone (e.g. Asia/Dhaka)", name: tz, widget: string }
+                  - { label: "Code", name: code, widget: string }
               - { label: "Main button label", name: cta_label, widget: string }
               - { label: "Main button link", name: cta_href, widget: string }
               - { label: "Second button label", name: secondary_label, widget: string }
               - { label: "Second button link", name: secondary_href, widget: string }
+              - label: "Socials"
+                name: socials
+                widget: list
+                summary: "{{fields.label}}"
+                fields:
+                  - { label: "Label", name: label, widget: string }
+                  - { label: "Link", name: href, widget: string }
+              - { label: "Big name", name: wordmark, widget: string }
               - { label: "Handwritten tagline", name: tagline, widget: string }
-              - { label: Socials, name: socials, widget: list, summary: "{{fields.label}}", fields: [{ label: Label, name: label, widget: string }, { label: Link, name: href, widget: string }] }
   - name: pages
     label: Pages
     format: raw-html
