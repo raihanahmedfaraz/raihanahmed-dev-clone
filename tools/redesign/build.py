@@ -235,6 +235,12 @@ def main():
 
     posts = load_posts(ROOT)
     blog = json.loads((ROOT / "content" / "blog.json").read_text(encoding="utf-8"))
+    menu_path = ROOT / "content" / "menu.json"
+    if menu_path.exists():
+        menu = fix_paths(json.loads(menu_path.read_text(encoding="utf-8")), base)
+        cat_names = list(dict.fromkeys(list(blog.get("categories") or []) + [c for p in posts for c in p["categories"]]))
+        common.update(menu=menu, menu_posts=posts[:int(menu.get("posts_count", 2))],
+                      menu_cats=[dict(name=c, slug=slugify(c)) for c in cat_names])
     nav_common = dict(common, nav_items=data.get("site_nav"), logo_href=(base or "") + "/")
     home = env.get_template("home.html.j2").render(**dict(common, latest_posts=posts[:int(data["articles"].get("count", 6))]))
     if a.preview:

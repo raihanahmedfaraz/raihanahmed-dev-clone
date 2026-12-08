@@ -1,0 +1,138 @@
+{
+  "button_label": "Menu",
+  "close_label": "Close",
+  "title1": "Where to next?",
+  "title2": "Pick a door. Any door.",
+  "pages_title": "Pages",
+  "pages": [
+    {
+      "label": "Home",
+      "href": "/",
+      "blurb": "Websites, growth & automation",
+      "image": "/wp-content/uploads/2024/11/479_1x_shots_so.png",
+      "color": "lav"
+    },
+    {
+      "label": "About",
+      "href": "/about-raihan-ahmed/",
+      "blurb": "The story, the jobs, the certificates",
+      "image": "/wp-content/uploads/2026/05/rai-e1779136927676-768x881.png",
+      "color": "mint"
+    },
+    {
+      "label": "Mentorship",
+      "href": "/mentorship/",
+      "blurb": "One-to-one sessions & plans",
+      "image": "/wp-content/uploads/2024/11/Untitled-design-2.png",
+      "color": "brand"
+    },
+    {
+      "label": "Articles",
+      "href": "/articles/",
+      "blurb": "Notes on freelancing, focus & growth",
+      "image": "/wp-content/uploads/2025/09/maxresdefault.jpg",
+      "color": "ink"
+    },
+    {
+      "label": "Contact",
+      "href": "/contact/",
+      "blurb": "Say hi. I reply within a couple of days",
+      "image": "/wp-content/uploads/2024/11/Raihan-Ahmed-17-300x300.png",
+      "color": "mint"
+    }
+  ],
+  "sections_title": "On the homepage",
+  "sections": [
+    {
+      "label": "Process",
+      "href": "/#process"
+    },
+    {
+      "label": "Growth",
+      "href": "/#growth"
+    },
+    {
+      "label": "AI & automation",
+      "href": "/#ai"
+    },
+    {
+      "label": "Selected work",
+      "href": "/#work"
+    },
+    {
+      "label": "Things I've started",
+      "href": "/#startups"
+    },
+    {
+      "label": "Off the clock",
+      "href": "/#play"
+    }
+  ],
+  "start_title": "Start something",
+  "start": [
+    {
+      "label": "Say hello",
+      "note": "Questions, ideas, anything",
+      "href": "/contact/",
+      "icon": "👋",
+      "color": "mint"
+    },
+    {
+      "label": "Plan a project",
+      "note": "Websites, apps, ads, AI agents",
+      "href": "/project-planner/",
+      "icon": "🛠️",
+      "color": "brand"
+    },
+    {
+      "label": "Book mentorship",
+      "note": "Level up your skills",
+      "href": "/mentorship-inquiry/",
+      "icon": "🎓",
+      "color": "lav"
+    },
+    {
+      "label": "Startup chat",
+      "note": "Let's build something together",
+      "href": "/startup-inquiry/",
+      "icon": "🚀",
+      "color": "ink"
+    }
+  ],
+  "posts_title": "Fresh from the notebook",
+  "posts_count": 2,
+  "topics_title": "Topics",
+  "stickers": [
+    "hi there 👋",
+    "n8n",
+    "SEO",
+    "</>",
+    "✦ open for projects",
+    "☕",
+    "growth ↗",
+    "Dhaka 🇧🇩"
+  ],
+  "sticker_hint": "psst, the stickers move",
+  "esc_hint": "Esc to close",
+  "boops": [
+    "hi! 👋",
+    "that tickles 😄",
+    "need a website?",
+    "let's grow your brand ↗",
+    "coffee first ☕",
+    "I'll automate that 🤖",
+    "boop!",
+    "say hi below ✉️"
+  ],
+  "toys": {
+    "label": "Play with the portrait",
+    "scatter": "Scatter",
+    "colour": "Colour",
+    "shape": "Shape",
+    "drop": "Drop",
+    "rebuild": "Rebuild",
+    "photo": "Photo",
+    "play": "Play with me",
+    "hint": "poke me, I'm made of dots"
+  }
+}

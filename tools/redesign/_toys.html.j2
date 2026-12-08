@@ -1,0 +1,8 @@
+{% set t = menu.toys if menu and menu.toys else {} %}
+<div class="toys" role="group" aria-label="{{ t.label or 'Play with the portrait' }}">
+  <button type="button" class="toy" data-toy="scatter"><span class="toy-i" aria-hidden="true">💥</span><span>{{ t.scatter or 'Scatter' }}</span></button>
+  <button type="button" class="toy" data-toy="colour"><span class="toy-i" aria-hidden="true">🎨</span><span class="toy-v">{{ t.colour or 'Colour' }}</span></button>
+  <button type="button" class="toy" data-toy="shape"><span class="toy-i" aria-hidden="true">◆</span><span class="toy-v">{{ t.shape or 'Shape' }}</span></button>
+  <button type="button" class="toy" data-toy="drop" aria-pressed="false" data-on="{{ t.rebuild or 'Rebuild' }}" data-off="{{ t.drop or 'Drop' }}"><span class="toy-i" aria-hidden="true">🍂</span><span class="toy-v">{{ t.drop or 'Drop' }}</span></button>
+  {% if photo_toy %}<button type="button" class="toy" data-toy="photo"><span class="toy-i" aria-hidden="true">📷</span><span>{{ t.photo or 'Photo' }}</span></button>{% endif %}
+</div>

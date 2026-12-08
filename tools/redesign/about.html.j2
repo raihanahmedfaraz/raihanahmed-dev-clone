@@ -10,9 +10,11 @@
         {% for s in a.stats %}<div class="stat"><b>{{ s.value }}</b><span>{{ s.label }}</span></div>{% endfor %}
       </div>
     </div>
-    <figure class="portrait-card bl" style="--d:120ms" data-tilt>
+    <figure class="portrait-card bl" style="--d:120ms" data-tilt data-play>
       <img src="{{ a.portrait }}" alt="Raihan Ahmed" fetchpriority="high">
       <figcaption class="hand">{{ a.note }}</figcaption>
+      <button type="button" class="play-btn" aria-pressed="false"><span class="pb-on">✦ {{ menu.toys.play if menu and menu.toys else 'Play with me' }}</span><span class="pb-off">✕ {{ menu.toys.photo if menu and menu.toys else 'Photo' }}</span></button>
+      {% with photo_toy = true %}{% include "_toys.html.j2" %}{% endwith %}
     </figure>
   </div>
 </section>
