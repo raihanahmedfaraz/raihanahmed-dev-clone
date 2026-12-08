@@ -2,14 +2,17 @@
 """Build the redesigned site.
 
 1. Renders the homepage (index.html) from content/home.json (edited in Decap CMS).
-2. Re-skins every other page: swaps the old WordPress header/footer for the new
+2. Renders the blog from content/posts/*.md + content/blog.json: every post,
+   /articles/, category, author and date archive pages.
+3. Re-skins every other page: swaps the old WordPress header/footer for the new
    ones and links the shared redesign stylesheet/script. Page content is left as
    is, so those pages stay editable as raw HTML in Decap. Safe to run repeatedly.
 
 Usage: python3 tools/redesign/build.py [--out-dir DIR] [--preview] [--asset PATH] [--home-only]
-Needs Jinja2 (pip install jinja2).
+Needs Jinja2, Markdown and PyYAML (pip install jinja2 markdown pyyaml).
 """
 import argparse, datetime, json, pathlib, re
+import markdown, yaml
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 from markupsafe import Markup
 
@@ -95,6 +98,103 @@ def relativize(html, depth):
     return html
 
 
+def slugify(s):
+    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+
+
+def load_posts(base_dir):
+    posts = []
+    for f in sorted((base_dir / "content" / "posts").glob("*.md")):
+        text = f.read_text(encoding="utf-8")
+        m = re.match(r"^---\s*\n(.*?)\n---\s*\n?(.*)$", text, re.S)
+        fm, body = (yaml.safe_load(m.group(1)) or {}, m.group(2)) if m else ({}, text)
+        if fm.get("draft"):
+            continue
+        d = fm.get("date") or datetime.date.today()
+        if isinstance(d, str):
+            d = datetime.date.fromisoformat(d[:10])
+        if isinstance(d, datetime.datetime):
+            d = d.date()
+        cats = fm.get("categories") or ([fm["category"]] if fm.get("category") else ["Notes"])
+        md = markdown.Markdown(extensions=["extra", "sane_lists", "toc"],
+                               extension_configs={"toc": {"toc_depth": "2-3", "slugify": lambda v, sep: slugify(v)}})
+        html = md.convert(body)
+        stem = lambda u: re.sub(r"-\d+x\d+(?=\.\w+$)", "", u.rsplit("/", 1)[-1])
+        cover = fm.get("image", "")
+        first = re.search(r'(<p>)?<img [^>]*src="([^"]+)"[^>]*/?>(</p>)?', html)
+        if cover and first and first.start() < 600 and stem(first.group(2)) == stem(cover):
+            html = html[:first.start()] + html[first.end():]   # the cover already shows it
+        html = re.sub(r"<img ", '<img loading="lazy" ', html)
+        toc = []
+        def walk(tokens):
+            for t in tokens:
+                toc.append({"id": t["id"], "name": re.sub(r"<[^>]+>", "", t["name"]), "level": t["level"]})
+                walk(t.get("children", []))
+        walk(md.toc_tokens)
+        levels = sorted({t["level"] for t in toc})
+        for t in toc:
+            t["level"] = levels.index(t["level"]) + 1
+        slug = fm.get("slug") or f.stem
+        words = len(re.sub(r"<[^>]+>", " ", html).split())
+        p = dict(slug=slug, url=f"/{slug}/", abs_url=f"https://raihanahmed.dev/{slug}/",
+                 title=fm.get("title", slug), date=d, date_iso=d.isoformat(),
+                 date_h=f"{d:%B} {d.day}, {d.year}", categories=cats, cat_slugs=[slugify(c) for c in cats],
+                 image=fm.get("image", ""), excerpt=fm.get("excerpt", ""),
+                 read_time=fm.get("read_time") or max(1, round(words / 220)),
+                 seo_title=fm.get("seo_title") or f"{fm.get('title', slug)} – Raihan Ahmed",
+                 seo_description=fm.get("seo_description") or fm.get("excerpt", ""),
+                 html=html, toc=[t for t in toc if t["level"] <= 2])
+        p["ld"] = json.dumps({"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"],
+                              "datePublished": p["date_iso"], "image": p["image"], "description": p["excerpt"],
+                              "author": {"@type": "Person", "name": "Raihan Ahmed", "url": "https://raihanahmed.dev/"}},
+                             ensure_ascii=False).replace("</", "<\\/")
+        posts.append(p)
+    posts.sort(key=lambda p: p["date"], reverse=True)
+    for i, p in enumerate(posts):
+        p["next"] = posts[i - 1] if i > 0 else None
+        p["prev"] = posts[i + 1] if i + 1 < len(posts) else None
+    return posts
+
+
+def render_blog(env, common, blog, posts):
+    """Yield (relative path, html) for every blog page."""
+    names = list(dict.fromkeys(list(blog.get("categories") or []) + [c for p in posts for c in p["categories"]]))
+    all_cats = [dict(name=c, slug=slugify(c), n=sum(slugify(c) in p["cat_slugs"] for p in posts)) for c in names]
+    arch = env.get_template("archive.html.j2")
+    base = dict(common, blog=blog, all_cats=all_cats, og_type="website", body_class="", page_image=posts[0]["image"] if posts else "")
+
+    def archive(url, posts_, h1, h2, sub, title, desc, active="all", kicker="", crumb=False):
+        return url.strip("/") + "/index.html", arch.render(**dict(base, posts=posts_, heading1=h1, heading2=h2, sub=sub,
+                                                               page_title=title, page_desc=desc, page_url=url,
+                                                               active_cat=active, kicker=kicker, crumb=crumb))
+
+    yield archive("/articles/", posts, blog["title1"], blog["title2"], blog.get("sub", ""),
+                  blog.get("seo_title", "Articles"), blog.get("seo_description", ""))
+    for c in all_cats:
+        ps = [p for p in posts if c["slug"] in p["cat_slugs"]]
+        yield archive(f"/category/{c['slug']}/", ps, c["name"] + ".", blog["title2"], "",
+                      f"{c['name']} – Raihan Ahmed", f"Articles about {c['name'].lower()} by Raihan Ahmed.",
+                      active=c["slug"], kicker=c["name"], crumb=True)
+    yield archive("/author/raihanx/", posts, blog["author"]["name"] + ".", blog["author"]["role"], blog["author"]["bio"],
+                  f"{blog['author']['name']} – Articles", blog.get("seo_description", ""), crumb=True)
+    for fmt, key in (("%Y", lambda d: d.strftime("%Y")), ("%B %Y", lambda d: d.strftime("%Y/%m")), ("%B %-d, %Y", lambda d: d.strftime("%Y/%m/%d"))):
+        groups = {}
+        for p in posts:
+            groups.setdefault(key(p["date"]), []).append(p)
+        for k, ps in groups.items():
+            label = ps[0]["date"].strftime(fmt)
+            yield archive(f"/{k}/", ps, label + ".", blog["title2"], "", f"{label} – Raihan Ahmed",
+                          f"Articles from {label} by Raihan Ahmed.", kicker=label, crumb=True)
+    tpl = env.get_template("post.html.j2")
+    for p in posts:
+        more = [q for q in posts if q is not p and set(q["cat_slugs"]) & set(p["cat_slugs"])]
+        more += [q for q in posts if q is not p and q not in more]
+        yield p["slug"] + "/index.html", tpl.render(**dict(base, post=p, more=more[:3], og_type="article",
+                                                         page_title=p["seo_title"], page_desc=p["seo_description"],
+                                                         page_url=p["url"], page_image=p["image"],
+                                                         body_class="is-post"))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out-dir", default=str(ROOT))
@@ -113,7 +213,10 @@ def main():
     common = dict(**data, base=base, asset=a.asset, year=datetime.date.today().year,
                   icon=lambda n: Markup(""), search_meta=a.search_meta)
 
-    home = env.get_template("home.html.j2").render(**common)
+    posts = load_posts(ROOT)
+    blog = json.loads((ROOT / "content" / "blog.json").read_text(encoding="utf-8"))
+    nav_common = dict(common, nav_items=data.get("site_nav"), logo_href=(base or "") + "/")
+    home = env.get_template("home.html.j2").render(**dict(common, latest_posts=posts[:int(data["articles"].get("count", 6))]))
     if a.preview:
         home = relativize(home, 0)
     (out / "index.html").write_text(home, encoding="utf-8")
@@ -121,12 +224,22 @@ def main():
     if a.home_only:
         return
 
-    header = env.get_template("_header.html.j2").render(**dict(common, nav_items=data.get("site_nav"), logo_href=(base or "") + "/"))
+    generated = set()
+    for rel, html in render_blog(env, nav_common, blog, posts):
+        generated.add(rel)
+        if a.preview:
+            html = relativize(html, rel.count("/"))
+        dst = out / rel
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        dst.write_text(html, encoding="utf-8")
+    print(f"blog: {len(posts)} posts, {len(generated)} pages")
+
+    header = env.get_template("_header.html.j2").render(**nav_common)
     footer = env.get_template("_footer.html.j2").render(**common)
     n = 0
     for src in sorted(ROOT.rglob("index.html")):
         rel = src.relative_to(ROOT).as_posix()
-        if rel in SKIP or rel.startswith((".git/", "tools/", "assets/", "wp-")):
+        if rel in SKIP or rel in generated or rel.startswith((".git/", "tools/", "assets/", "wp-")):
             continue
         html = src.read_text(encoding="utf-8")
         new = skin_page(html, header, footer, a.asset, "")

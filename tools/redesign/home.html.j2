@@ -16,6 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400..700&family=JetBrains+Mono:wght@400;500&family=Reenie+Beanie&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ asset }}site.css">
+<link rel="stylesheet" href="{{ asset }}blog.css">
 </head>
 <body data-tone="white">
 <a class="skip" href="#main">Skip to content</a>
@@ -239,15 +240,12 @@
 <!-- WRITING -->
 <section class="writing" id="writing">
   <div class="wrap">
-    <h2 class="display h2 bl"><span>{{ articles.title1 }}</span><span class="g">{{ articles.title2 }}</span></h2>
-    <div class="art-grid">
-      {% for a in articles["items"] %}
-      <a class="tile art bl" href="{{ a.link }}" style="--d:{{ loop.index0 * 80 }}ms">
-        <div class="art-img"><img src="{{ a.image }}" alt="" loading="lazy"></div>
-        <span class="mono">{{ a.date }}</span>
-        <h3>{{ a.title }}</h3>
-      </a>
-      {% endfor %}
+    <div class="more-head">
+      <h2 class="display h2 bl"><span>{{ articles.title1 }}</span><span class="g">{{ articles.title2 }}</span></h2>
+      <a class="btn ghost bl" href="{{ articles.more_href or '/articles/' }}">{{ articles.more_label or 'All articles' }} <i>→</i></a>
+    </div>
+    <div class="pgrid">
+      {% for p in latest_posts %}{% set i = loop.index0 %}{% include "_card.html.j2" %}{% endfor %}
     </div>
   </div>
 </section>

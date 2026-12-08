@@ -9,5 +9,6 @@ Static copy of https://raihanahmed.dev, edited with Decap CMS at `/admin/`.
 
 - Content lives in `content/home.json`, edited in Decap under **Homepage**.
 - `tools/redesign/home.html.j2` is the template; `assets/redesign/` holds the CSS and JS.
-- `.github/workflows/build-home.yml` re-renders `index.html` on every content change. Locally: `pip install jinja2 && python3 tools/redesign/build.py`.
-- Note: the "Mirror live site" workflow overwrites `index.html` with the WordPress homepage, so it should skip `index.html` once this redesign is merged.
+- The blog is built from `content/posts/*.md` (one Markdown file per post, edited in Decap under **Blog posts**) and `content/blog.json` (**Blog settings**). The build writes every post, `/articles/`, the category, author and date archive pages. New posts get a page at `/<slug>/` automatically.
+- `.github/workflows/build-home.yml` re-renders all of that on every content change. Locally: `pip install jinja2 markdown pyyaml && python3 tools/redesign/build.py`.
+- Note: the "Mirror live site" workflow overwrites `index.html`, the blog pages and `admin/config.yml` with WordPress copies, so it should leave those alone once this redesign is merged.

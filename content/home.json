@@ -46,7 +46,7 @@
     },
     {
       "label": "Articles",
-      "href": "/2024/11/25/"
+      "href": "/articles/"
     },
     {
       "label": "Contact",
@@ -703,26 +703,9 @@
   "articles": {
     "title1": "Latest writing.",
     "title2": "On freelancing, focus & growth.",
-    "items": [
-      {
-        "title": "Let's Get Real About “Deep Work”",
-        "date": "October 20, 2025",
-        "image": "/wp-content/uploads/2025/10/chaotic-office-scene-stockcake.jpg",
-        "link": "/lets-get-real-about-deep-work/"
-      },
-      {
-        "title": "Every Freelancer's Secret Weapon for Success",
-        "date": "September 25, 2025",
-        "image": "/wp-content/uploads/2025/09/maxresdefault-768x432.jpg",
-        "link": "/every-freelancers-secret-weapon-for-success/"
-      },
-      {
-        "title": "Freelancers Dilemma of Self-Discipline",
-        "date": "September 24, 2025",
-        "image": "/wp-content/uploads/2025/09/close-up-cat-lying-bed_1048944-18118637.jpg",
-        "link": "/freelancers-dilemma-of-self-discipline/"
-      }
-    ]
+    "count": 6,
+    "more_label": "All articles",
+    "more_href": "/articles/"
   },
   "footer": {
     "line1": "Based in Dhaka.",

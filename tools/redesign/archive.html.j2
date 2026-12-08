@@ -1,0 +1,39 @@
+{% extends "_layout.html.j2" %}
+{% block main %}
+<section class="bhero">
+  <div class="wrap">
+    {% if crumb %}<a class="crumb raised" href="/articles/"><i>←</i> {{ blog.back_label }}</a>{% endif %}
+    <span class="count mono bl">{{ posts|length }} article{{ '' if posts|length == 1 else 's' }}{% if kicker %} · {{ kicker }}{% endif %}</span>
+    <h1 class="display bh-title bl"><span>{{ heading1 }}</span><span class="g">{{ heading2 }}</span></h1>
+    {% if sub %}<p class="bh-sub bl" style="--d:120ms">{{ sub }}</p>{% endif %}
+    <nav class="cats bl" style="--d:200ms" aria-label="Categories">
+      <span class="cats-hl" aria-hidden="true"></span>
+      <a href="/articles/" data-cat="all"{% if active_cat == 'all' %} class="on" aria-current="page"{% endif %}>{{ blog.all_label }}</a>
+      {% for c in all_cats %}<a href="/category/{{ c.slug }}/" data-cat="{{ c.slug }}"{% if active_cat == c.slug %} class="on" aria-current="page"{% endif %}>{{ c.name }} <sup>{{ c.n }}</sup></a>{% endfor %}
+    </nav>
+  </div>
+</section>
+
+<section class="blist">
+  <div class="wrap">
+    {% if not posts %}
+    <p class="empty">{{ blog.empty_text }}</p>
+    {% else %}
+    {% set f = posts[0] %}
+    <a class="feature bl" href="{{ f.url }}" data-cats="{{ f.cat_slugs|join(' ') }}">
+      <div class="feature-img">{% if f.image %}<img src="{{ f.image }}" alt="">{% endif %}</div>
+      <div class="feature-body">
+        <span class="chip">{{ f.categories[0] }}</span>
+        <span class="mono">Latest · {{ f.date_h }} · {{ f.read_time }} min read</span>
+        <h2 class="display">{{ f.title }}</h2>
+        <p>{{ f.excerpt }}</p>
+        <span class="btn blue">Read the article <i>→</i></span>
+      </div>
+    </a>
+    <div class="pgrid">
+      {% for p in posts[1:] %}{% set i = loop.index0 %}{% include "_card.html.j2" %}{% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

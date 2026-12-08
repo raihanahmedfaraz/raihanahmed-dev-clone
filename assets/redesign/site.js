@@ -105,7 +105,9 @@
   const isPage = document.body.classList.contains('rd-page');
   if (isPage) {
     const here = location.pathname.replace(/index\.html$/, '');
-    activeNav = navLinks.find(l => !l.hash && l.pathname.replace(/index\.html$/, '') === here && here !== '/') || null;
+    const key = document.body.dataset.nav;   // e.g. blog pages light up "Articles"
+    activeNav = navLinks.find(l => !l.hash && (key ? l.pathname.replace(/index\.html$/, '').endsWith('/' + key)
+      : l.pathname.replace(/index\.html$/, '') === here && here !== '/')) || null;
     const re = () => placeNav(activeNav);
     requestAnimationFrame(re); addEventListener('resize', re); document.fonts && document.fonts.ready.then(re);
   }
