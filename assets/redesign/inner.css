@@ -256,3 +256,16 @@
   .fcard{order:3;width:100%;margin-top:26px}
   .fother{order:4;margin-top:40px}
 }
+
+/* ---------- tablet & phone polish ---------- */
+@media (min-width:761px) and (max-width:1000px){
+  .plan-grid{grid-template-columns:1fr 1fr}
+  .plan.hot{grid-column:1/-1}
+  .ben-grid>:last-child:nth-child(odd){grid-column:1/-1}
+  .cert-grid>:last-child:nth-child(odd){grid-column:1/-1}
+}
+@media (max-width:760px){
+  .cta-card::before{width:96px;height:96px;left:-44px;top:-44px}
+  .cta-card::after{width:80px;height:80px;right:-26px;bottom:-30px}
+  .cta-card h2{position:relative;z-index:1}
+}

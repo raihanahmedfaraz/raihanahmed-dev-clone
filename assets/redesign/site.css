@@ -434,3 +434,9 @@ section{position:relative}
 }
 
 .book:nth-of-type(3n+1){--cover:var(--brand)}.book:nth-of-type(3n+2){--cover:var(--mint);--fg:var(--ink)}.book:nth-of-type(3n){--cover:var(--ink)}
+
+/* keep the footer avatar above the wordmark on small screens */
+@media (max-width:760px){
+  .mark-wrap{margin-top:84px}
+  .mark-ava{width:52px;top:-50px;left:4%}
+}
