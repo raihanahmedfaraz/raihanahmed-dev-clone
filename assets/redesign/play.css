@@ -225,3 +225,9 @@ html.mg-lock{overflow:hidden}
 /* footer wordmark letters */
 .wordmark .wl{display:inline-block;transition:transform .55s var(--spring),color .3s}
 .wordmark .wl.up{transform:translateY(-16%) rotate(var(--wr,0deg));color:var(--mint);transition-duration:.25s}
+
+/* ---------- header: never wrap, drop extras before anything squeezes ---------- */
+.top .btn,.mbtn,.hcta-t,.nav a{white-space:nowrap}
+.mbtn,.hcta,.logo{flex:none}
+@media (max-width:1240px){ .hcta-t{display:none} .hcta{padding-left:5px} }
+@media (max-width:940px){ .top .nav{display:none} .top .hright{margin-left:auto} }
