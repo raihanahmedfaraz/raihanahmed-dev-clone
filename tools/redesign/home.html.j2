@@ -9,7 +9,7 @@
 <meta name="description" content="{{ seo_description }}">
 <meta property="og:title" content="{{ seo_title }}">
 <meta property="og:description" content="{{ seo_description }}">
-<meta property="og:image" content="{{ hero.portrait }}">
+<meta property="og:image" content="{{ hero.og_image or hero.portrait }}">
 <meta name="theme-color" content="#6E07F3">
 <link rel="icon" href="{{ base }}/wp-content/uploads/2024/11/Raihan-Ahmed-17-150x150.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -38,7 +38,7 @@
       <div class="glyphs" aria-hidden="true">{% for g in hero.glyphs %}<span>{{ g }}</span>{% endfor %}</div>
       <figure class="portrait">
         <canvas class="dots" aria-hidden="true"></canvas>
-        <img class="portrait-src" src="{{ hero.portrait_dots or hero.portrait }}" alt="Portrait of Raihan Ahmed">
+        <img class="portrait-src" src="{{ hero.portrait_dots or hero.portrait }}" alt="{{ hero.portrait_alt or 'Portrait of Raihan Ahmed' }}">
       </figure>
       <div class="note" aria-hidden="true"><span>{{ hero.note }}</span>
         <svg viewBox="0 0 120 60" fill="none"><path d="M4 8 C 24 50, 70 58, 110 36"/><path d="M98 27 L111 36 L97 44"/></svg></div>

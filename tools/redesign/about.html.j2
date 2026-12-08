@@ -11,7 +11,7 @@
       </div>
     </div>
     <figure class="portrait-card bl" style="--d:120ms" data-tilt data-play>
-      <img src="{{ a.portrait }}" alt="Raihan Ahmed" fetchpriority="high">
+      <img src="{{ a.portrait }}" alt="{{ a.portrait_alt or 'RA monogram' }}" fetchpriority="high">
       <figcaption class="hand">{{ a.note }}</figcaption>
       <button type="button" class="play-btn" aria-pressed="false"><span class="pb-on">✦ {{ menu.toys.play if menu and menu.toys else 'Play with me' }}</span><span class="pb-off">✕ {{ menu.toys.photo if menu and menu.toys else 'Photo' }}</span></button>
       {% with photo_toy = true %}{% include "_toys.html.j2" %}{% endwith %}

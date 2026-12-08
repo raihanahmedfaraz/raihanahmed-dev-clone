@@ -4,7 +4,7 @@ date: 2024-12-26
 categories:
   - "Programming"
   - "Web Development"
-image: "/wp-content/uploads/2024/12/Raihan-Ahmed.jpg"
+image: "/wp-content/uploads/2026/12/ra-cover-mint.png"
 excerpt: "Life often takes unexpected turns, and Raihan Ahmed’s career journey is a testament to the power of adaptability and continuous learning. Starting as a"
 read_time: 3
 seo_title: "How Raihan Ahmed Transitioned from Mechanical Engineering to the Digital World – Raihan Ahmed"
