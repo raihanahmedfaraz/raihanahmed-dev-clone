@@ -3,6 +3,8 @@ RedirectMatch 404 ^/\.git(/|$)
 RedirectMatch 404 ^/\.github(/|$)
 RedirectMatch 404 ^/oauth/\.config\.php$
 RedirectMatch 404 ^/README\.md$
+RedirectMatch 404 ^/tools(/|$)
+RedirectMatch 404 ^/_sync
 
 DirectoryIndex index.html index.php
 ErrorDocument 404 /404.html
