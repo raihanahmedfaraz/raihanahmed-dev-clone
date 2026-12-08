@@ -101,6 +101,14 @@
   const nav = $('.nav'), navLinks = $$('.nav a');
   let activeNav = null;
   const placeNav = nav ? slider(nav, $('.nav-hl'), navLinks, () => activeNav) : () => {};
+  // on inner pages, the current page's link stays highlighted
+  const isPage = document.body.classList.contains('rd-page');
+  if (isPage) {
+    const here = location.pathname.replace(/index\.html$/, '');
+    activeNav = navLinks.find(l => !l.hash && l.pathname.replace(/index\.html$/, '') === here && here !== '/') || null;
+    const re = () => placeNav(activeNav);
+    requestAnimationFrame(re); addEventListener('resize', re); document.fonts && document.fonts.ready.then(re);
+  }
 
   /* ---------- work tabs ---------- */
   const tabs = $('.tabs');
@@ -125,7 +133,11 @@
 
   /* ---------- blur-in reveals ---------- */
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px', threshold: 0.15 });
-  $$('.bl, .funnel').forEach(el => io.observe(el));
+  if (document.body.classList.contains('rd-page') && !reduce)
+    $$('.elementor-widget-heading, .elementor-widget-image, .elementor-widget-icon-box, .elementor-widget-button, .elementor-post, .elementor-widget-text-editor')
+      .filter(el => el.getBoundingClientRect().top > innerHeight * 0.9)
+      .forEach(el => el.classList.add('rd-bl'));
+  $$('.bl, .funnel, .rd-bl').forEach(el => io.observe(el));
 
   /* ---------- process notes: scattered and tidy positions ---------- */
   const notes = $$('.k-notes .sticky');
@@ -184,7 +196,7 @@
     lastY = y;
     let a = null;
     sections.forEach(s => { const r = s.getBoundingClientRect(); if (r.top < vh * 0.45 && r.bottom > vh * 0.45) a = navLinks.find(l => l.hash === '#' + s.id); });
-    if (a !== activeNav) { activeNav = a; if (nav && !nav.matches(':hover')) placeNav(a); }
+    if (!isPage && a !== activeNav) { activeNav = a; if (nav && !nav.matches(':hover')) placeNav(a); }
   };
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   addEventListener('resize', onScroll);

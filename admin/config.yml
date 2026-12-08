@@ -31,6 +31,13 @@ collections:
             fields:
               - { label: "Label", name: label, widget: string }
               - { label: "Link (#section or /page/)", name: href, widget: string }
+          - label: "Menu on other pages"
+            name: site_nav
+            widget: list
+            summary: "{{fields.label}}"
+            fields:
+                - { label: "Label", name: label, widget: string }
+                - { label: "Link", name: href, widget: string }
           - label: "Top-right pill"
             name: header_cta
             widget: object

@@ -1,0 +1,14 @@
+<header class="top">
+  <a class="logo raised" href="{{ logo_href or '#top' }}" aria-label="{{ 'Home' if logo_href else 'Back to top' }}">
+    <img src="{{ process.icon }}" alt="" width="30" height="30"><b>RA</b>
+  </a>
+  <nav class="nav raised" aria-label="Sections">
+    <span class="nav-hl" aria-hidden="true"></span>
+    {% for n in (nav_items or nav) %}<a href="{{ n.href }}">{{ n.label }}</a>{% endfor %}
+  </nav>
+  <div class="hcta raised">
+    <span class="hcta-t"><i class="live"></i>{{ header_cta.text }}</span>
+    <a class="btn blue sm" href="{{ header_cta.button_href }}">{{ header_cta.button_label }}</a>
+  </div>
+  <button class="burger raised" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+</header>

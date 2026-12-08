@@ -27,6 +27,32 @@
       "href": "#contact"
     }
   ],
+  "site_nav": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Work",
+      "href": "/#work"
+    },
+    {
+      "label": "About",
+      "href": "/about-raihan-ahmed/"
+    },
+    {
+      "label": "Mentorship",
+      "href": "/mentorship/"
+    },
+    {
+      "label": "Articles",
+      "href": "/2024/11/25/"
+    },
+    {
+      "label": "Contact",
+      "href": "/contact/"
+    }
+  ],
   "header_cta": {
     "text": "Open for new projects",
     "button_label": "Say hi",
@@ -655,7 +681,7 @@
     ],
     "testimonials": [
       {
-        "quote": "I cannot say anything but great things about Raihan. He is very responsive, reliable and very talented. he gets the job done no matter what I throw at him. I would highly recommend Noman.",
+        "quote": "I cannot say anything but great things about Raihan. He is very responsive, reliable and very talented. he gets the job done no matter what I throw at him. I would highly recommend Raihan.",
         "name": "Paul Young",
         "role": "Founder & CEO",
         "photo": "/wp-content/uploads/2024/11/1689153993107.jpg"

@@ -20,20 +20,7 @@
 <body data-tone="white">
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="top">
-  <a class="logo raised" href="#top" aria-label="Back to top">
-    <img src="{{ process.icon }}" alt="" width="30" height="30"><b>RA</b>
-  </a>
-  <nav class="nav raised" aria-label="Sections">
-    <span class="nav-hl" aria-hidden="true"></span>
-    {% for n in nav %}<a href="{{ n.href }}">{{ n.label }}</a>{% endfor %}
-  </nav>
-  <div class="hcta raised">
-    <span class="hcta-t"><i class="live"></i>{{ header_cta.text }}</span>
-    <a class="btn blue sm" href="{{ header_cta.button_href }}">{{ header_cta.button_label }}</a>
-  </div>
-  <button class="burger raised" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
-</header>
+{% include "_header.html.j2" %}
 
 <main id="main">
 
@@ -267,38 +254,7 @@
 
 </main>
 
-<footer class="contact" id="contact">
-  <div class="wrap">
-    <div class="ct-top">
-      <div class="ct-l">
-        <h2 class="display h3w bl"><span>{{ footer.line1 }}</span><span class="w6">{{ footer.line2 }}</span></h2>
-        <div class="ct-btns bl">
-          <a class="btn white" href="{{ footer.cta_href }}">{{ footer.cta_label }} →</a>
-          <a class="btn line" href="{{ footer.secondary_href }}">{{ footer.secondary_label }}</a>
-        </div>
-      </div>
-      <div class="clocks">
-        {% for c in footer.clocks %}
-        <div class="clock bl {{ 'home' if loop.first else '' }}" data-tz="{{ c.tz }}" style="--d:{{ loop.index0 * 70 }}ms">
-          <div class="ck-h"><span>{{ c.city }}</span><span class="mono">{{ c.code }}</span></div>
-          <b class="ck-t">--:--</b>
-          <span class="ck-s mono"><i></i><em>…</em></span>
-          <span class="ck-bar"><i></i></span>
-        </div>
-        {% endfor %}
-      </div>
-    </div>
-    <div class="ct-mid">
-      <ul class="soc">{% for s in footer.socials %}<li><a class="pill-w" href="{{ s.href }}" target="_blank" rel="noopener">{{ s.label }} ↗</a></li>{% endfor %}</ul>
-      <a class="pill-w" href="#top">↑ Back to top</a>
-    </div>
-    <div class="mark-wrap">
-      <img class="mark-ava" src="{{ process.icon }}" alt="" width="120" height="120">
-      <p class="wordmark display" aria-hidden="true">{{ footer.wordmark }}</p>
-    </div>
-    <div class="ct-bot mono"><span>© {{ year }} {{ footer.wordmark }}</span><span class="hand">{{ footer.tagline }}</span><span>Designed &amp; coded by me</span></div>
-  </div>
-</footer>
+{% include "_footer.html.j2" %}
 
 <div class="grain" aria-hidden="true"></div>
 <script src="{{ asset }}site.js" defer></script>
