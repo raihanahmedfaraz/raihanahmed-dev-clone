@@ -76,7 +76,7 @@
   const notes = $$('.k-notes .sticky');
   const layoutNotes = () => notes.forEach((n, k) => {
     const m = mobile(), cols = m ? 2 : 3;
-    n.style.setProperty('--sx', [6, 52, 30, 64, 8, 40][k % 6] + (m ? -4 : 0));
+    n.style.setProperty('--sx', m ? Math.min([6, 52, 30, 64, 8, 40][k % 6], 51) : [6, 52, 30, 64, 8, 40][k % 6]);
     n.style.setProperty('--sy', [8, 6, 34, 44, 58, 70][k % 6]);
     n.style.setProperty('--sr', [-7, 5, -3, 8, 4, -6][k % 6]);
     n.style.setProperty('--gx', m ? 3 + (k % cols) * 49 : 4 + (k % cols) * 32.5);
@@ -142,14 +142,36 @@
   if (pile) {
     const items = $$('.it', pile);
     let z = 5;
-    if (mobile()) {                                   // narrow screens: a looser pile that fits
-      const pos = [[4, 6, -8], [50, 8, 6], [26, 25, -3], [4, 47, 4], [24, 60, -4], [10, 73, 3]];
-      items.forEach((el, i) => { const q = pos[i % pos.length]; el.style.setProperty('--x', q[0]); el.style.setProperty('--y', q[1]); el.style.setProperty('--r', q[2] + 'deg'); });
-    }
+    // narrow screens: lay the pile out so nothing hides anything else, and grow the board to fit
+    const board = pile.closest('.play-board');
+    const layoutMobile = (flat) => {
+      if (!mobile()) { if (board) board.style.height = ''; return; }
+      const W = pile.clientWidth, gap = 14;
+      const books = items.filter(i => i.classList.contains('book')), qs = items.filter(i => !i.classList.contains('book'));
+      const spots = [];
+      let y = 64;
+      for (let i = 0; i < books.length; i += 2) {
+        const row = books.slice(i, i + 2), h = Math.max(...row.map(b => b.offsetHeight));
+        row.forEach((b, k) => spots.push([b, row.length === 1 ? (W - b.offsetWidth) / 2 : (k ? W * 0.52 : W * 0.04), y + (k ? 10 : 0), [-4, 3, -2][(i + k) % 3]]));
+        y += h + 10 + gap;
+      }
+      qs.forEach((q, i) => { spots.push([q, (W - q.offsetWidth) / 2 + (i % 2 ? 8 : -8), y, [-1.5, 1.5, -1][i % 3]]); y += q.offsetHeight + gap; });
+      const H = y + 10;
+      if (board) board.style.height = H + 'px';
+      spots.forEach(([el, x, top, r]) => {
+        el.style.setProperty('--x', (x / W * 100).toFixed(2)); el.style.setProperty('--y', (top / H * 100).toFixed(2));
+        el.style.setProperty('--r', (flat ? 0 : r) + 'deg');
+        el.dataset.x = el.style.getPropertyValue('--x'); el.dataset.y = el.style.getPropertyValue('--y'); el.dataset.r = (flat ? 0 : r) + 'deg';
+      });
+    };
+    layoutMobile();
+    if (document.fonts) document.fonts.ready.then(() => layoutMobile(tidy && tidy.getAttribute('aria-pressed') === 'true'));
+    let lw = innerWidth;
+    addEventListener('resize', () => { if (innerWidth !== lw) { lw = innerWidth; layoutMobile(tidy && tidy.getAttribute('aria-pressed') === 'true'); } });
     const home = el => { el.style.setProperty('--x', el.dataset.x); el.style.setProperty('--y', el.dataset.y); el.style.setProperty('--r', el.dataset.r); };
     items.forEach(el => {
       const cs = getComputedStyle(el);
-      el.dataset.x = cs.getPropertyValue('--x').trim(); el.dataset.y = cs.getPropertyValue('--y').trim(); el.dataset.r = cs.getPropertyValue('--r').trim();
+      if (!el.dataset.x) { el.dataset.x = cs.getPropertyValue('--x').trim(); el.dataset.y = cs.getPropertyValue('--y').trim(); el.dataset.r = cs.getPropertyValue('--r').trim(); }
       let sx, sy, ox, oy, moved = false, id = null;
       el.addEventListener('pointerdown', e => {
         if (e.button) return;
@@ -177,6 +199,7 @@
     if (tidy) tidy.addEventListener('click', () => {
       const on = tidy.getAttribute('aria-pressed') !== 'true';
       tidy.setAttribute('aria-pressed', on);
+      if (mobile()) { layoutMobile(on); return; }
       if (!on) { items.forEach(home); return; }
       const m = mobile(), books = items.filter(i => i.classList.contains('book')), qs = items.filter(i => !i.classList.contains('book'));
       books.forEach((el, i) => { el.style.setProperty('--x', m ? 4 + (i % 2) * 50 : 10 + i * 28); el.style.setProperty('--y', m ? 8 + Math.floor(i / 2) * 32 : 11); el.style.setProperty('--r', '0deg'); });
