@@ -52,7 +52,9 @@ collections:
               - { label: "Headline (dark line)", name: line1, widget: string }
               - { label: "Headline (grey line)", name: line2, widget: string }
               - { label: "Subtitle", name: sub, widget: string }
-              - { label: "Portrait (white or transparent background works best)", name: portrait, widget: image }
+              - { label: "Hero picture (transparent PNG works best; it is redrawn as dots)", name: portrait, widget: image }
+              - { label: "Hero picture description", name: portrait_alt, widget: string, required: false }
+              - { label: "Share image", name: og_image, widget: image, required: false }
               - { label: "Handwritten note", name: note, widget: string }
               - { label: "Speech bubble", name: bubble, widget: string }
               - { label: "Floating words", name: glyphs, widget: list, field: { label: Item, name: item, widget: string } }
@@ -325,7 +327,7 @@ collections:
           - { label: "Small label", name: kicker, widget: string }
           - { label: "Title (dark)", name: title1, widget: string }
           - { label: "Title (grey)", name: title2, widget: string }
-          - { label: "Photo", name: portrait, widget: image }
+          - { label: "Picture", name: portrait, widget: image }
           - { label: "Handwritten note on photo", name: note, widget: string }
           - label: "Numbers"
             name: stats
