@@ -58,7 +58,7 @@
     const frame = (now) => {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
       let moving = false; const R = Math.max(60, W * 0.15), R2 = R * R, acc = [];
-      ctx.fillStyle = '#141414';
+      ctx.fillStyle = '#141C3A';
       for (const p of P) {
         if (now - t0 > p.delay) {
           const dx = p.x - mouse.x, dy = p.y - mouse.y, d2 = dx * dx + dy * dy;
@@ -69,7 +69,7 @@
         if (p.c) { acc.push(p); continue; }
         ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.2832); ctx.fill();
       }
-      ctx.fillStyle = '#4f2bff';
+      ctx.fillStyle = '#6E07F3';
       for (const p of acc) { ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 1.15, 0, 6.2832); ctx.fill(); }
       if (moving || mouse.x > -1e3) requestAnimationFrame(frame); else running = false;
     };

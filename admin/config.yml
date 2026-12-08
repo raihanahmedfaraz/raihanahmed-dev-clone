@@ -70,7 +70,7 @@ collections:
                   - { label: "Before pill", name: pre, widget: string, required: false }
                   - { label: "Pill word", name: pill, widget: string }
                   - { label: "After pill", name: post, widget: string }
-                  - { label: "Pill colour", name: color, widget: select, options: [blue, pink, green, orange] }
+                  - { label: "Pill colour", name: color, widget: select, options: [purple, mint, navy] }
           - label: "Process (pinned story)"
             name: process
             widget: object
