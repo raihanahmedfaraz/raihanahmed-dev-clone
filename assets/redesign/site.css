@@ -79,7 +79,7 @@ section{position:relative}
   --q:clamp(0, (var(--p) - .38) * 5, 1);opacity:var(--q);filter:blur(calc((1 - var(--q)) * 14px));transform:translateY(calc((1 - var(--q)) * 30px))}
 .stage{position:relative;flex:1;width:min(560px,92vw);margin-top:2vh;
   transform:translateY(calc(var(--p) * -4vh)) scale(calc(1 + var(--p) * .06))}
-.portrait{margin:0;position:absolute;inset:0 -60%;display:flex;justify-content:center;align-items:flex-end;pointer-events:none}
+.portrait{margin:0;position:absolute;inset:0 -8%;display:flex;justify-content:center;align-items:flex-end;pointer-events:none}
 .portrait canvas{display:block;cursor:crosshair;touch-action:pan-y;pointer-events:auto}
 .portrait-src{position:absolute;bottom:0;height:100%;width:auto;opacity:0;pointer-events:none}
 .no-canvas .portrait-src{opacity:1;filter:grayscale(1) contrast(1.15);mix-blend-mode:multiply}

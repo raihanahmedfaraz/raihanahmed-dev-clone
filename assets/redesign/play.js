@@ -206,7 +206,7 @@
   if (hero) {
     const img = $('.portrait-src', hero), cv = $('canvas', hero);
     if (img && cv) {
-      const st = new Stipple(hero, img, { canvas: cv, align: 'bottom' });
+      const st = new Stipple(hero, img, { canvas: cv, align: 'bottom', pad: 24 });
       const bar = $('.toys');
       if (bar) wireToys(bar, st);
     }
