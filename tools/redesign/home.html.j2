@@ -38,7 +38,7 @@
       <div class="glyphs" aria-hidden="true">{% for g in hero.glyphs %}<span>{{ g }}</span>{% endfor %}</div>
       <figure class="portrait">
         <canvas class="dots" aria-hidden="true"></canvas>
-        <img class="portrait-src" src="{{ hero.portrait }}" alt="Portrait of Raihan Ahmed" width="768" height="881">
+        <img class="portrait-src" src="{{ hero.portrait_dots or hero.portrait }}" alt="Portrait of Raihan Ahmed">
       </figure>
       <div class="note" aria-hidden="true"><span>{{ hero.note }}</span>
         <svg viewBox="0 0 120 60" fill="none"><path d="M4 8 C 24 50, 70 58, 110 36"/><path d="M98 27 L111 36 L97 44"/></svg></div>

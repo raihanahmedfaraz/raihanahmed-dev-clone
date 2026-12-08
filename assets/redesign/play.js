@@ -22,7 +22,7 @@
 
   class Stipple {
     constructor(box, img, opts = {}) {
-      this.box = box; this.img = img; this.align = opts.align || 'center';
+      this.box = box; this.img = img; this.align = opts.align || 'center'; this.pad = opts.pad ?? 40;
       this.density = opts.density || 165;
       this.cv = opts.canvas || document.createElement('canvas');
       if (!this.cv.parentNode) box.appendChild(this.cv);
@@ -36,19 +36,23 @@
         this.setMouse(e.clientX, e.clientY); this.burst(this.mouse.x, this.mouse.y, 0.3);
         if (e.pointerType !== 'mouse') setTimeout(() => { this.mouse.x = this.mouse.y = -1e4; }, 140);
       });
+      addEventListener('scroll', () => { if (this.mouse.x > -1e3) { this.mouse.x = this.mouse.y = -1e4; this.kick(); } }, { passive: true });
       const go = () => this.build();
       if (img.complete && img.naturalWidth) go(); else img.addEventListener('load', go, { once: true });
       let rt, lastW = innerWidth;
       addEventListener('resize', () => { if (innerWidth === lastW) return; lastW = innerWidth; clearTimeout(rt); rt = setTimeout(go, 200); });
     }
     build() {
-      const { img, cv, box } = this, b = box.getBoundingClientRect();
-      let W = b.width, H = W * img.naturalHeight / img.naturalWidth;
-      if (H > b.height) { H = b.height; W = H * img.naturalWidth / img.naturalHeight; }
-      if (!W || !H) return;
+      const { img, cv, box, pad } = this, b = box.getBoundingClientRect();
+      // the canvas is a little larger than the picture, so dots pushed past its edge never get cut off
+      const bw = b.width - pad * 2, bh = b.height - pad;
+      let W = bw, H = W * img.naturalHeight / img.naturalWidth;
+      if (H > bh) { H = bh; W = H * img.naturalWidth / img.naturalHeight; }
+      if (!W || !H || W < 0 || H < 0) return;
       this.W = W; this.H = H;
       const dpr = this.dpr = Math.min(devicePixelRatio || 1, 2);
-      cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px';
+      const CW = W + pad * 2, CH = H + pad;
+      cv.width = Math.round(CW * dpr); cv.height = Math.round(CH * dpr); cv.style.width = CW + 'px'; cv.style.height = CH + 'px';
       // halftone grid: one dot per cell, rows offset like a print screen
       const cap = innerWidth < 760 ? 9000 : 16000;   // keep phones smooth
       const s = this.s = Math.max(innerWidth < 760 ? 3.3 : 2.8, W / this.density, Math.sqrt(W * H * 0.62 / cap));
@@ -118,7 +122,7 @@
       else for (const p of this.P) { p.vy -= rnd(8, 18); p.vx += rnd(-3, 3); }
       this.kick();
     }
-    setMouse(cx, cy) { const b = this.cv.getBoundingClientRect(); this.mouse.x = cx - b.left; this.mouse.y = cy - b.top; this.kick(); }
+    setMouse(cx, cy) { const b = this.cv.getBoundingClientRect(); this.mouse.x = cx - b.left - this.pad; this.mouse.y = cy - b.top - this.pad; this.kick(); }
     burst(x, y, f = 0.3) {
       const R = this.W * 0.3;
       for (const p of this.P) { const dx = p.x - x, dy = p.y - y, d = Math.hypot(dx, dy) || 1; if (d < R) { p.vx += dx / d * (R - d) * f; p.vy += dy / d * (R - d) * f; } }
@@ -133,7 +137,8 @@
     kick(redraw) { if (redraw) this.dirty = true; if (!this.running) { this.running = true; requestAnimationFrame(t => this.frame(t)); } }
     frame(now) {
       const { ctx, W, H, mouse } = this; if (!W) { this.running = false; return; }
-      ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+      const pad = this.pad;
+      ctx.setTransform(this.dpr, 0, 0, this.dpr, pad * this.dpr, pad * this.dpr); ctx.clearRect(-pad, -pad, W + pad * 2, H + pad);
       let moving = false; const R = Math.max(60, W * 0.15), R2 = R * R;
       const pal = PALETTES[this.pal], shape = SHAPES[this.shape];
       const goal = this.gravity ? 0.44 : 1;
@@ -219,7 +224,7 @@
       if (!st) {
         wrap = document.createElement('div'); wrap.className = 'dot-layer'; wrap.setAttribute('aria-hidden', 'true');
         card.insertBefore(wrap, bar || null);
-        requestAnimationFrame(() => { st = new Stipple(wrap, img, { density: 150 }); if (bar) wireToys(bar, st, { photo: toPhoto }); });
+        requestAnimationFrame(() => { st = new Stipple(wrap, img, { density: 150, pad: 16 }); if (bar) wireToys(bar, st, { photo: toPhoto }); });
       } else { st.build(); }
     });
   });
