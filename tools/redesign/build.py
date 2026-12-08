@@ -4,7 +4,8 @@
 1. Renders the homepage (index.html) from content/home.json (edited in Decap CMS).
 2. Renders the blog from content/posts/*.md + content/blog.json: every post,
    /articles/, category, author and date archive pages.
-3. Re-skins every other page: swaps the old WordPress header/footer for the new
+3. Renders About, Mentorship, Contact and the inquiry forms from content/*.json.
+4. Re-skins every other page: swaps the old WordPress header/footer for the new
    ones and links the shared redesign stylesheet/script. Page content is left as
    is, so those pages stay editable as raw HTML in Decap. Safe to run repeatedly.
 
@@ -195,6 +196,25 @@ def render_blog(env, common, blog, posts):
                                                          body_class="is-post"))
 
 
+def render_inner(env, common, blog):
+    """About, Mentorship and the contact/inquiry form pages, from content/*.json."""
+    load = lambda n: json.loads((ROOT / "content" / f"{n}.json").read_text(encoding="utf-8"))
+    about, ment, forms = load("about"), load("mentorship"), load("forms")
+    base = dict(common, blog=blog, forms=forms, og_type="website", body_class="is-inner")
+    yield "about-raihan-ahmed/index.html", env.get_template("about.html.j2").render(**dict(
+        base, about=about, page_title=about["seo_title"], page_desc=about["seo_description"],
+        page_url="/about-raihan-ahmed/", page_image=about["portrait"], nav_key="about-raihan-ahmed/"))
+    yield "mentorship/index.html", env.get_template("mentorship.html.j2").render(**dict(
+        base, mentorship=ment, page_title=ment["seo_title"], page_desc=ment["seo_description"],
+        page_url="/mentorship/", page_image=ment["image"], nav_key="mentorship/"))
+    tpl = env.get_template("form.html.j2")
+    for pg in forms["pages"]:
+        nav = "mentorship/" if pg["slug"] == "mentorship-inquiry" else "contact/"
+        yield f"{pg['slug']}/index.html", tpl.render(**dict(
+            base, page=pg, page_title=pg["seo_title"], page_desc=pg["seo_description"],
+            page_url=f"/{pg['slug']}/", page_image="", nav_key=nav, body_class="is-form"))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out-dir", default=str(ROOT))
@@ -233,6 +253,13 @@ def main():
         dst.parent.mkdir(parents=True, exist_ok=True)
         dst.write_text(html, encoding="utf-8")
     print(f"blog: {len(posts)} posts, {len(generated)} pages")
+    for rel, html in render_inner(env, nav_common, blog):
+        generated.add(rel)
+        if a.preview:
+            html = relativize(html, rel.count("/"))
+        dst = out / rel
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        dst.write_text(html, encoding="utf-8")
 
     header = env.get_template("_header.html.j2").render(**nav_common)
     footer = env.get_template("_footer.html.j2").render(**common)

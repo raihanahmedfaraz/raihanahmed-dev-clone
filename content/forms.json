@@ -1,0 +1,223 @@
+{
+  "side_title": "Other ways to work together",
+  "socials_title": "Or find me on",
+  "success_title": "Thanks, it's on its way!",
+  "success_text": "I read every message myself and usually reply within two working days.",
+  "error_text": "Something went wrong sending that. Please try again in a minute.",
+  "pages": [
+    {
+      "slug": "contact",
+      "nav": "Say hello",
+      "kicker": "Contact",
+      "title": "Thanks for taking the time to reach out.",
+      "title2": "How can I help you today?",
+      "seo_title": "Contact – Raihan Ahmed",
+      "seo_description": "Get in touch with Raihan Ahmed.",
+      "submit": "Send message",
+      "fields": [
+        {
+          "label": "Name",
+          "name": "name",
+          "type": "text",
+          "required": false,
+          "placeholder": "Your name"
+        },
+        {
+          "label": "Email",
+          "name": "email",
+          "type": "email",
+          "required": true,
+          "placeholder": "you@company.com"
+        },
+        {
+          "label": "Message",
+          "name": "message",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "Tell me a little about it…"
+        }
+      ]
+    },
+    {
+      "slug": "project-planner",
+      "nav": "Plan a project",
+      "kicker": "Project planner",
+      "title": "I’m excited to learn about your project.",
+      "title2": "Ready to get started?",
+      "seo_title": "Project Planner – Raihan Ahmed",
+      "seo_description": "Tell Raihan Ahmed about your project.",
+      "submit": "Send project brief",
+      "fields": [
+        {
+          "label": "Name",
+          "name": "name",
+          "type": "text",
+          "required": false,
+          "placeholder": "Your name"
+        },
+        {
+          "label": "Email",
+          "name": "email",
+          "type": "email",
+          "required": true,
+          "placeholder": "you@company.com"
+        },
+        {
+          "label": "Type of project",
+          "name": "project_type",
+          "type": "choice",
+          "required": true,
+          "placeholder": "",
+          "options": [
+            "Website Design & Development",
+            "Apps Development",
+            "Google Ads",
+            "Meta Marketing",
+            "SEO",
+            "Software Development",
+            "AI Agent"
+          ]
+        },
+        {
+          "label": "Budget",
+          "name": "budget",
+          "type": "choice",
+          "required": false,
+          "placeholder": "",
+          "options": [
+            "$0–$200",
+            "$200–$1,000",
+            "$1,000–$2,500",
+            "$2,500–$5,000",
+            "$5,000+"
+          ]
+        },
+        {
+          "label": "Additional details",
+          "name": "message",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "Goals, timeline, links…"
+        }
+      ]
+    },
+    {
+      "slug": "mentorship-inquiry",
+      "nav": "Mentorship",
+      "kicker": "Mentorship inquiry",
+      "title": "I'm eager to explore mentorship with you!",
+      "title2": "Tell me a bit about yourself.",
+      "seo_title": "Mentorship Inquiry – Raihan Ahmed",
+      "seo_description": "Ask Raihan Ahmed about mentorship.",
+      "submit": "Send inquiry",
+      "fields": [
+        {
+          "label": "Name",
+          "name": "name",
+          "type": "text",
+          "required": false,
+          "placeholder": "Your name"
+        },
+        {
+          "label": "Email",
+          "name": "email",
+          "type": "email",
+          "required": true,
+          "placeholder": "you@company.com"
+        },
+        {
+          "label": "Type of mentorship",
+          "name": "mentorship_type",
+          "type": "choice",
+          "required": true,
+          "placeholder": "",
+          "options": [
+            "Spot Mentoring",
+            "Production Support",
+            "Tailored Learning"
+          ]
+        },
+        {
+          "label": "Desired outcome",
+          "name": "outcome",
+          "type": "choice",
+          "required": false,
+          "placeholder": "",
+          "options": [
+            "Fill Knowledge Gaps",
+            "Make A Career Pivot",
+            "Other"
+          ]
+        },
+        {
+          "label": "Message",
+          "name": "message",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "Where are you now, and where do you want to be?"
+        }
+      ]
+    },
+    {
+      "slug": "startup-inquiry",
+      "nav": "Startups",
+      "kicker": "Startup inquiry",
+      "title": "Want to discuss a startup collaboration?",
+      "title2": "I'm most definitely game.",
+      "seo_title": "Startup Inquiry – Raihan Ahmed",
+      "seo_description": "Talk to Raihan Ahmed about a startup collaboration.",
+      "submit": "Send inquiry",
+      "fields": [
+        {
+          "label": "Name",
+          "name": "name",
+          "type": "text",
+          "required": false,
+          "placeholder": "Your name"
+        },
+        {
+          "label": "Email",
+          "name": "email",
+          "type": "email",
+          "required": true,
+          "placeholder": "you@company.com"
+        },
+        {
+          "label": "Which project?",
+          "name": "project",
+          "type": "choice",
+          "required": true,
+          "placeholder": "",
+          "options": [
+            "Guide Galaxy",
+            "AmarUni",
+            "Ryan Fusion",
+            "New Project",
+            "I have an idea",
+            "Others"
+          ]
+        },
+        {
+          "label": "Your interest",
+          "name": "interest",
+          "type": "choice",
+          "required": false,
+          "placeholder": "",
+          "options": [
+            "Collaborator",
+            "Investor",
+            "Founder",
+            "Co-founder"
+          ]
+        },
+        {
+          "label": "Additional details",
+          "name": "message",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "Tell me what you have in mind…"
+        }
+      ]
+    }
+  ]
+}

@@ -21,8 +21,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400..700&family=JetBrains+Mono:wght@400;500&family=Reenie+Beanie&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ asset }}site.css">
 <link rel="stylesheet" href="{{ asset }}blog.css">
+<link rel="stylesheet" href="{{ asset }}inner.css">
 </head>
-<body class="rd-page rd-blog {{ body_class }}" data-nav="articles/">
+<body class="rd-page rd-blog {{ body_class }}" data-nav="{{ nav_key or 'articles/' }}">
 <a class="skip" href="#main">Skip to content</a>
 <span id="top"></span>
 {% include "_header.html.j2" %}
@@ -33,5 +34,6 @@
 <div class="grain" aria-hidden="true"></div>
 <script src="{{ asset }}site.js" defer></script>
 <script src="{{ asset }}blog.js" defer></script>
+<script src="{{ asset }}inner.js" defer></script>
 </body>
 </html>

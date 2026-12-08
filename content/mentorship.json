@@ -1,0 +1,146 @@
+{
+  "seo_title": "Mentorship – Raihan Ahmed",
+  "seo_description": "One-to-one mentorship in entrepreneurship, web development and digital marketing with Raihan Ahmed.",
+  "kicker": "Mentorship",
+  "title1": "I haven't met you, and this is crazy…",
+  "title2": "But if you need a mentor, then email me maybe.",
+  "image": "/wp-content/uploads/2024/11/Untitled-design-2.png",
+  "plans_title": "Chasing your dream is tough.",
+  "plans_sub": "Pick a track. Every session is one-to-one and built around where you are right now.",
+  "plans": [
+    {
+      "name": "Entrepreneurship",
+      "price": "$999",
+      "skills": "Sales, Communication, Leads, Clients",
+      "for_label": "Good for",
+      "for": "Entrepreneurs",
+      "cta": "Book a session",
+      "href": "/mentorship-inquiry/",
+      "featured": true,
+      "flag": "Most in-depth"
+    },
+    {
+      "name": "Web Development",
+      "price": "$299",
+      "skills": "HTML, CSS, JS, Java, OOP",
+      "for_label": "Great for",
+      "for": "Freshers",
+      "cta": "Improve your chops",
+      "href": "/mentorship-inquiry/",
+      "featured": false,
+      "flag": ""
+    },
+    {
+      "name": "Digital Marketing",
+      "price": "$299",
+      "skills": "Google Ads, Meta, SEO",
+      "for_label": "Best for",
+      "for": "Startups / Businesses",
+      "cta": "Start your journey",
+      "href": "/mentorship-inquiry/",
+      "featured": false,
+      "flag": ""
+    }
+  ],
+  "band_title": "If you're wanting to level up, mentorship helps.",
+  "band_cta": "Introduce yourself",
+  "band_href": "/mentorship-inquiry/",
+  "benefits_title": "Benefits of Mentorship",
+  "benefits": [
+    {
+      "name": "Tools",
+      "text": "I'll help you build confidence and skill in your design tools."
+    },
+    {
+      "name": "Resources",
+      "text": "I'll point you towards informative content to learn from."
+    },
+    {
+      "name": "Networking",
+      "text": "I'll connect you with other pros to expand your reach."
+    },
+    {
+      "name": "Opportunity",
+      "text": "I'll make introductions and help you source potential work."
+    },
+    {
+      "name": "Growth",
+      "text": "I'll uncover blind spots and accelerate your growth."
+    }
+  ],
+  "map_title": "I’ve mentored talented people from all over the world",
+  "map_image": "/wp-content/uploads/2024/11/mentee-map-scaled.webp",
+  "logos_title": "And many have worked for high profile companies:",
+  "logos": [
+    {
+      "name": "Upwork",
+      "image": "/wp-content/uploads/2024/11/UpWork.png"
+    },
+    {
+      "name": "UNICEF",
+      "image": "/wp-content/uploads/2024/11/Unicef.png"
+    },
+    {
+      "name": "Fiverr",
+      "image": "/wp-content/uploads/2024/11/Fiverr.png"
+    },
+    {
+      "name": "eBay",
+      "image": "/wp-content/uploads/2024/11/Ebay.png"
+    },
+    {
+      "name": "Amazon",
+      "image": "/wp-content/uploads/2024/11/Amazon.png"
+    },
+    {
+      "name": "DIU",
+      "image": "/wp-content/uploads/2024/11/DIU.png"
+    },
+    {
+      "name": "GOWin",
+      "image": "/wp-content/uploads/2024/11/GOWin.png"
+    },
+    {
+      "name": "Freepik",
+      "image": "/wp-content/uploads/2024/11/Freepik.png"
+    }
+  ],
+  "style_title": "My Mentoring Style",
+  "style": [
+    {
+      "name": "Authenticity",
+      "text": "No sugar-coated critiques here. I care about your growth too much to not keep it real. We'll tear things down and rebuild them better, together."
+    },
+    {
+      "name": "Humility",
+      "text": "I don’t profess to be at the top of the talent pool, because I know there is still much for me to master. Web Development, Digital Marketing, Entrepreneurship is a moving target I'm hunting every day."
+    },
+    {
+      "name": "Equality",
+      "text": "To me, you're more than just a mentee. You’re a designer — an industry peer. I’m not the only one teaching and you’re not the only one learning."
+    },
+    {
+      "name": "Transparency",
+      "text": "I don’t have all the answers, but I’m happy to point you towards useful resources and share what I've learned from my own personal journey."
+    }
+  ],
+  "reviews_title": "Happy Mentees",
+  "reviews": [
+    {
+      "quote": "I like the break down of the keyword process. The explanations were explained to be understandable. I have learned how to research and implement. Thanks so much I have enjoyed this course.",
+      "name": "Monique Monia",
+      "role": "Student, Digital Marketing",
+      "photo": "/wp-content/uploads/2024/11/Sept-25-medium.jpg"
+    },
+    {
+      "quote": "Really good intro to working with WordPress and Elementor. I had to start learning WordPress and Elementor to post content from my company's product pages and this was perfect for what I needed to do.",
+      "name": "Vineeta Singh",
+      "role": "Student, Developer",
+      "photo": "/wp-content/uploads/2024/11/VineetaSinghjpg-1709202897464.jpeg"
+    }
+  ],
+  "cta_title": "Ready when you are.",
+  "cta_sub": "Tell me where you are and where you want to be. I'll reply within a couple of days.",
+  "cta_label": "Introduce yourself",
+  "cta_href": "/mentorship-inquiry/"
+}

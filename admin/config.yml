@@ -310,45 +310,189 @@ collections:
           - { label: "'Keep reading' title (dark)", name: more_title1, widget: string }
           - { label: "'Keep reading' title (grey)", name: more_title2, widget: string }
           - { label: "Back link label", name: back_label, widget: string }
+  - name: site_pages
+    label: "Pages"
+    editor:
+      preview: false
+    files:
+      - name: about
+        label: "About"
+        file: content/about.json
+        format: json
+        fields:
+          - { label: "SEO title", name: seo_title, widget: string }
+          - { label: "SEO description", name: seo_description, widget: text }
+          - { label: "Small label", name: kicker, widget: string }
+          - { label: "Title (dark)", name: title1, widget: string }
+          - { label: "Title (grey)", name: title2, widget: string }
+          - { label: "Photo", name: portrait, widget: image }
+          - { label: "Handwritten note on photo", name: note, widget: string }
+          - label: "Numbers"
+            name: stats
+            widget: list
+            summary: "{{fields.value}} {{fields.label}}"
+            fields:
+              - { label: "Number", name: value, widget: string }
+              - { label: "Label", name: label, widget: string }
+          - { label: "Bio title", name: bio_title, widget: string }
+          - { label: "Bio", name: bio, widget: text }
+          - { label: "Experience small label", name: experience_kicker, widget: string }
+          - { label: "Experience title", name: experience_title, widget: string }
+          - label: "Experience"
+            name: experience
+            widget: list
+            summary: "{{fields.org}} ({{fields.dates}})"
+            fields:
+              - { label: "Dates", name: dates, widget: string }
+              - { label: "Company", name: org, widget: string }
+              - { label: "Role", name: role, widget: string }
+              - { label: "Logo", name: logo, widget: image }
+          - { label: "Certifications small label", name: cert_kicker, widget: string }
+          - { label: "Certifications title", name: cert_title, widget: string }
+          - label: "Certifications"
+            name: certs
+            widget: list
+            summary: "{{fields.title}} ({{fields.issuer}})"
+            fields:
+              - { label: "Issued", name: issued, widget: string }
+              - { label: "Title", name: title, widget: string }
+              - { label: "Issuer", name: issuer, widget: string }
+              - { label: "Detail (duration or score)", name: detail, widget: string }
+              - { label: "Logo", name: logo, widget: image }
+              - { label: "Certificate link (optional)", name: link, widget: string, required: false }
+          - { label: "Education small label", name: edu_kicker, widget: string }
+          - { label: "Education title", name: edu_title, widget: string }
+          - label: "Education"
+            name: education
+            widget: list
+            summary: "{{fields.org}} ({{fields.dates}})"
+            fields:
+              - { label: "Dates", name: dates, widget: string }
+              - { label: "School", name: org, widget: string }
+              - { label: "Course", name: role, widget: string }
+              - { label: "Logo", name: logo, widget: image }
+          - { label: "'Fusion' title", name: fusion_title, widget: string }
+          - { label: "'Fusion' text", name: fusion_text, widget: text }
+          - { label: "Floating labels", name: labels, widget: list }
+          - { label: "Closing title", name: cta_title, widget: string }
+          - { label: "Button label", name: cta_label, widget: string }
+          - { label: "Button link", name: cta_href, widget: string }
+          - { label: "Resume button label", name: resume_label, widget: string }
+          - { label: "Resume link (leave empty to hide)", name: resume_href, widget: string, required: false }
+      - name: mentorship
+        label: "Mentorship"
+        file: content/mentorship.json
+        format: json
+        fields:
+          - { label: "SEO title", name: seo_title, widget: string }
+          - { label: "SEO description", name: seo_description, widget: text }
+          - { label: "Small label", name: kicker, widget: string }
+          - { label: "Title (dark)", name: title1, widget: string }
+          - { label: "Title (grey)", name: title2, widget: string }
+          - { label: "Image", name: image, widget: image }
+          - { label: "Plans title", name: plans_title, widget: string }
+          - { label: "Plans intro", name: plans_sub, widget: text, required: false }
+          - label: "Plans"
+            name: plans
+            widget: list
+            summary: "{{fields.name}} {{fields.price}}"
+            fields:
+              - { label: "Name", name: name, widget: string }
+              - { label: "Price", name: price, widget: string }
+              - { label: "Skills (comma separated)", name: skills, widget: string }
+              - { label: "'Good for' label", name: for_label, widget: string }
+              - { label: "Good for", name: for, widget: string }
+              - { label: "Button label", name: cta, widget: string }
+              - { label: "Button link", name: href, widget: string }
+              - { label: "Highlight this plan", name: featured, widget: boolean, required: false }
+              - { label: "Corner tag (optional)", name: flag, widget: string, required: false }
+          - { label: "Purple band title", name: band_title, widget: string }
+          - { label: "Purple band button", name: band_cta, widget: string }
+          - { label: "Purple band link", name: band_href, widget: string }
+          - { label: "Benefits title", name: benefits_title, widget: string }
+          - label: "Benefits"
+            name: benefits
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { label: "Name", name: name, widget: string }
+              - { label: "Text", name: text, widget: text }
+          - { label: "Map title", name: map_title, widget: string }
+          - { label: "Map image", name: map_image, widget: image }
+          - { label: "Logos title", name: logos_title, widget: string }
+          - label: "Logos"
+            name: logos
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { label: "Name", name: name, widget: string }
+              - { label: "Logo", name: image, widget: image }
+          - { label: "Style title", name: style_title, widget: string }
+          - label: "Mentoring style"
+            name: style
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { label: "Name", name: name, widget: string }
+              - { label: "Text", name: text, widget: text }
+          - { label: "Reviews title", name: reviews_title, widget: string }
+          - label: "Reviews"
+            name: reviews
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { label: "Quote", name: quote, widget: text }
+              - { label: "Name", name: name, widget: string }
+              - { label: "Role", name: role, widget: string }
+              - { label: "Photo", name: photo, widget: image }
+          - { label: "Closing title", name: cta_title, widget: string }
+          - { label: "Closing text", name: cta_sub, widget: text, required: false }
+          - { label: "Closing button", name: cta_label, widget: string }
+          - { label: "Closing link", name: cta_href, widget: string }
+      - name: forms
+        label: "Contact & inquiry forms"
+        file: content/forms.json
+        format: json
+        fields:
+          - { label: "'Other ways' label", name: side_title, widget: string }
+          - { label: "'Find me on' label", name: socials_title, widget: string }
+          - { label: "Thank-you title", name: success_title, widget: string }
+          - { label: "Thank-you text", name: success_text, widget: text }
+          - { label: "Error text", name: error_text, widget: string }
+          - label: "Form pages"
+            name: pages
+            widget: list
+            allow_add: false
+            summary: "/{{fields.slug}}/"
+            fields:
+              - { label: "Page address (don't change)", name: slug, widget: string }
+              - { label: "Short name (used in links)", name: nav, widget: string }
+              - { label: "Small label", name: kicker, widget: string }
+              - { label: "Title (dark)", name: title, widget: string }
+              - { label: "Title (grey)", name: title2, widget: string }
+              - { label: "SEO title", name: seo_title, widget: string }
+              - { label: "SEO description", name: seo_description, widget: string }
+              - { label: "Send button", name: submit, widget: string }
+              - label: "Fields"
+                name: fields
+                widget: list
+                summary: "{{fields.label}} ({{fields.type}})"
+                fields:
+                  - { label: "Label", name: label, widget: string }
+                  - { label: "Field id (don't change)", name: name, widget: string }
+                  - { label: "Type", name: type, widget: select, options: [text, email, textarea, choice] }
+                  - { label: "Required", name: required, widget: boolean, required: false }
+                  - { label: "Placeholder", name: placeholder, widget: string, required: false }
+                  - { label: "Choices (for type 'choice')", name: options, widget: list, required: false }
   - name: pages
-    label: Pages
+    label: "Other pages (raw HTML)"
     format: raw-html
     extension: html
     editor:
       preview: false
     files:
-      - name: page6
-        label: "/about-raihan-ahmed/"
-        file: about-raihan-ahmed/index.html
-        fields:
-          - { name: body, label: HTML, widget: code, default_language: html, output_code_only: true, allow_language_selection: false }
-      - name: page13
-        label: "/contact/"
-        file: contact/index.html
-        fields:
-          - { name: body, label: HTML, widget: code, default_language: html, output_code_only: true, allow_language_selection: false }
       - name: page15
         label: "/forma/"
         file: forma/index.html
-        fields:
-          - { name: body, label: HTML, widget: code, default_language: html, output_code_only: true, allow_language_selection: false }
-      - name: page21
-        label: "/mentorship/"
-        file: mentorship/index.html
-        fields:
-          - { name: body, label: HTML, widget: code, default_language: html, output_code_only: true, allow_language_selection: false }
-      - name: page22
-        label: "/mentorship-inquiry/"
-        file: mentorship-inquiry/index.html
-        fields:
-          - { name: body, label: HTML, widget: code, default_language: html, output_code_only: true, allow_language_selection: false }
-      - name: page23
-        label: "/project-planner/"
-        file: project-planner/index.html
-        fields:
-          - { name: body, label: HTML, widget: code, default_language: html, output_code_only: true, allow_language_selection: false }
-      - name: page24
-        label: "/startup-inquiry/"
-        file: startup-inquiry/index.html
         fields:
           - { name: body, label: HTML, widget: code, default_language: html, output_code_only: true, allow_language_selection: false }
