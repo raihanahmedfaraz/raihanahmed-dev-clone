@@ -11,7 +11,10 @@ ORIGIN = f"https://{HOST}"
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
 REPO = Path(__file__).resolve().parents[2]
 WORK = Path("/tmp/mirror")
-KEEP = {".git", ".github", "admin", "oauth", "README.md", ".htaccess", ".gitignore"}
+KEEP = {".git", ".github", "admin", "oauth", "tools", "README.md", ".htaccess", ".gitignore"}
+# On the Hostinger account the live WordPress files sit next to us; lazy-loaded
+# plugin/theme scripts (webpack chunks) are copied from there, read-only.
+LOCAL_WP = Path(os.path.expanduser("~/domains/raihanahmed.dev/public_html"))
 TEXT_EXT = {".html", ".css", ".js", ".json", ".xml", ".svg", ".txt"}
 
 
@@ -98,6 +101,29 @@ def missing_assets():
     return sorted(u for u in want if not (WORK / u.lstrip("/")).exists())
 
 
+def copy_local_js():
+    if not LOCAL_WP.is_dir():
+        print("no local WordPress copy, skipping lazy chunks")
+        return
+    n = 0
+    for kind in ("plugins", "themes"):
+        base = WORK / "wp-content" / kind
+        if not base.is_dir():
+            continue
+        for d in base.iterdir():
+            src = LOCAL_WP / "wp-content" / kind / d.name / "assets"
+            if not src.is_dir():
+                continue
+            for f in src.rglob("*"):
+                if f.is_file() and f.suffix in (".js", ".css", ".json", ".woff", ".woff2", ".ttf", ".svg"):
+                    dst = WORK / f.relative_to(LOCAL_WP)
+                    if not dst.exists():
+                        dst.parent.mkdir(parents=True, exist_ok=True)
+                        shutil.copy2(f, dst)
+                        n += 1
+    print(f"copied {n} plugin/theme asset files from the local WordPress folder")
+
+
 def rewrite_urls():
     pats = [
         (f"https://{HOST}", ""), (f"http://{HOST}", ""), (f"//{HOST}", ""),
@@ -176,6 +202,7 @@ def main():
             break
         wget([ORIGIN + u for u in miss], recursive=False)
         strip_query_names()
+    copy_local_js()
     rewrite_urls()
     if not (WORK / "index.html").exists():
         sys.exit("Mirror failed: no index.html")
