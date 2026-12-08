@@ -79,18 +79,18 @@ section{position:relative}
   --q:clamp(0, (var(--p) - .38) * 5, 1);opacity:var(--q);filter:blur(calc((1 - var(--q)) * 14px));transform:translateY(calc((1 - var(--q)) * 30px))}
 .stage{position:relative;flex:1;width:min(560px,92vw);margin-top:2vh;
   transform:translateY(calc(var(--p) * -4vh)) scale(calc(1 + var(--p) * .06))}
-.portrait{margin:0;position:absolute;inset:0;display:flex;justify-content:center;align-items:flex-end}
-.portrait canvas{height:100%;max-width:100%;cursor:crosshair;touch-action:pan-y}
+.portrait{margin:0;position:absolute;inset:0 -60%;display:flex;justify-content:center;align-items:flex-end;pointer-events:none}
+.portrait canvas{display:block;cursor:crosshair;touch-action:pan-y;pointer-events:auto}
 .portrait-src{position:absolute;bottom:0;height:100%;width:auto;opacity:0;pointer-events:none}
 .no-canvas .portrait-src{opacity:1;filter:grayscale(1) contrast(1.15);mix-blend-mode:multiply}
 .glyphs{position:absolute;inset:-6% -60% 10%;pointer-events:none;opacity:calc(1 - var(--p) * 2.5)}
 .glyphs span{position:absolute;left:50%;top:55%;font:500 13px var(--fm);color:#a9afc2;white-space:nowrap;
   animation:fly var(--t,12s) cubic-bezier(.16,.55,.32,1) var(--d,0s) infinite both}
 @keyframes fly{
-  0%{transform:translate(-50%,-50%) translate(0,0) scale(.55);opacity:0;filter:blur(5px)}
-  28%{opacity:1;filter:blur(0)}
+  0%{transform:translate(-50%,-50%) translate(0,0) scale(.55);opacity:0}
+  28%{opacity:1}
   78%{opacity:.85}
-  100%{transform:translate(-50%,-50%) translate(var(--tx),var(--ty)) scale(1.05);opacity:0;filter:blur(2px)}}
+  100%{transform:translate(-50%,-50%) translate(var(--tx),var(--ty)) scale(1.05);opacity:0}}
 .note{position:absolute;left:-4%;top:30%;z-index:2;width:190px;font:400 30px/.9 var(--fh);color:var(--brand);rotate:-10deg;
   opacity:calc(1 - var(--p) * 3)}
 .note span{animation:fade .6s var(--ease) 1.1s both;display:block}
@@ -375,7 +375,7 @@ section{position:relative}
 .ct-bot .hand{font:400 24px var(--fh);color:#fff}
 
 /* grain */
-.grain{position:fixed;inset:0;z-index:60;pointer-events:none;background:var(--grain);opacity:.045;mix-blend-mode:multiply}
+.grain{position:fixed;inset:0;z-index:60;pointer-events:none;background:var(--grain);opacity:.035}
 
 /* ---------- responsive ---------- */
 @media (max-width:1000px){
