@@ -7,7 +7,7 @@ categories:
 image: "/wp-content/uploads/2026/12/ra-cover-mint.png"
 excerpt: "Life often takes unexpected turns, and Raihan Ahmed’s career journey is a testament to the power of adaptability and continuous learning. Starting as a"
 read_time: 3
-seo_title: "How Raihan Ahmed Transitioned from Mechanical Engineering to the Digital World – Raihan Ahmed"
+seo_title: "Mechanical Engineering to Digital: Raihan Ahmed’s Story"
 seo_description: "Life often takes unexpected turns, and Raihan Ahmed’s career journey is a testament to the power of adaptability and continuous learning. Starting as a"
 ---
 Life often takes unexpected turns, and Raihan Ahmed’s career journey is a testament to the power of adaptability and continuous learning. Starting as a diploma engineer in mechanical engineering, Raihan’s path led him to become a trailblazer in the digital domain, specializing in web development, SEO, and digital marketing. Here’s a closer look at how Raihan successfully switched his career from mechanical engineering to computer engineering and beyond.

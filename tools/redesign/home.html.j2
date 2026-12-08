@@ -3,13 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ seo_title }}</title>
+{% with page_title=seo_title, page_desc=seo_description, page_url="/", page_image=hero.og_image or hero.portrait, page_image_alt="RA monogram" %}{% include "_seo_head.html.j2" %}{% endwith %}
 {% if search_meta %}<meta name="claude:search" content="{{ search_meta }}">
 {% endif %}
-<meta name="description" content="{{ seo_description }}">
-<meta property="og:title" content="{{ seo_title }}">
-<meta property="og:description" content="{{ seo_description }}">
-<meta property="og:image" content="{{ hero.og_image or hero.portrait }}">
 <meta name="theme-color" content="#6E07F3">
 <link rel="icon" href="{{ base }}/wp-content/uploads/2024/11/Raihan-Ahmed-17-150x150.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">

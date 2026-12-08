@@ -1,0 +1,94 @@
+/* raihanahmed.dev content manager: brand skin for Decap CMS.
+   Decap names its styled parts (e.g. "css-1abc-AppHeader"), so these
+   selectors match on the stable part of each class name. */
+:root{
+  --brand:#6E07F3; --brand-d:#5604c4; --mint:#5BE9B9; --ink:#141C3A; --lav:#E7EDF7; --tile:#eff3fa; --line:#dfe5f0; --muted:#5b6385;
+  --fb:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif; --fd:"Bricolage Grotesque","Inter",system-ui,sans-serif; --fm:"JetBrains Mono",ui-monospace,monospace;
+}
+html,body{background:#f6f8fc !important;color:var(--ink);font-family:var(--fb) !important;-webkit-font-smoothing:antialiased}
+body *{font-family:inherit}
+code,pre,[class*="-ControlHint"] code,.cm-editor,.CodeMirror{font-family:var(--fm) !important}
+::selection{background:#d9c4ff}
+
+/* ---------- login ---------- */
+[class*="-StyledAuthenticationPage"]{background:radial-gradient(circle at 20% 15%,#8b3dff 0,transparent 45%),radial-gradient(circle at 85% 90%,#5BE9B9 0,transparent 35%),var(--brand) !important;
+  min-height:100vh;gap:28px}
+[class*="-StyledAuthenticationPage"] [class*="-CustomIconWrapper"] img,[class*="-StyledAuthenticationPage"] img{width:96px !important;height:96px !important;padding:18px;border-radius:28px;background:#fff;box-shadow:0 6px 0 var(--ink)}
+[class*="-StyledAuthenticationPage"] [class*="-LoginButton"]{background:#fff !important;color:var(--ink) !important;border:2px solid var(--ink) !important;border-radius:999px !important;
+  height:52px !important;padding:0 26px !important;font:700 15px var(--fb) !important;box-shadow:0 4px 0 var(--ink) !important;transition:transform .2s}
+[class*="-StyledAuthenticationPage"] [class*="-LoginButton"]:hover{transform:translateY(-2px)}
+[class*="-StyledAuthenticationPage"] [class*="-NetlifyCreditIcon"]{opacity:.35}
+[class*="-StyledAuthenticationPage"] [class*="-PageLogoIcon"],[class*="-StyledAuthenticationPage"] [class*="-DecapLogoIcon"]{display:none}
+.ra-login-note{color:#fff;font:600 15px var(--fb);opacity:.9;text-align:center;margin-top:-6px}
+.ra-login-note b{display:block;font:800 34px/1.05 var(--fd);letter-spacing:-.03em;margin-bottom:6px}
+
+/* ---------- top bar ---------- */
+[class*="-AppHeader"]{font-family:var(--fb)}
+header[class*="-AppHeader"],[class*="-AppHeaderContent"]{background:#fff !important}
+header[class*="-AppHeader"]{box-shadow:none !important;border-bottom:1.5px solid var(--ink) !important}
+[class*="-AppHeaderLogo"] img{width:34px !important;height:34px !important;border-radius:10px}
+[class*="-AppHeaderNavLink"]{color:var(--muted) !important;font-weight:600 !important;border-radius:999px;margin:8px 4px !important;padding:0 16px !important;height:38px !important}
+[class*="-AppHeaderNavLink"]:hover{color:var(--ink) !important;background:var(--tile) !important}
+[class*="-AppHeaderNavLink"].header-link-active,[class*="-AppHeaderNavLink"][aria-current="page"]{color:#fff !important;background:var(--ink) !important}
+[class*="-AppHeaderNavLink"] svg,[class*="-AppHeaderNavLink"] path{color:currentColor !important;fill:currentColor}
+[class*="-AppHeaderQuickNewButton"],[class*="-AppHeaderQuickNewButton"] [class*="-DropdownButton"]{background:var(--brand) !important;color:#fff !important;border-radius:999px !important;font-weight:700 !important;
+  box-shadow:0 3px 0 var(--ink) !important;border:1.5px solid var(--ink) !important}
+[class*="-AppHeaderSiteLink"]{color:var(--brand) !important;font-weight:600}
+[class*="-AppHeaderTestRepoIndicator"]{color:var(--brand) !important}
+
+/* ---------- sidebar ---------- */
+[class*="-SidebarContainer"]{background:#fff !important;border-radius:22px !important;box-shadow:none !important;border:1.5px solid var(--line);padding-bottom:10px}
+[class*="-SidebarHeading"]{font:800 22px var(--fd) !important;letter-spacing:-.02em;color:var(--ink) !important;padding:20px 20px 10px !important}
+[class*="-SidebarNavLink"]{color:var(--muted) !important;font-weight:600 !important;border-radius:12px;margin:2px 10px;padding:11px 12px !important;border-left:0 !important}
+[class*="-SidebarNavLink"]:hover{background:var(--tile) !important;color:var(--ink) !important}
+[class*="-SidebarNavLink"].sidebar-active{background:var(--brand) !important;color:#fff !important}
+[class*="-SidebarNavLink"].sidebar-active svg *{fill:#fff}
+[class*="-SearchContainer"]{border-radius:12px !important;background:var(--tile) !important;margin:6px 10px 12px !important}
+[class*="-SearchInput"]{background:transparent !important;font-family:var(--fb) !important}
+
+/* ---------- collection page ---------- */
+[class*="-CollectionTopContainer"]{background:#fff !important;border-radius:22px !important;box-shadow:none !important;border:1.5px solid var(--line);padding:22px 24px !important}
+[class*="-CollectionTopHeading"]{font:800 30px var(--fd) !important;letter-spacing:-.03em;color:var(--ink) !important}
+[class*="-CollectionTopDescription"]{color:var(--muted) !important;font-size:14.5px !important}
+[class*="-CollectionTopNewButton"],[class*="-StyledButtonPrimary"]{background:var(--brand) !important;color:#fff !important;border-radius:999px !important;padding:0 22px !important;height:42px !important;
+  line-height:42px !important;font-weight:700 !important;border:1.5px solid var(--ink) !important;box-shadow:0 3px 0 var(--ink) !important}
+[class*="-CollectionTopNewButton"]:hover{background:var(--brand-d) !important}
+[class*="-CollectionControlsContainer"] [class*="-DropdownButton"],[class*="-ControlButton"]{border-radius:999px !important;color:var(--ink) !important;background:#fff !important;border:1.5px solid var(--line) !important;font-weight:600 !important}
+[class*="-ListCard"],[class*="-GridCard"]{background:#fff !important;border-radius:16px !important;box-shadow:none !important;border:1.5px solid var(--line) !important;transition:border-color .2s,transform .2s}
+[class*="-ListCard"]:hover,[class*="-GridCard"]:hover{border-color:var(--brand) !important;transform:translateY(-1px)}
+[class*="-ListCardTitle"],[class*="-CardHeading"]{font:700 16px var(--fb) !important;color:var(--ink) !important}
+[class*="-CardImage"]{border-radius:12px 12px 0 0}
+[class*="-GroupHeading"]{font:700 13px var(--fm) !important;color:var(--muted) !important;text-transform:uppercase;letter-spacing:.06em}
+
+/* ---------- editor ---------- */
+[class*="-ToolbarContainer"]{background:#fff !important;border-bottom:1.5px solid var(--ink) !important;box-shadow:none !important}
+[class*="-BackArrow"],[class*="-BackCollection"]{color:var(--ink) !important}
+[class*="-BackCollection"]{font-weight:700 !important}
+[class*="-PublishButton"],[class*="-PublishedButton"],[class*="-PublishedToolbarButton"],[class*="-SaveButton"]{border-radius:999px !important;font-weight:700 !important;border:1.5px solid var(--ink) !important;box-shadow:0 3px 0 var(--ink) !important}
+[class*="-PublishButton"],[class*="-SaveButton"]{background:var(--brand) !important;color:#fff !important}
+[class*="-PublishedButton"],[class*="-PublishedToolbarButton"]{background:var(--mint) !important;color:var(--ink) !important}
+[class*="-DeleteButton"]{border-radius:999px !important}
+[class*="-ControlPaneContainer"]{background:#f6f8fc !important}
+[class*="-ControlContainer"]{background:#fff;border-radius:18px;padding:4px 4px 0;margin-bottom:18px !important;border:1.5px solid var(--line)}
+[class*="-ControlContainer"]:focus-within{border-color:var(--brand)}
+[class*="-FieldLabel"]{background:transparent !important;color:var(--ink) !important;border:0 !important;font:700 13px var(--fb) !important;text-transform:none !important;letter-spacing:0 !important;padding:12px 16px 4px !important}
+[class*="-ControlContainer"] input[type=text],[class*="-ControlContainer"] input:not([type]),[class*="-ControlContainer"] textarea,[class*="-ControlContainer"] [class*="-InputContainer"]{
+  border:0 !important;background:var(--tile) !important;border-radius:12px !important;font-family:var(--fb) !important;font-size:15px !important;color:var(--ink) !important}
+[class*="-ControlHint"]{color:var(--muted) !important;font-size:12.5px !important;padding:2px 16px 12px !important}
+[class*="-ControlErrorsList"] li{color:#d0204b !important}
+[class*="-ObjectWidgetTopBar"],[class*="-TopBar"]{border-radius:12px 12px 0 0 !important}
+[class*="-FileWidgetButton"],[class*="-AddButton"],[class*="-StyledButtonSecondary"]{border-radius:999px !important;background:#fff !important;color:var(--ink) !important;border:1.5px solid var(--ink) !important;
+  box-shadow:0 2px 0 var(--ink) !important;font-weight:600 !important}
+[class*="-FileWidgetButtonRemove"]{border-radius:999px !important}
+[class*="-PreviewPaneContainer"]{background:#fff !important}
+[class*="-EditorToggle"]{border-radius:999px !important}
+
+/* ---------- media library ---------- */
+[class*="-LibraryTitle"]{font:800 26px var(--fd) !important;letter-spacing:-.02em;color:var(--ink) !important}
+[class*="-StyledModal"],.ReactModal__Content{border-radius:24px !important;border:1.5px solid var(--ink) !important;box-shadow:0 8px 0 var(--ink) !important}
+[class*="-CardImageWrapper"],[class*="-CardImage"]{background-color:var(--tile) !important}
+
+/* ---------- small things ---------- */
+a{color:var(--brand)}
+input[type=checkbox]{accent-color:var(--brand)}
+[class*="-ToggleBackground"][class*="active"],[class*="-Toggle"] [class*="-ToggleBackground"]{background-color:var(--brand) !important}

@@ -7,7 +7,7 @@ categories:
 image: "/wp-content/uploads/2025/01/seo-scrabble-letters-word-on-a-violet-background-.jpg"
 excerpt: "Starting a business is exciting, but one of the biggest challenges startups face is getting noticed online. This is where SEO (Search Engine Optimization)"
 read_time: 2
-seo_title: "SEO Strategies for Startups: How to Rank Easily and Effectively – Raihan Ahmed"
+seo_title: "SEO Strategies for Startups: How to Rank Easily"
 seo_description: "Starting a business is exciting, but one of the biggest challenges startups face is getting noticed online. This is where SEO (Search Engine Optimization)"
 ---
 Starting a business is exciting, but one of the biggest challenges startups face is getting noticed online. This is where SEO (Search Engine Optimization) becomes your best friend. The good news?

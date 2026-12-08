@@ -1,10 +1,16 @@
 <!doctype html>
-<html>
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="robots" content="noindex" />
-  <title>Content Manager | raihanahmed.dev</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Content manager · Raihan Ahmed</title>
+  <link rel="icon" href="/wp-content/uploads/2026/12/ra-mark.svg" />
+  <meta name="theme-color" content="#6E07F3" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Inter:wght@400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/admin/admin.css" />
 </head>
 <body>
   <script src="https://unpkg.com/decap-cms@^3.6.0/dist/decap-cms.js"></script>
@@ -15,6 +21,62 @@
       fromFile: function (content) { return { body: content }; },
       toFile: function (data) { return data.body || ""; }
     });
+
+    // Live preview of blog posts, in the site's own article styling.
+    CMS.registerPreviewStyle("/assets/redesign/site.css");
+    CMS.registerPreviewStyle("/assets/redesign/blog.css");
+    CMS.registerPreviewStyle("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400..700&family=JetBrains+Mono:wght@400;500&display=swap");
+    CMS.registerPreviewStyle(
+      "body{background:#fff;padding:32px 28px}.rd-prev{max-width:760px;margin:0 auto}" +
+      ".rd-prev .chip{margin-right:6px}.rd-prev h1{font-size:clamp(34px,5vw,56px);line-height:1;letter-spacing:-.03em;margin:18px 0 14px}" +
+      ".rd-prev .meta{font:500 13px 'JetBrains Mono',monospace;color:#5b6385;margin-bottom:22px}" +
+      ".rd-prev .cover{width:100%;border-radius:22px;margin:0 0 28px;display:block}" +
+      ".rd-prev .serp{border:1.5px dashed #dfe5f0;border-radius:16px;padding:14px 16px;margin:0 0 26px;font-family:Arial,sans-serif}" +
+      ".rd-prev .serp small{color:#5b6385;font:600 11px 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em}" +
+      ".rd-prev .serp b{display:block;color:#1a0dab;font-size:19px;font-weight:400;margin:6px 0 2px}" +
+      ".rd-prev .serp i{display:block;color:#006621;font-style:normal;font-size:13px}.rd-prev .serp p{margin:4px 0 0;color:#4d5156;font-size:14px;line-height:1.5}",
+      { raw: true }
+    );
+    var h = window.h || CMS.h;
+    var PostPreview = createClass({
+      render: function () {
+        var e = this.props.entry, get = function (k) { return e.getIn(["data", k]); };
+        var img = get("image") ? this.props.getAsset(get("image")) : null;
+        var cats = (get("categories") && get("categories").toJS ? get("categories").toJS() : []) || [];
+        var title = get("title") || "Untitled";
+        var seoT = get("seo_title") || (title + " – Raihan Ahmed");
+        var seoD = get("seo_description") || get("excerpt") || "";
+        var slug = (e.get("slug") || "your-post");
+        return h("div", { className: "rd-prev" },
+          h("div", { className: "serp" },
+            h("small", {}, "Google preview · title " + seoT.length + "/60 · description " + seoD.length + "/160"),
+            h("b", {}, seoT.length > 60 ? seoT.slice(0, 58) + "…" : seoT),
+            h("i", {}, "raihanahmed.dev › " + slug),
+            h("p", {}, seoD.length > 160 ? seoD.slice(0, 158) + "…" : seoD)),
+          h("div", {}, cats.map(function (c) { return h("span", { className: "chip", key: c }, c); })),
+          h("h1", { className: "display" }, title),
+          h("div", { className: "meta" }, (get("date") ? String(get("date")).slice(0, 10) : "") + (get("read_time") ? " · " + get("read_time") + " min read" : "")),
+          img ? h("img", { className: "cover", src: img.toString(), alt: get("image_alt") || title }) : null,
+          h("div", { className: "prose" }, this.props.widgetFor("body")));
+      }
+    });
+    CMS.registerPreviewTemplate("posts", PostPreview);
+
+    // A friendlier sign-in screen.
+    (function () {
+      var done = false;
+      new MutationObserver(function () {
+        var btn = document.querySelector('[class*="-LoginButton"]');
+        if (btn && !done) {
+          done = true;
+          var note = document.createElement("div");
+          note.className = "ra-login-note";
+          note.innerHTML = "<b>Hey Raihan 👋</b>Sign in with GitHub to edit your site.";
+          btn.parentNode.insertBefore(note, btn);
+        }
+        if (!btn) done = false;
+      }).observe(document.body, { childList: true, subtree: true });
+    })();
   </script>
 </body>
 </html>

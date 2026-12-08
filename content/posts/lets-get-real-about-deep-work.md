@@ -6,8 +6,8 @@ categories:
 image: "/wp-content/uploads/2025/10/chaotic-office-scene-stockcake.jpg"
 excerpt: "Let’s be honest. Your average workday is a chaotic mess of good intentions."
 read_time: 5
-seo_title: "Let's Get Real About \"Deep Work – Raihan Ahmed"
-seo_description: "Let’s be honest. Your average workday is a chaotic mess of good intentions."
+seo_title: "Let’s Get Real About “Deep Work” – Raihan Ahmed"
+seo_description: "You’re not lazy, you’re distracted. A no-BS guide to deep work for freelancers and founders: find your rhythm, protect your calendar and start today."
 ---
 ### You’re Not Lazy, You’re Just Distracted.
 ![](/wp-content/uploads/2025/10/chaotic-office-scene-stockcake.jpg)

@@ -1,5 +1,10 @@
 User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /oauth/
+Disallow: /tools/
+Disallow: /forms/
+Disallow: /_sync/
 Disallow: /wp-admin/
-Allow: /wp-admin/admin-ajax.php
 
-Sitemap: /sitemap_index.xml
+Sitemap: https://raihanahmed.dev/sitemap.xml

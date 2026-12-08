@@ -1,0 +1,32 @@
+{% set _img = absu(page_image or seo.default_image) %}
+{% set _url = site ~ page_url %}
+<title>{{ page_title }}</title>
+<meta name="description" content="{{ page_desc }}">
+<meta name="robots" content="{{ 'noindex, follow' if noindex else 'index, follow, max-image-preview:large' }}">
+<link rel="canonical" href="{{ _url }}">
+<meta property="og:site_name" content="{{ seo.site_name }}">
+<meta property="og:locale" content="{{ seo.locale or 'en_US' }}">
+<meta property="og:type" content="{{ og_type or 'website' }}">
+<meta property="og:title" content="{{ page_title }}">
+<meta property="og:description" content="{{ page_desc }}">
+<meta property="og:url" content="{{ _url }}">
+{% if _img %}<meta property="og:image" content="{{ _img }}">
+<meta property="og:image:alt" content="{{ page_image_alt or page_title }}">
+{% endif %}
+{% for k, v in (og_extra or {}).items() %}<meta property="{{ k }}" content="{{ v }}">
+{% endfor %}
+<meta name="twitter:card" content="summary_large_image">
+{% if seo.twitter_handle %}<meta name="twitter:site" content="{{ seo.twitter_handle }}">
+<meta name="twitter:creator" content="{{ seo.twitter_handle }}">
+{% endif %}
+<meta name="twitter:title" content="{{ page_title }}">
+<meta name="twitter:description" content="{{ page_desc }}">
+{% if _img %}<meta name="twitter:image" content="{{ _img }}">
+{% endif %}
+{% if seo.google_verification %}<meta name="google-site-verification" content="{{ seo.google_verification }}">
+{% endif %}
+{% if seo.bing_verification %}<meta name="msvalidate.01" content="{{ seo.bing_verification }}">
+{% endif %}
+<link rel="alternate" type="application/rss+xml" title="{{ seo.site_name }} – Articles" href="/feed.xml">
+{% if page_ld %}<script type="application/ld+json">{{ page_ld }}</script>
+{% endif %}
