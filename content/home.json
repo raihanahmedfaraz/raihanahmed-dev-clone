@@ -62,7 +62,7 @@
     "line1": "I build websites,",
     "line2": "grow brands & automate busywork.",
     "sub": "Entrepreneur, full stack developer & sales strategist in Dhaka. Still hands-on.",
-    "portrait": "/wp-content/uploads/2026/05/rai-e1779136927676-768x881.png",
+    "portrait": "/wp-content/uploads/2026/12/raihan-vector.svg",
     "note": "Raihan Ahmed, if we're being formal",
     "bubble": "Hi, I'm Raihan",
     "glyphs": [
@@ -88,7 +88,22 @@
       "→ webhook"
     ],
     "after1": "That's me.",
-    "after2": "Here's how I work."
+    "after2": "Here's how I work.",
+    "og_image": "/wp-content/uploads/2026/12/raihan-vector-og.png",
+    "toys": {
+      "colour": "Colour",
+      "shades": "Shades",
+      "dots": "Dots",
+      "vector": "Drawing",
+      "wave": "Wave",
+      "palettes": [
+        "Natural",
+        "Purple",
+        "Mint",
+        "Mono"
+      ],
+      "hint": "go on, play with me"
+    }
   },
   "intro": {
     "lead": [

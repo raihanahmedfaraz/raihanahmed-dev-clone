@@ -147,7 +147,7 @@ html.mg-lock{overflow:hidden}
 .hero-toys{position:absolute;z-index:4;left:calc(100% - 10px);top:58%;display:flex;flex-direction:column;align-items:flex-start;gap:10px;
   opacity:calc(1 - var(--p) * 3);pointer-events:auto;animation:fade .7s var(--ease) 1.4s both}
 .hero-toys .toys{display:grid;grid-template-columns:auto auto;border-radius:24px;gap:2px}
-.toys-hint{font-size:26px;line-height:.9;color:var(--brand);rotate:-6deg;margin-left:6px;width:max-content;max-width:200px}
+.toys-hint{font-size:26px;line-height:.9;color:var(--brand);rotate:-6deg;margin-left:6px;width:max-content;max-width:250px}
 
 /* inner pages: portrait cards that turn into dots */
 .play-btn{position:absolute;z-index:4;right:-12px;top:18px;height:40px;padding:0 16px;border-radius:999px;cursor:pointer;
@@ -225,3 +225,56 @@ html.mg-lock{overflow:hidden}
 /* footer wordmark letters */
 .wordmark .wl{display:inline-block;transition:transform .55s var(--spring),color .3s}
 .wordmark .wl.up{transform:translateY(-16%) rotate(var(--wr,0deg));color:var(--mint);transition-duration:.25s}
+
+/* ---------- homepage: illustrated portrait (vector, no photo) ---------- */
+.vp-hero .vp-wrap{position:relative;height:100%;max-width:100%;aspect-ratio:1014/1163;margin:0 auto;pointer-events:auto;cursor:pointer;
+  --mx:0;--my:0;transform:perspective(1400px) rotateY(calc(var(--mx) * 4deg)) rotateX(calc(var(--my) * -3deg));transform-origin:50% 100%;
+  -webkit-tap-highlight-color:transparent}
+.vp-wrap>svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
+.vp-wrap .vp path{transition:fill .6s var(--ease)}
+/* layers drift at different depths when the cursor moves */
+.vp-wrap .vp-hair{transform:translate(calc(var(--mx) * 12px),calc(var(--my) * 8px))}
+.vp-wrap .vp-extra{transform:translate(calc(var(--mx) * 4px),calc(var(--my) * 3px))}
+.vp-wrap .vp-feat,.vp-wrap .vp-skin-hi{transform:translate(calc(var(--mx) * 9px),calc(var(--my) * 6px))}
+.vp-wrap .vp-skin,.vp-wrap .vp-skin-sh{transform:translate(calc(var(--mx) * 6px),calc(var(--my) * 4px))}
+.vp-wrap .vp-shirt,.vp-wrap .vp-shirt-sh{transform:translate(calc(var(--mx) * 2px),calc(var(--my) * 1px))}
+/* palettes */
+.vp-wrap[data-pal="purple"] .vp{--skin:#C2A2FB;--skin-hi:#E7DDFE;--skin-sh:#9455F6;--shirt:#fff;--shirt-sh:#E7DDFE;--suit:#141C3A;--suit-hi:#2B2F63;--hair:#141C3A;--feat:#1B0F45}
+.vp-wrap[data-pal="mint"] .vp{--skin:#8FF0CF;--skin-hi:#D9FBEF;--skin-sh:#2FC493;--shirt:#fff;--shirt-sh:#D9FBEF;--suit:#141C3A;--suit-hi:#0F6B52;--hair:#141C3A;--feat:#0D3B2E}
+.vp-wrap[data-pal="mono"] .vp{--skin:#D9DEE8;--skin-hi:#F4F6FA;--skin-sh:#9AA3B8;--shirt:#fff;--shirt-sh:#E3E7EF;--suit:#141C3A;--suit-hi:#3A4466;--hair:#141C3A;--feat:#141C3A}
+/* shades drop in */
+.vp-shades{opacity:0;transform:translateY(-260px) rotate(-8deg);transform-origin:539px 430px;transform-box:view-box;
+  transition:transform .7s var(--spring),opacity .25s}
+.vp-wrap.shades .vp-shades{opacity:1;transform:none}
+.sh-lens{fill:var(--ink);stroke:var(--ink);stroke-width:8}
+.sh-arm,.sh-bridge{fill:none;stroke:var(--ink);stroke-width:10;stroke-linecap:round}
+.sh-glare{fill:none;stroke:#fff;stroke-width:8;stroke-linecap:round;opacity:.85}
+.vp-wrap[data-pal="purple"] .sh-glare{stroke:var(--mint)}
+.vp-wrap[data-pal="mint"] .sh-glare{stroke:#C2A2FB}
+/* intro: the drawing rises in layer by layer */
+.vp-wrap .vp path{animation:vpIn .9s var(--spring) both}
+.vp-wrap .vp-skin,.vp-wrap .vp-shirt{animation-delay:.12s}
+.vp-wrap .vp-skin-hi,.vp-wrap .vp-skin-sh,.vp-wrap .vp-shirt-sh,.vp-wrap .vp-suit-hi{animation-delay:.24s}
+.vp-wrap .vp-hair{animation-delay:.34s}
+.vp-wrap .vp-feat{animation-delay:.46s}
+@keyframes vpIn{from{opacity:0;translate:0 40px}}
+/* wave / boop: a little hop */
+.vp-wrap.hop{animation:vpHop .8s var(--spring)}
+@keyframes vpHop{0%{translate:0 0;scale:1}25%{translate:0 2%;scale:1.04 .95}55%{translate:0 -6%;scale:.97 1.04}80%{translate:0 0;scale:1.02 .98}100%{translate:0 0;scale:1}}
+.vp-wrap.hop ~ * .wave,.hero .hi.waving .wave{animation-duration:.5s}
+/* dots mode: the same drawing redrawn as dots you can push */
+.vp-dots{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .4s var(--ease)}
+.vp-dots canvas{display:block;cursor:crosshair;touch-action:pan-y;max-width:100%;max-height:100%}
+.vp-wrap>svg{transition:opacity .4s var(--ease)}
+.vp-wrap.dotted>svg{opacity:0}
+.vp-wrap.dotted .vp-dots{opacity:1;pointer-events:auto}
+.vp-wrap.dotted{cursor:crosshair}
+
+/* little avatars of the drawing (blog author, forms) */
+.author img[src$=".svg"],.fme img[src$=".svg"],.pmeta-author img[src$=".svg"],.mark-ava[src$=".svg"]{object-fit:cover;object-position:50% 18%;background:var(--lav)}
+
+@media (prefers-reduced-motion:reduce){
+  .vp-wrap .vp path{animation:none}
+  .vp-wrap{transform:none}
+  .vp-shades{transition:none}
+}

@@ -4,7 +4,7 @@ date: 2024-11-25
 categories:
   - "Freelancing"
   - "Web Development"
-image: "/wp-content/uploads/2024/11/Raihan-Ahmed-23.png"
+image: "/wp-content/uploads/2026/12/raihan-vector-cover-lav.png"
 excerpt: "Discover Raihan Ahmed's journey as a digital entrepreneur, SEO expert, and web developer. Learn how Raihan helps businesses and freelancers thrive online."
 read_time: 2
 seo_title: "About Raihan Ahmed - Digital Entrepreneur & Web Development Expert"
@@ -20,7 +20,7 @@ I’m **Raihan Ahmed**, a seasoned **Digital Entrepreneur, Web Developer**, and 
 
 *Where passion meets purpose.*
 
-![About Raihan Ahmed](/wp-content/uploads/2024/11/Raihan-Ahmed-22.png)
+![About Raihan Ahmed](/wp-content/uploads/2026/12/raihan-vector-cover-purple.png)
 
 My career began with a background in **mechanical engineering**, where I honed my problem-solving and design skills using tools like **AutoCAD**. However, my curiosity about the digital world led me to explore web development, SEO, and digital marketing. Through consistent learning on platforms like **Udemy**, I transitioned into a field where creativity and technology converge.
 

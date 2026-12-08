@@ -242,7 +242,13 @@ def main():
         common.update(menu=menu, menu_posts=posts[:int(menu.get("posts_count", 2))],
                       menu_cats=[dict(name=c, slug=slugify(c)) for c in cat_names])
     nav_common = dict(common, nav_items=data.get("site_nav"), logo_href=(base or "") + "/")
-    home = env.get_template("home.html.j2").render(**dict(common, latest_posts=posts[:int(data["articles"].get("count", 6))]))
+    hero_svg = ""
+    src = (data.get("hero") or {}).get("portrait", "")
+    if src.endswith(".svg") and (ROOT / src.lstrip("/")).exists():
+        hero_svg = (ROOT / src.lstrip("/")).read_text(encoding="utf-8")
+        hero_svg = re.sub(r'\swidth="\d+" height="\d+"', ' preserveAspectRatio="xMidYMax meet"', hero_svg, count=1)   # sized by CSS when inline
+    home = env.get_template("home.html.j2").render(**dict(common, hero_svg=Markup(hero_svg),
+                                                          latest_posts=posts[:int(data["articles"].get("count", 6))]))
     if a.preview:
         home = relativize(home, 0)
     (out / "index.html").write_text(home, encoding="utf-8")

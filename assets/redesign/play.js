@@ -201,8 +201,71 @@
     });
   };
 
-  /* homepage hero portrait */
-  const hero = $('.portrait');
+  /* homepage hero: the illustrated portrait (a drawing, not a photo) */
+  const vwrap = $('.vp-hero .vp-wrap');
+  if (vwrap) {
+    const bar = $('.vtoys');
+    const names = (bar?.dataset.palettes || 'Natural|Purple|Mint|Mono').split('|');
+    const keys = ['natural', 'purple', 'mint', 'mono'];
+    let pal = 0, dots = null;
+    const hi = $('.hero .hi');
+    const pop = btn => { btn.classList.remove('pop'); void btn.offsetWidth; btn.classList.add('pop'); };
+    const hop = () => {
+      vwrap.classList.remove('hop'); void vwrap.offsetWidth; vwrap.classList.add('hop');
+      if (hi) { hi.classList.remove('waving'); void hi.offsetWidth; hi.classList.add('waving'); setTimeout(() => hi.classList.remove('waving'), 1600); }
+    };
+    vwrap.addEventListener('animationend', e => { if (e.target === vwrap) vwrap.classList.remove('hop'); });
+
+    // cursor parallax: layers drift at different depths (desktop, motion allowed)
+    if (fine && !reduce) {
+      let tx = 0, ty = 0, cx = 0, cy = 0, raf = 0;
+      const tick = () => {
+        cx += (tx - cx) * 0.09; cy += (ty - cy) * 0.09;
+        vwrap.style.setProperty('--mx', cx.toFixed(3)); vwrap.style.setProperty('--my', cy.toFixed(3));
+        raf = (Math.abs(tx - cx) > 0.002 || Math.abs(ty - cy) > 0.002) ? requestAnimationFrame(tick) : 0;
+      };
+      const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
+      addEventListener('pointermove', e => {
+        if (vwrap.classList.contains('dotted')) return;
+        const r = vwrap.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > innerHeight) return;
+        tx = clamp((e.clientX - (r.left + r.width / 2)) / (r.width * 0.9), -1, 1);
+        ty = clamp((e.clientY - (r.top + r.height * 0.4)) / (r.height * 0.9), -1, 1);
+        kick();
+      }, { passive: true });
+      document.documentElement.addEventListener('pointerleave', () => { tx = ty = 0; kick(); });
+    }
+
+    // tap the drawing: it says hi
+    vwrap.addEventListener('click', () => { if (!vwrap.classList.contains('dotted')) { boop(vwrap); hop(); } });
+
+    const setDots = (on, btn) => {
+      vwrap.classList.toggle('dotted', on);
+      vwrap.style.setProperty('--mx', 0); vwrap.style.setProperty('--my', 0);
+      if (btn) { btn.setAttribute('aria-pressed', on); const v = $('.toy-v', btn); if (v) v.textContent = on ? btn.dataset.on : btn.dataset.off; pop(btn); }
+      if (on && !dots) {
+        const img = new Image();
+        img.src = vwrap.dataset.src;
+        dots = new Stipple($('.vp-dots', vwrap), img, { align: 'bottom', pad: 24 });
+      } else if (on) dots.build();
+    };
+
+    bar?.addEventListener('click', e => {
+      const btn = e.target.closest('[data-vt]'); if (!btn) return;
+      const t = btn.dataset.vt;
+      if (t === 'colour') {
+        if (vwrap.classList.contains('dotted')) { const v = $('.toy-v', btn); if (v) v.textContent = dots.nextPalette(); pop(btn); return; }
+        pal = (pal + 1) % keys.length; vwrap.dataset.pal = keys[pal];
+        const v = $('.toy-v', btn); if (v) v.textContent = names[pal] || keys[pal]; pop(btn);
+      }
+      if (t === 'shades') { const on = !vwrap.classList.contains('shades'); vwrap.classList.toggle('shades', on); btn.setAttribute('aria-pressed', on); pop(btn); }
+      if (t === 'dots') setDots(!vwrap.classList.contains('dotted'), btn);
+      if (t === 'wave') { pop(btn); if (vwrap.classList.contains('dotted')) dots?.scatter(); else hop(); }
+    });
+  }
+
+  /* homepage hero portrait (photo fallback) */
+  const hero = $('.portrait:not(.vp-hero)');
   if (hero) {
     const img = $('.portrait-src', hero), cv = $('canvas', hero);
     if (img && cv) {
@@ -235,7 +298,7 @@
   const lines = $$('#boop-lines span').map(s => s.textContent.trim()).filter(Boolean);
   const boopLines = lines.length ? lines : ['hi!', 'hey there 👋'];
   let bubble = null, bt;
-  const boop = (el) => {
+  function boop(el) {
     el.classList.remove('booped'); void el.offsetWidth; el.classList.add('booped');
     if (!bubble) { bubble = document.createElement('span'); bubble.className = 'boop-bubble'; bubble.setAttribute('role', 'status'); document.body.appendChild(bubble); }
     const r = el.getBoundingClientRect();
