@@ -1,0 +1,64 @@
+{% extends "_layout.html.j2" %}
+{% block main %}
+<section class="fpage">
+  <div class="wrap fgrid">
+    <div class="fside">
+      <span class="kick mono bl">{{ page.kicker }}</span>
+      <h1 class="display ih-title sm bl" style="--d:60ms"><span>{{ page.title }}</span><span class="g">{{ page.title2 }}</span></h1>
+      <div class="fme bl" style="--d:140ms">
+        <img src="{{ blog.author.image }}" alt="" width="56" height="56">
+        <div><b>{{ blog.author.name }}</b><span>{{ header_cta.text }}</span></div>
+      </div>
+      <div class="fother bl" style="--d:200ms">
+        <span class="mono">{{ forms.side_title }}</span>
+        <div class="fother-row">
+          {% for o in forms.pages if o.slug != page.slug %}<a class="chip-link" href="/{{ o.slug }}/">{{ o.nav }} →</a>{% endfor %}
+        </div>
+        <span class="mono">{{ forms.socials_title }}</span>
+        <div class="fother-row">
+          {% for s in footer.socials %}<a class="chip-link" href="{{ s.href }}" target="_blank" rel="noopener">{{ s.label }} ↗</a>{% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <div class="fcard bl" style="--d:120ms">
+      <form class="rform" method="post" action="/forms/send.php" data-rform novalidate>
+        <input type="hidden" name="_form" value="{{ page.slug }}">
+        <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="_website" tabindex="-1" autocomplete="off"></label></div>
+        {% for f in page.fields %}
+        {% set fid = page.slug ~ '-' ~ f.name %}
+        {% if f.type == 'choice' %}
+        <fieldset class="ff choice">
+          <legend>{{ f.label }}{% if f.required %} <i class="req" aria-hidden="true">*</i>{% endif %}</legend>
+          <div class="opts">
+            {% for o in f.options %}<label class="opt"><input type="radio" name="{{ f.name }}" value="{{ o }}"{% if f.required %} required{% endif %}><span>{{ o }}</span></label>{% endfor %}
+          </div>
+        </fieldset>
+        {% elif f.type == 'textarea' %}
+        <div class="ff">
+          <label for="{{ fid }}">{{ f.label }}{% if f.required %} <i class="req" aria-hidden="true">*</i>{% endif %}</label>
+          <textarea id="{{ fid }}" name="{{ f.name }}" rows="5" placeholder="{{ f.placeholder }}"{% if f.required %} required{% endif %}></textarea>
+        </div>
+        {% else %}
+        <div class="ff">
+          <label for="{{ fid }}">{{ f.label }}{% if f.required %} <i class="req" aria-hidden="true">*</i>{% endif %}</label>
+          <input id="{{ fid }}" type="{{ f.type }}" name="{{ f.name }}" placeholder="{{ f.placeholder }}"{% if f.type == 'email' %} autocomplete="email"{% elif f.name == 'name' %} autocomplete="name"{% endif %}{% if f.required %} required{% endif %}>
+        </div>
+        {% endif %}
+        {% endfor %}
+        <div class="fsubmit">
+          <button class="btn blue" type="submit"><span>{{ page.submit }}</span> <i>→</i></button>
+          <p class="fmsg" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+      <div class="fdone" hidden>
+        <span class="fdone-ic" aria-hidden="true">✓</span>
+        <h2 class="display">{{ forms.success_title }}</h2>
+        <p>{{ forms.success_text }}</p>
+        <a class="btn ghost" href="/">Back to home</a>
+      </div>
+      <template data-err>{{ forms.error_text }}</template>
+    </div>
+  </div>
+</section>
+{% endblock %}

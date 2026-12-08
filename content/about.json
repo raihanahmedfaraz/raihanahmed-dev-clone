@@ -1,0 +1,206 @@
+{
+  "seo_title": "About – Raihan Ahmed",
+  "seo_description": "Raihan Ahmed is an entrepreneur, web developer and digital marketer from Dhaka, Bangladesh. Experience, certifications and education.",
+  "kicker": "About",
+  "title1": "I like talking about you usually…",
+  "title2": "But on this page, I want to talk about me.",
+  "portrait": "/wp-content/uploads/2026/05/rai-e1779136927676-768x881.png",
+  "note": "hi, that's me 👋",
+  "bio_title": "Who is Raihan Ahmed?",
+  "bio": "Hi, I’m Raihan Ahmed, a passionate entrepreneur, skilled web developer, and experienced digital marketer based in Dhaka, Bangladesh. With years of expertise in building user-friendly websites, optimizing SEO strategies, and crafting digital marketing campaigns, I help businesses grow their online presence. My focus is on delivering creative, data-driven solutions that drive results. Whether you're looking to develop a cutting-edge eCommerce platform or enhance your brand visibility, I’m here to help. Let’s connect and transform your digital goals into success!",
+  "stats": [
+    {
+      "value": "7+",
+      "label": "years of experience"
+    },
+    {
+      "value": "8",
+      "label": "roles & ventures"
+    },
+    {
+      "value": "9",
+      "label": "certifications"
+    }
+  ],
+  "experience_kicker": "Over 7 years of experience",
+  "experience_title": "My Experience",
+  "experience": [
+    {
+      "dates": "Nov 2025 – Present",
+      "org": "Pelstack LTD",
+      "role": "CEO, Software Development",
+      "logo": "/wp-content/uploads/2026/05/1-1.webp"
+    },
+    {
+      "dates": "Jul 2025 – Jan 2026",
+      "org": "Presenceaura LTD",
+      "role": "Lead Software Engineer",
+      "logo": "/wp-content/uploads/2025/09/presenceaura-6.webp"
+    },
+    {
+      "dates": "Jan 2024 – Jul 2025",
+      "org": "MAK Tech Solution",
+      "role": "Sales Manager, Software Development",
+      "logo": "/wp-content/uploads/2024/11/MAK-Tech-Solution.png"
+    },
+    {
+      "dates": "Mar 2024 – Dec 2024",
+      "org": "Bdcalling Academy",
+      "role": "Campus Ambassador, DIU",
+      "logo": "/wp-content/uploads/2025/09/logo.png"
+    },
+    {
+      "dates": "2023 – 2024",
+      "org": "Techno Cool Associates",
+      "role": "Assistant Engineer, Project Engineer",
+      "logo": "/wp-content/uploads/2024/11/Techno-Cool-Associates.png"
+    },
+    {
+      "dates": "2020 – 2023",
+      "org": "BFS Esports",
+      "role": "Founder, CEO",
+      "logo": "/wp-content/uploads/2024/11/BFS-Esports.png"
+    },
+    {
+      "dates": "2018 – 2023",
+      "org": "Upwork",
+      "role": "Freelancer: Web Development, Digital Marketing",
+      "logo": "/wp-content/uploads/2024/11/Upwork-1.png"
+    },
+    {
+      "dates": "2018 – 2023",
+      "org": "Fiverr",
+      "role": "Freelancer: Web Development, Digital Marketing",
+      "logo": "/wp-content/uploads/2024/11/fiverr-1.png"
+    }
+  ],
+  "cert_kicker": "I have been certified by many",
+  "cert_title": "My Certifications",
+  "certs": [
+    {
+      "issued": "Jun 2023",
+      "title": "Digital Marketing & E-commerce",
+      "issuer": "Google",
+      "detail": "About 6 months",
+      "logo": "/wp-content/uploads/2024/11/Google.png",
+      "link": ""
+    },
+    {
+      "issued": "Jun 2023",
+      "title": "Social Media Marketing",
+      "issuer": "Meta",
+      "detail": "About 5 months",
+      "logo": "/wp-content/uploads/2024/11/Meta.png",
+      "link": ""
+    },
+    {
+      "issued": "Sep 2023",
+      "title": "English Score (CEFR)",
+      "issuer": "British Council",
+      "detail": "Score: B2",
+      "logo": "/wp-content/uploads/2024/11/British-Council.png",
+      "link": ""
+    },
+    {
+      "issued": "Jun 2023",
+      "title": "Cybersecurity Analyst",
+      "issuer": "IBM",
+      "detail": "About 4 months",
+      "logo": "/wp-content/uploads/2024/11/IBM.png",
+      "link": ""
+    },
+    {
+      "issued": "Jun 2023",
+      "title": "Managing Major Engineering Projects",
+      "issuer": "University of Leeds",
+      "detail": "About 2 months",
+      "logo": "/wp-content/uploads/2024/11/University-of-Leeds.png",
+      "link": ""
+    },
+    {
+      "issued": "Jul 2022",
+      "title": "Data Science Specialization",
+      "issuer": "IBM",
+      "detail": "About 4 months",
+      "logo": "/wp-content/uploads/2024/11/IBM.png",
+      "link": ""
+    },
+    {
+      "issued": "Aug 2022",
+      "title": "Data Science Specialization",
+      "issuer": "Johns Hopkins University",
+      "detail": "About 7 months",
+      "logo": "/wp-content/uploads/2024/11/Johns-Hopkins-University.png",
+      "link": ""
+    },
+    {
+      "issued": "Jul 2022",
+      "title": "IT Support Specialization",
+      "issuer": "Google",
+      "detail": "About 6 months",
+      "logo": "/wp-content/uploads/2024/11/Google.png",
+      "link": ""
+    },
+    {
+      "issued": "Sep 2022",
+      "title": "Local Medical Assistant and Family Planning",
+      "issuer": "Bangladesh Medical & Dental Council",
+      "detail": "6 months",
+      "logo": "/wp-content/uploads/2024/11/L.M.A.F-–-Local-Medical-Assistant-and-Family-Planning.png",
+      "link": ""
+    }
+  ],
+  "edu_kicker": "History of my education",
+  "edu_title": "My Education",
+  "education": [
+    {
+      "dates": "2018 – 2023",
+      "org": "Bhola Polytechnic Institute",
+      "role": "Diploma in Engineering in RAC (4 years)",
+      "logo": "/wp-content/uploads/2024/11/bhpi.png"
+    },
+    {
+      "dates": "2016 – 2018",
+      "org": "Lalmohan Collegiate High School",
+      "role": "SSC, Science",
+      "logo": "/wp-content/uploads/2024/11/Lalmohan-Collegiate-High-School.png"
+    },
+    {
+      "dates": "2015 – 2016",
+      "org": "DTM Secondary High School",
+      "role": "Junior School Certificate (JSC)",
+      "logo": "/wp-content/uploads/2024/11/DTM-Secondary-High-School.png"
+    },
+    {
+      "dates": "2010 – 2015",
+      "org": "Badsha Miah Academy",
+      "role": "Class 3–7",
+      "logo": "/wp-content/uploads/2024/11/Badsha-Miah-Academy.png"
+    },
+    {
+      "dates": "2007 – 2010",
+      "org": "Lalmohan Hamim Academy",
+      "role": "Class 1–3",
+      "logo": "/wp-content/uploads/2024/11/Lalmohan-Ha-mim-Residential-School-College.png"
+    }
+  ],
+  "fusion_title": "Some people call me fusion.",
+  "fusion_text": "Ok, nobody calls me that, but like most I’m known by a variety of different labels and titles. I’m a son, brother, friend, gamer, dreamer… a mixed bag of many things really.",
+  "labels": [
+    "son",
+    "brother",
+    "friend",
+    "gamer",
+    "dreamer",
+    "founder",
+    "developer",
+    "marketer",
+    "mentor",
+    "engineer"
+  ],
+  "cta_title": "Want to reach out to me?",
+  "cta_label": "Say hello",
+  "cta_href": "/contact/",
+  "resume_label": "My resume",
+  "resume_href": ""
+}

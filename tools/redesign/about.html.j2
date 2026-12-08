@@ -1,0 +1,102 @@
+{% extends "_layout.html.j2" %}
+{% block main %}
+{% set a = about %}
+<section class="ihero">
+  <div class="wrap ihero-grid">
+    <div class="ihero-copy">
+      <span class="kick mono bl">{{ a.kicker }}</span>
+      <h1 class="display ih-title bl" style="--d:60ms"><span>{{ a.title1 }}</span><span class="g">{{ a.title2 }}</span></h1>
+      <div class="stats bl" style="--d:180ms">
+        {% for s in a.stats %}<div class="stat"><b>{{ s.value }}</b><span>{{ s.label }}</span></div>{% endfor %}
+      </div>
+    </div>
+    <figure class="portrait-card bl" style="--d:120ms" data-tilt>
+      <img src="{{ a.portrait }}" alt="Raihan Ahmed" fetchpriority="high">
+      <figcaption class="hand">{{ a.note }}</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="bio">
+  <div class="wrap bio-grid">
+    <h2 class="display h2 bl">{{ a.bio_title }}</h2>
+    <div class="bio-body bl" style="--d:100ms">
+      <p class="lead-p">{{ a.bio }}</p>
+      <ul class="soc-row">{% for s in footer.socials %}<li><a class="chip-link" href="{{ s.href }}" target="_blank" rel="noopener">{{ s.label }} ↗</a></li>{% endfor %}</ul>
+    </div>
+  </div>
+</section>
+
+<section class="tl-sec" id="experience">
+  <div class="wrap">
+    <div class="sec-head"><span class="kick mono bl">{{ a.experience_kicker }}</span><h2 class="display h2 bl">{{ a.experience_title }}</h2></div>
+    <ol class="tl">
+      {% for e in a.experience %}
+      <li class="tl-row bl" style="--d:{{ (loop.index0 % 4) * 60 }}ms">
+        <span class="tl-dot" aria-hidden="true"></span>
+        <div class="tl-logo"><img src="{{ e.logo }}" alt="" loading="lazy"></div>
+        <div class="tl-main"><b>{{ e.org }}</b><span>{{ e.role }}</span></div>
+        <span class="tl-date mono">{{ e.dates }}</span>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="certs" id="certifications">
+  <div class="wrap">
+    <div class="sec-head"><span class="kick mono bl">{{ a.cert_kicker }}</span><h2 class="display h2 bl">{{ a.cert_title }}</h2></div>
+    <div class="cert-grid">
+      {% for c in a.certs %}
+      {% set tag = 'a' if c.link else 'div' %}
+      <{{ tag }} class="cert bl" style="--d:{{ (loop.index0 % 3) * 80 }}ms"{% if c.link %} href="{{ c.link }}" target="_blank" rel="noopener"{% endif %}>
+        <div class="cert-top"><div class="cert-logo"><img src="{{ c.logo }}" alt="" loading="lazy"></div><span class="mono">{{ c.issued }}</span></div>
+        <h3>{{ c.title }}</h3>
+        <p>{{ c.issuer }}</p>
+        <span class="chip soft">{{ c.detail }}</span>
+      </{{ tag }}>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="tl-sec edu" id="education">
+  <div class="wrap">
+    <div class="sec-head"><span class="kick mono bl">{{ a.edu_kicker }}</span><h2 class="display h2 bl">{{ a.edu_title }}</h2></div>
+    <ol class="tl">
+      {% for e in a.education %}
+      <li class="tl-row bl" style="--d:{{ (loop.index0 % 4) * 60 }}ms">
+        <span class="tl-dot" aria-hidden="true"></span>
+        <div class="tl-logo"><img src="{{ e.logo }}" alt="" loading="lazy"></div>
+        <div class="tl-main"><b>{{ e.org }}</b><span>{{ e.role }}</span></div>
+        <span class="tl-date mono">{{ e.dates }}</span>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="fusion">
+  <div class="wrap fusion-grid">
+    <div>
+      <h2 class="display h2 bl">{{ a.fusion_title }}</h2>
+      <p class="lead-p bl" style="--d:100ms">{{ a.fusion_text }}</p>
+    </div>
+    <div class="label-cloud" data-cloud aria-label="Labels">
+      {% for l in a.labels %}<span class="lbl c{{ loop.index0 % 3 }}" style="--i:{{ loop.index0 }}">{{ l }}</span>{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="wrap">
+    <div class="cta-card bl">
+      <h2 class="display">{{ a.cta_title }}</h2>
+      <div class="cta-btns">
+        <a class="btn blue" href="{{ a.cta_href }}">{{ a.cta_label }} <i>→</i></a>
+        {% if a.resume_href %}<a class="btn ghost" href="{{ a.resume_href }}" target="_blank" rel="noopener">{{ a.resume_label }}</a>{% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

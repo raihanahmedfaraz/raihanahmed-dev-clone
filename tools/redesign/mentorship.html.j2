@@ -1,0 +1,113 @@
+{% extends "_layout.html.j2" %}
+{% block main %}
+{% set m = mentorship %}
+<section class="ihero">
+  <div class="wrap ihero-grid">
+    <div class="ihero-copy">
+      <span class="kick mono bl">{{ m.kicker }}</span>
+      <h1 class="display ih-title bl" style="--d:60ms"><span>{{ m.title1 }}</span><span class="g">{{ m.title2 }}</span></h1>
+      <div class="cta-btns bl" style="--d:180ms">
+        <a class="btn blue" href="{{ m.cta_href }}">{{ m.cta_label }} <i>→</i></a>
+        <a class="btn ghost" href="#plans">See the plans</a>
+      </div>
+    </div>
+    <figure class="portrait-card sq bl" style="--d:120ms" data-tilt>
+      <img src="{{ m.image }}" alt="" fetchpriority="high">
+    </figure>
+  </div>
+</section>
+
+<section class="plans" id="plans">
+  <div class="wrap">
+    <div class="sec-head"><h2 class="display h2 bl">{{ m.plans_title }}</h2>{% if m.plans_sub %}<p class="sec-sub bl">{{ m.plans_sub }}</p>{% endif %}</div>
+    <div class="plan-grid">
+      {% for p in m.plans %}
+      <div class="plan bl{{ ' hot' if p.featured else '' }}" style="--d:{{ loop.index0 * 90 }}ms">
+        {% if p.flag %}<span class="plan-flag">{{ p.flag }}</span>{% endif %}
+        <span class="mono">{{ p.name }}</span>
+        <b class="plan-price display">{{ p.price }}</b>
+        <ul class="plan-skills">{% for s in p.skills.split(',') %}<li>{{ s.strip() }}</li>{% endfor %}</ul>
+        <p class="plan-for"><span>{{ p.for_label }}:</span> {{ p['for'] }}</p>
+        <a class="btn {{ 'blue' if p.featured else 'ghost' }}" href="{{ p.href }}">{{ p.cta }} <i>→</i></a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <a class="band-card bl" href="{{ m.band_href }}">
+      <h2 class="display">{{ m.band_title }}</h2>
+      <span class="btn white">{{ m.band_cta }} <i>→</i></span>
+    </a>
+  </div>
+</section>
+
+<section class="benefits">
+  <div class="wrap">
+    <div class="sec-head"><h2 class="display h2 bl">{{ m.benefits_title }}</h2></div>
+    <div class="ben-grid">
+      {% for b in m.benefits %}
+      <div class="ben bl" style="--d:{{ loop.index0 * 70 }}ms">
+        <span class="ben-n mono">0{{ loop.index }}</span>
+        <h3>{{ b.name }}</h3>
+        <p>{{ b.text }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="world">
+  <div class="wrap">
+    <div class="sec-head center"><h2 class="display h2 bl">{{ m.map_title }}</h2></div>
+    <figure class="map bl"><img src="{{ m.map_image }}" alt="Map of where mentees are from" loading="lazy"></figure>
+    <p class="logos-t mono bl">{{ m.logos_title }}</p>
+    <div class="marquee" aria-label="Companies">
+      <div class="marquee-track">
+        {% for pass in [0, 1] %}{% for l in m.logos %}<span class="logo-chip"{% if pass %} aria-hidden="true"{% endif %}><img src="{{ l.image }}" alt="{{ l.name if not pass else '' }}" loading="lazy"></span>{% endfor %}{% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="mstyle">
+  <div class="wrap mstyle-grid">
+    <div class="mstyle-head"><h2 class="display h2 bl">{{ m.style_title }}</h2></div>
+    <div class="acc">
+      {% for s in m.style %}
+      <details class="acc-item bl" style="--d:{{ loop.index0 * 70 }}ms"{% if loop.first %} open{% endif %}>
+        <summary><span class="mono">0{{ loop.index }}</span><b>{{ s.name }}</b><i aria-hidden="true">+</i></summary>
+        <p>{{ s.text }}</p>
+      </details>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="reviews">
+  <div class="wrap">
+    <div class="sec-head"><h2 class="display h2 bl">{{ m.reviews_title }}</h2></div>
+    <div class="rev-grid">
+      {% for r in m.reviews %}
+      <figure class="rev bl" style="--d:{{ loop.index0 * 90 }}ms">
+        <span class="rev-q display" aria-hidden="true">“</span>
+        <blockquote>{{ r.quote }}</blockquote>
+        <figcaption><img src="{{ r.photo }}" alt="" loading="lazy"><span><b>{{ r.name }}</b><em>{{ r.role }}</em></span></figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="wrap">
+    <div class="cta-card bl">
+      <h2 class="display">{{ m.cta_title }}</h2>
+      {% if m.cta_sub %}<p>{{ m.cta_sub }}</p>{% endif %}
+      <div class="cta-btns"><a class="btn blue" href="{{ m.cta_href }}">{{ m.cta_label }} <i>→</i></a></div>
+    </div>
+  </div>
+</section>
+{% endblock %}
