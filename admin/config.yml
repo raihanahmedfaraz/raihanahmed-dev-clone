@@ -484,6 +484,65 @@ collections:
                   - { label: "Required", name: required, widget: boolean, required: false }
                   - { label: "Placeholder", name: placeholder, widget: string, required: false }
                   - { label: "Choices (for type 'choice')", name: options, widget: list, required: false }
+      - name: menu
+        label: "Menu & playful bits"
+        file: content/menu.json
+        format: json
+        fields:
+          - { label: "Menu button text", name: button_label, widget: string }
+          - { label: "Close button text", name: close_label, widget: string }
+          - { label: "Menu title (dark)", name: title1, widget: string }
+          - { label: "Menu title (grey)", name: title2, widget: string }
+          - { label: "Pages label", name: pages_title, widget: string }
+          - label: "Pages"
+            name: pages
+            widget: list
+            summary: "{{fields.label}}"
+            fields:
+              - { label: "Name", name: label, widget: string }
+              - { label: "Link", name: href, widget: string }
+              - { label: "Short line", name: blurb, widget: string }
+              - { label: "Preview picture", name: image, widget: image }
+              - { label: "Colour", name: color, widget: select, options: ["lav", "mint", "brand", "ink"] }
+          - { label: "Homepage sections label", name: sections_title, widget: string }
+          - label: "Homepage sections"
+            name: sections
+            widget: list
+            summary: "{{fields.label}}"
+            fields:
+              - { label: "Name", name: label, widget: string }
+              - { label: "Link", name: href, widget: string }
+          - { label: "'Start something' label", name: start_title, widget: string }
+          - label: "'Start something' cards"
+            name: start
+            widget: list
+            summary: "{{fields.label}}"
+            fields:
+              - { label: "Title", name: label, widget: string }
+              - { label: "Short line", name: note, widget: string }
+              - { label: "Link", name: href, widget: string }
+              - { label: "Emoji", name: icon, widget: string }
+              - { label: "Colour", name: color, widget: select, options: ["lav", "mint", "brand", "ink"] }
+          - { label: "Latest articles label", name: posts_title, widget: string }
+          - { label: "How many articles", name: posts_count, widget: number, value_type: int, min: 0, max: 4 }
+          - { label: "Topics label", name: topics_title, widget: string }
+          - { label: "Draggable stickers", name: stickers, widget: list, field: { label: "Sticker", name: sticker, widget: string } }
+          - { label: "Sticker hint", name: sticker_hint, widget: string }
+          - { label: "Esc hint", name: esc_hint, widget: string }
+          - { label: "Things the little pictures say when poked", name: boops, widget: list, field: { label: "Line", name: line, widget: string } }
+          - label: "Portrait toys"
+            name: toys
+            widget: object
+            fields:
+              - { label: "Group label (for screen readers)", name: label, widget: string }
+              - { label: "Hint next to the toys", name: hint, widget: string }
+              - { label: "'Play' button on photos", name: play, widget: string }
+              - { label: "Scatter", name: scatter, widget: string }
+              - { label: "Colour", name: colour, widget: string }
+              - { label: "Shape", name: shape, widget: string }
+              - { label: "Drop", name: drop, widget: string }
+              - { label: "Rebuild", name: rebuild, widget: string }
+              - { label: "Back to photo", name: photo, widget: string }
   - name: pages
     label: "Other pages (raw HTML)"
     format: raw-html

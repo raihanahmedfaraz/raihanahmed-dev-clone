@@ -17,6 +17,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400..700&family=JetBrains+Mono:wght@400;500&family=Reenie+Beanie&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ asset }}site.css">
 <link rel="stylesheet" href="{{ asset }}blog.css">
+<link rel="stylesheet" href="{{ asset }}play.css">
 </head>
 <body data-tone="white">
 <a class="skip" href="#main">Skip to content</a>
@@ -42,6 +43,7 @@
       <div class="note" aria-hidden="true"><span>{{ hero.note }}</span>
         <svg viewBox="0 0 120 60" fill="none"><path d="M4 8 C 24 50, 70 58, 110 36"/><path d="M98 27 L111 36 L97 44"/></svg></div>
       <div class="hi"><span class="hi-t">{{ hero.bubble }}</span><span class="wave" aria-hidden="true">👋</span></div>
+      <div class="hero-toys">{% if menu and menu.toys %}<span class="toys-hint hand" aria-hidden="true">{{ menu.toys.hint }}</span>{% endif %}{% include "_toys.html.j2" %}</div>
     </div>
     <div class="hint" aria-hidden="true"><i></i></div>
   </div>
@@ -256,5 +258,6 @@
 
 <div class="grain" aria-hidden="true"></div>
 <script src="{{ asset }}site.js" defer></script>
+<script src="{{ asset }}play.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,59 @@
+<div class="mega" id="mega" role="dialog" aria-modal="true" aria-label="Site menu" hidden>
+  <div class="mg-bg" aria-hidden="true"></div>
+  <div class="mg-stickers" aria-hidden="true">
+    {% for s in menu.stickers %}<span class="stk k{{ loop.index0 % 4 }}" style="--i:{{ loop.index0 }}">{{ s }}</span>{% endfor %}
+  </div>
+  <div class="mg-in">
+    <div class="mg-head">
+      <p class="mg-t display"><span>{{ menu.title1 }}</span> <span class="g">{{ menu.title2 }}</span></p>
+    </div>
+    <div class="mg-grid">
+      <nav class="mg-pages" aria-label="{{ menu.pages_title }}">
+        <span class="mg-k mono">{{ menu.pages_title }}</span>
+        <ol>
+          {% for p in menu.pages %}
+          <li style="--i:{{ loop.index0 }}"><a class="mg-pg c-{{ p.color }}" href="{{ p.href }}" data-peek="{{ p.image }}" aria-label="{{ p.label }}: {{ p.blurb }}">
+            <span class="mg-n mono">{{ '%02d' % loop.index }}</span>
+            <span class="mg-lbl display" aria-hidden="true">{% for ch in p.label %}<span style="--c:{{ loop.index0 }}">{{ ch if ch != ' ' else ' ' }}</span>{% endfor %}</span>
+            <span class="mg-b">{{ p.blurb }}</span>
+            <span class="mg-ar" aria-hidden="true">↗</span>
+          </a></li>
+          {% endfor %}
+        </ol>
+      </nav>
+      <div class="mg-side">
+        <section class="mg-sec" style="--i:1">
+          <span class="mg-k mono">{{ menu.start_title }}</span>
+          <div class="mg-start">
+            {% for s in menu.start %}<a class="mg-card c-{{ s.color }}" href="{{ s.href }}" style="--r:{{ [-2, 1.5, -1, 2][loop.index0 % 4] }}deg"><span class="mg-ic" aria-hidden="true">{{ s.icon }}</span><b>{{ s.label }}</b><span>{{ s.note }}</span></a>{% endfor %}
+          </div>
+        </section>
+        <section class="mg-sec" style="--i:2">
+          <span class="mg-k mono">{{ menu.sections_title }}</span>
+          <div class="mg-chips">
+            {% for s in menu.sections %}<a class="mg-chip" href="{{ s.href }}">{{ s.label }}</a>{% endfor %}
+          </div>
+        </section>
+        {% if menu_posts %}
+        <section class="mg-sec" style="--i:3">
+          <span class="mg-k mono">{{ menu.posts_title }}</span>
+          <div class="mg-posts">
+            {% for p in menu_posts %}<a class="mg-post" href="{{ p.url }}">{% if p.image %}<img src="{{ p.image }}" alt="" loading="lazy" width="96" height="64">{% endif %}<span><small class="mono">{{ p.date_h }} · {{ p.read_time }} min</small><b>{{ p.title }}</b></span></a>{% endfor %}
+          </div>
+          <div class="mg-chips sm">
+            {% for c in menu_cats %}<a class="mg-chip" href="/category/{{ c.slug }}/">#{{ c.name }}</a>{% endfor %}
+          </div>
+        </section>
+        {% endif %}
+      </div>
+    </div>
+    <div class="mg-foot">
+      <div class="mg-soc">{% for s in footer.socials %}<a class="mg-chip" href="{{ s.href }}" target="_blank" rel="noopener">{{ s.label }} ↗</a>{% endfor %}</div>
+      <span class="mg-clock mono"><i class="live"></i>Dhaka <b data-mg-clock>--:--</b></span>
+      <span class="mg-hint hand">{{ menu.sticker_hint }}</span>
+      <span class="mg-esc mono">{{ menu.esc_hint }}</span>
+    </div>
+  </div>
+  <img class="mg-peek" alt="" aria-hidden="true">
+</div>
+<div id="boop-lines" hidden>{% for b in menu.boops or [] %}<span>{{ b }}</span>{% endfor %}</div>

@@ -16,76 +16,7 @@
     el.style.setProperty('--d', (-Math.random() * 12).toFixed(1) + 's');
   });
 
-  /* ---------- stippled portrait that scatters from the cursor ---------- */
-  const fig = $('.portrait');
-  if (fig) {
-    const img = $('.portrait-src', fig), cv = $('canvas', fig), ctx = cv.getContext('2d');
-    let P = [], W = 0, H = 0, dpr = 1, mouse = { x: -1e4, y: -1e4 }, running = false, t0 = 0;
-    const build = () => {
-      const box = fig.getBoundingClientRect();
-      H = box.height; W = H * img.naturalWidth / img.naturalHeight;
-      if (W > box.width) { W = box.width; H = W * img.naturalHeight / img.naturalWidth; }
-      if (!W || !H) return;
-      dpr = Math.min(devicePixelRatio || 1, 2);
-      cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px';
-      const step = Math.max(2.4, W / 200), sw = Math.ceil(W / step), sh = Math.ceil(H / step);
-      const off = document.createElement('canvas'); off.width = sw; off.height = sh;
-      const o = off.getContext('2d', { willReadFrequently: true });
-      o.drawImage(img, 0, 0, sw, sh);
-      let data;
-      try { data = o.getImageData(0, 0, sw, sh).data; } catch (e) { document.documentElement.classList.add('no-canvas'); cv.remove(); return; }
-      const L = new Float32Array(sw * sh), sub = [];
-      for (let i = 0; i < sw * sh; i++) {
-        const k = i * 4, a = data[k + 3] / 255;
-        const l = 1 - (1 - (0.3 * data[k] + 0.59 * data[k + 1] + 0.11 * data[k + 2]) / 255) * a;
-        L[i] = l; if (l < 0.93) sub.push(l);
-      }
-      sub.sort((m, n) => m - n);
-      const lo = sub[Math.floor(sub.length * 0.03)] || 0, hi = sub[Math.floor(sub.length * 0.97)] || 1;
-      P = [];
-      for (let y = 0; y < sh; y++) for (let x = 0; x < sw; x++) {
-        const l = L[y * sw + x]; if (l >= 0.93) continue;
-        const dark = Math.pow(1 - clamp((l - lo) / (hi - lo || 1)), 1.6);
-        const fadeB = clamp((sh - y) / (sh * 0.18));      // bust dissolves at the bottom, like a print
-        if (dark < 0.05 || Math.random() > dark * 1.05 * fadeB) continue;
-        const hx = (x + Math.random() * 0.5) * step, hy = (y + Math.random() * 0.5) * step;
-        const ang = Math.random() * Math.PI * 2, d = 160 + Math.random() * 380;
-        P.push({ hx, hy, x: reduce ? hx : W / 2 + Math.cos(ang) * d, y: reduce ? hy : H * 0.4 + Math.sin(ang) * d,
-          vx: 0, vy: 0, r: (0.5 + dark * 0.45) * step * 0.5, delay: Math.random() * 600, c: Math.random() < 0.01 });
-      }
-      t0 = performance.now(); kick();
-    };
-    const frame = (now) => {
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
-      let moving = false; const R = Math.max(60, W * 0.15), R2 = R * R, acc = [];
-      ctx.fillStyle = '#141C3A';
-      for (const p of P) {
-        if (now - t0 > p.delay) {
-          const dx = p.x - mouse.x, dy = p.y - mouse.y, d2 = dx * dx + dy * dy;
-          if (d2 < R2) { const d = Math.sqrt(d2) || 1, f = (1 - d / R) * 2.4; p.vx += dx / d * f; p.vy += dy / d * f; }
-          p.vx += (p.hx - p.x) * 0.06; p.vy += (p.hy - p.y) * 0.06; p.vx *= 0.8; p.vy *= 0.8; p.x += p.vx; p.y += p.vy;
-          if (Math.abs(p.vx) + Math.abs(p.vy) > 0.03 || Math.abs(p.hx - p.x) > 0.3) moving = true;
-        } else moving = true;
-        if (p.c) { acc.push(p); continue; }
-        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.2832); ctx.fill();
-      }
-      ctx.fillStyle = '#6E07F3';
-      for (const p of acc) { ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 1.15, 0, 6.2832); ctx.fill(); }
-      if (moving || mouse.x > -1e3) requestAnimationFrame(frame); else running = false;
-    };
-    const kick = () => { if (!running) { running = true; requestAnimationFrame(frame); } };
-    const setMouse = (cx, cy) => { const b = cv.getBoundingClientRect(); mouse.x = cx - b.left; mouse.y = cy - b.top; kick(); };
-    cv.addEventListener('pointermove', e => setMouse(e.clientX, e.clientY));
-    cv.addEventListener('pointerleave', () => { mouse.x = mouse.y = -1e4; kick(); });
-    cv.addEventListener('pointerdown', e => {
-      setMouse(e.clientX, e.clientY);
-      for (const p of P) { const dx = p.x - mouse.x, dy = p.y - mouse.y, d = Math.hypot(dx, dy) || 1, R = W * 0.3; if (d < R) { p.vx += dx / d * (R - d) * 0.25; p.vy += dy / d * (R - d) * 0.25; } }
-      if (e.pointerType !== 'mouse') setTimeout(() => { mouse.x = mouse.y = -1e4; }, 120);
-    });
-    if (img.complete && img.naturalWidth) build(); else img.addEventListener('load', build, { once: true });
-    let rt, lastW = innerWidth;
-    addEventListener('resize', () => { if (innerWidth === lastW) return; lastW = innerWidth; clearTimeout(rt); rt = setTimeout(build, 200); });
-  }
+  /* the stippled portrait lives in play.js */
 
   /* ---------- sliding pill highlight ---------- */
   const slider = (wrap, hl, items, getActive) => {
@@ -204,12 +135,7 @@
   addEventListener('resize', onScroll);
   onScroll();
 
-  /* ---------- mobile menu ---------- */
-  const bg = $('.burger');
-  if (bg) {
-    bg.addEventListener('click', () => { const o = header.classList.toggle('open'); bg.setAttribute('aria-expanded', o); });
-    navLinks.forEach(a => a.addEventListener('click', () => { header.classList.remove('open'); bg.setAttribute('aria-expanded', false); }));
-  }
+  /* the menu lives in play.js */
 
   /* ---------- play board: drag, drop, tidy ---------- */
   const pile = $('.pile'), tidy = $('.tidy');

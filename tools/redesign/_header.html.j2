@@ -6,9 +6,17 @@
     <span class="nav-hl" aria-hidden="true"></span>
     {% for n in (nav_items or nav) %}<a href="{{ n.href }}">{{ n.label }}</a>{% endfor %}
   </nav>
-  <div class="hcta raised">
-    <span class="hcta-t"><i class="live"></i>{{ header_cta.text }}</span>
-    <a class="btn blue sm" href="{{ header_cta.button_href }}">{{ header_cta.button_label }}</a>
+  <div class="hright">
+    <div class="hcta raised">
+      <span class="hcta-t"><i class="live"></i>{{ header_cta.text }}</span>
+      <a class="btn blue sm" href="{{ header_cta.button_href }}">{{ header_cta.button_label }}</a>
+    </div>
+    {% if menu %}
+    <button class="mbtn raised" type="button" aria-controls="mega" aria-expanded="false" aria-label="{{ menu.button_label }}">
+      <span class="mb-ic" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="mb-l" aria-hidden="true"><span>{{ menu.button_label }}</span><span>{{ menu.close_label }}</span></span>
+    </button>
+    {% endif %}
   </div>
-  <button class="burger raised" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
 </header>
+{% if menu %}{% include "_menu.html.j2" %}{% endif %}
