@@ -14,7 +14,8 @@
   const PALETTES = [
     { name: 'Ink', base: ['#141C3A'], accent: '#6E07F3' },
     { name: 'Purple', base: ['#6E07F3'], accent: '#5BE9B9' },
-    { name: 'Mint', base: ['#2fc493', '#5BE9B9'], accent: '#6E07F3' },
+    { name: 'Duotone', base: ['#8f5cf7', '#6E07F3', '#141C3A'], accent: '#5BE9B9', tone: true },
+    { name: 'Mint', base: ['#5BE9B9', '#2fc493', '#0f6b52'], accent: '#6E07F3', tone: true },
     { name: 'Party', base: ['#6E07F3', '#5BE9B9', '#141C3A', '#a46bff'], accent: '#6E07F3' }
   ];
   const SHAPES = ['Dots', 'Squares', 'Diamonds', 'Rings'];
@@ -22,7 +23,7 @@
   class Stipple {
     constructor(box, img, opts = {}) {
       this.box = box; this.img = img; this.align = opts.align || 'center';
-      this.density = opts.density || 200;
+      this.density = opts.density || 165;
       this.cv = opts.canvas || document.createElement('canvas');
       if (!this.cv.parentNode) box.appendChild(this.cv);
       this.ctx = this.cv.getContext('2d');
@@ -48,33 +49,74 @@
       this.W = W; this.H = H;
       const dpr = this.dpr = Math.min(devicePixelRatio || 1, 2);
       cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px';
-      const step = Math.max(2.4, W / this.density), sw = Math.ceil(W / step), sh = Math.ceil(H / step);
-      const off = document.createElement('canvas'); off.width = sw; off.height = sh;
+      // halftone grid: one dot per cell, rows offset like a print screen
+      const cap = innerWidth < 760 ? 9000 : 16000;   // keep phones smooth
+      const s = this.s = Math.max(innerWidth < 760 ? 3.3 : 2.8, W / this.density, Math.sqrt(W * H * 0.62 / cap));
+      const rowH = s * 0.866, sw = Math.ceil(W / s) + 1, sh = Math.ceil(H / rowH) + 1;
+      const S = 3, ow = Math.ceil(W / s * S), oh = Math.ceil(H / rowH * S);   // supersample each cell 3x3 for smooth tones
+      const off = document.createElement('canvas'); off.width = ow; off.height = oh;
       const o = off.getContext('2d', { willReadFrequently: true });
-      o.drawImage(img, 0, 0, sw, sh);
+      o.drawImage(img, 0, 0, ow, oh);
       let data;
-      try { data = o.getImageData(0, 0, sw, sh).data; } catch (e) { box.classList.add('no-canvas'); cv.remove(); return; }
-      const L = new Float32Array(sw * sh), sub = [];
-      for (let i = 0; i < sw * sh; i++) {
-        const k = i * 4, a = data[k + 3] / 255;
-        const l = 1 - (1 - (0.3 * data[k] + 0.59 * data[k + 1] + 0.11 * data[k + 2]) / 255) * a;
-        L[i] = l; if (l < 0.93) sub.push(l);
+      try { data = o.getImageData(0, 0, ow, oh).data; } catch (e) { box.classList.add('no-canvas'); cv.remove(); return; }
+      // does the picture have a cut-out background?
+      let transparent = 0;
+      for (let i = 3; i < data.length; i += 4 * 7) if (data[i] < 20) transparent++;
+      const cutout = transparent > data.length / (4 * 7) * 0.05;
+      const sample = (cx, cy) => {         // average luminance and coverage of a cell
+        let l = 0, a = 0, n = 0;
+        const x0 = Math.floor(cx * ow / W - S / 2), y0 = Math.floor(cy * oh / H - S / 2);
+        for (let y = y0; y < y0 + S; y++) for (let x = x0; x < x0 + S; x++) {
+          if (x < 0 || y < 0 || x >= ow || y >= oh) { n++; continue; }
+          const k = (y * ow + x) * 4, al = data[k + 3] / 255;
+          l += (0.3 * data[k] + 0.59 * data[k + 1] + 0.11 * data[k + 2]) / 255 * al + (1 - al); a += al; n++;
+        }
+        return [l / n, a / n];
+      };
+      const cells = [];
+      for (let j = 0; j < sh; j++) for (let i = 0; i < sw; i++) {
+        const cx = (i + (j % 2 ? 0.5 : 0)) * s, cy = j * rowH + rowH / 2;
+        if (cx > W + s / 2 || cy > H) continue;
+        const [l, a] = sample(cx, cy);
+        if (cutout ? a < 0.45 : l > 0.93) continue;
+        cells.push([cx, cy, l, a]);
       }
-      sub.sort((m, n) => m - n);
-      const lo = sub[Math.floor(sub.length * 0.03)] || 0, hi = sub[Math.floor(sub.length * 0.97)] || 1;
-      const fadeBottom = this.align === 'bottom';
+      // stretch the tones so the darkest and lightest parts of the subject use the full range
+      const ls = cells.map(c => c[2]).sort((m, n) => m - n);
+      const lo = ls[Math.floor(ls.length * 0.02)] || 0, hi = ls[Math.floor(ls.length * 0.985)] || 1;
       this.P = [];
-      for (let y = 0; y < sh; y++) for (let x = 0; x < sw; x++) {
-        const l = L[y * sw + x]; if (l >= 0.93) continue;
-        const dark = Math.pow(1 - clamp((l - lo) / (hi - lo || 1)), 1.6);
-        const fadeB = fadeBottom ? clamp((sh - y) / (sh * 0.18)) : 1;
-        if (dark < 0.05 || Math.random() > dark * 1.05 * fadeB) continue;
-        const hx = (x + Math.random() * 0.5) * step, hy = (y + Math.random() * 0.5) * step;
+      for (const [cx, cy, l, a] of cells) {
+        const t = Math.pow(1 - clamp((l - lo) / (hi - lo || 1)), 1.15);   // 0 light .. 1 dark
+        const edge = a < 0.95 ? 0.12 : 0;                                    // a crisper outline
+        const r = s * 0.5 * clamp(0.2 + 0.86 * Math.sqrt(t) + edge, 0.2, 1.04);
+        const hx = cx + rnd(-0.12, 0.12) * s, hy = cy + rnd(-0.12, 0.12) * s;
         const ang = Math.random() * Math.PI * 2, d = 160 + Math.random() * 380;
         this.P.push({ hx, hy, x: reduce ? hx : W / 2 + Math.cos(ang) * d, y: reduce ? hy : H * 0.4 + Math.sin(ang) * d,
-          vx: 0, vy: 0, r: (0.5 + dark * 0.45) * step * 0.5, delay: Math.random() * 600, c: Math.random() < 0.01, k: Math.random() });
+          vx: 0, vy: 0, r, t, delay: Math.random() * 700, c: t > 0.45 && Math.random() < 0.005, k: Math.random(), tx: 0, ty: 0 });
       }
+      this.shrink = 1;
+      if (this.gravity) this.planPile();
       this.t0 = performance.now(); this.kick();
+    }
+    /* where every dot lands when dropped: a soft mound across the whole width */
+    planPile() {
+      const { W, H, s, P } = this, n = P.length, g = s * 0.44, cols = Math.max(8, Math.floor(W / g));
+      const w = []; let sum = 0;
+      for (let i = 0; i < cols; i++) { const u = (i + 0.5) / cols * 2 - 1; const v = Math.pow(Math.max(0, 1 - u * u), 0.8) + 0.12; w.push(v); sum += v; }
+      const order = [...P].sort((a, b) => a.hx - b.hx);
+      let idx = 0;
+      for (let i = 0; i < cols; i++) {
+        const cnt = i === cols - 1 ? n - idx : Math.round(w[i] / sum * n);
+        const col = order.slice(idx, idx + cnt).sort((a, b) => b.hy - a.hy);
+        col.forEach((p, slot) => { p.tx = (i + 0.5) * g + (slot % 2 ? g / 2 : 0) + rnd(-0.2, 0.2) * g; p.ty = H - g * 0.5 - slot * g * 0.86; p.land = false; });
+        idx += cnt;
+      }
+    }
+    drop(on) {
+      this.gravity = on;
+      if (on) { this.planPile(); for (const p of this.P) { p.vy = rnd(-4, 0); p.vx = rnd(-1.5, 1.5); p.wait = (this.H - p.hy) * 1.2 + rnd(0, 120); p.start = performance.now(); } }
+      else for (const p of this.P) { p.vy -= rnd(8, 18); p.vx += rnd(-3, 3); }
+      this.kick();
     }
     setMouse(cx, cy) { const b = this.cv.getBoundingClientRect(); this.mouse.x = cx - b.left; this.mouse.y = cy - b.top; this.kick(); }
     burst(x, y, f = 0.3) {
@@ -88,42 +130,50 @@
     }
     nextPalette() { this.pal = (this.pal + 1) % PALETTES.length; this.kick(true); return PALETTES[this.pal].name; }
     nextShape() { this.shape = (this.shape + 1) % SHAPES.length; this.kick(true); return SHAPES[this.shape]; }
-    drop(on) { this.gravity = on; if (!on) for (const p of this.P) p.vy -= rnd(6, 16); this.kick(); }
     kick(redraw) { if (redraw) this.dirty = true; if (!this.running) { this.running = true; requestAnimationFrame(t => this.frame(t)); } }
     frame(now) {
       const { ctx, W, H, mouse } = this; if (!W) { this.running = false; return; }
       ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0); ctx.clearRect(0, 0, W, H);
       let moving = false; const R = Math.max(60, W * 0.15), R2 = R * R;
       const pal = PALETTES[this.pal], shape = SHAPES[this.shape];
+      const goal = this.gravity ? 0.44 : 1;
+      this.shrink += (goal - this.shrink) * 0.08; if (Math.abs(goal - this.shrink) > 0.004) moving = true;
       const groups = new Map();
       for (const p of this.P) {
         if (now - this.t0 > p.delay) {
           const dx = p.x - mouse.x, dy = p.y - mouse.y, d2 = dx * dx + dy * dy;
-          if (d2 < R2) { const d = Math.sqrt(d2) || 1, f = (1 - d / R) * 2.4; p.vx += dx / d * f; p.vy += dy / d * f; }
-          if (this.gravity) {
-            p.vy += 0.55 + p.k * 0.3; p.vx *= 0.97; p.vy *= 0.99;
-            p.x += p.vx; p.y += p.vy;
-            const floor = H - p.r - p.k * 10;
-            if (p.y > floor) { p.y = floor; p.vy *= -0.25; p.vx *= 0.7; }
-            if (p.x < p.r) { p.x = p.r; p.vx *= -0.5; } else if (p.x > W - p.r) { p.x = W - p.r; p.vx *= -0.5; }
-            if (Math.abs(p.vy) > 0.2 || Math.abs(p.vx) > 0.2) moving = true;
+          if (d2 < R2) { const d = Math.sqrt(d2) || 1, f = (1 - d / R) * 2.4; p.vx += dx / d * f; p.vy += dy / d * f; p.land = false; }
+          if (this.gravity && now - p.start > p.wait) {
+            if (!p.land) {
+              p.vy += 0.8 + p.k * 0.25; p.vx += (p.tx - p.x) * 0.012; p.vx *= 0.94; p.x += p.vx; p.y += p.vy;
+              if (p.y >= p.ty) {
+                p.y = p.ty;
+                if (p.vy > 2.2) { p.vy *= -0.3; p.vx *= 0.6; } else { p.land = true; p.vy = 0; }
+              }
+              moving = true;
+            } else {
+              p.x += (p.tx - p.x) * 0.25; p.y += (p.ty - p.y) * 0.25; p.vx = p.vy = 0;
+              if (Math.abs(p.tx - p.x) + Math.abs(p.ty - p.y) > 0.3) moving = true;
+            }
           } else {
+            // home spring (also used while a dot waits its turn to fall)
             p.vx += (p.hx - p.x) * 0.06; p.vy += (p.hy - p.y) * 0.06; p.vx *= 0.8; p.vy *= 0.8; p.x += p.vx; p.y += p.vy;
-            if (Math.abs(p.vx) + Math.abs(p.vy) > 0.03 || Math.abs(p.hx - p.x) > 0.3) moving = true;
+            if (this.gravity || Math.abs(p.vx) + Math.abs(p.vy) > 0.03 || Math.abs(p.hx - p.x) > 0.3) moving = true;
           }
         } else moving = true;
-        const col = p.c ? pal.accent : pal.base[Math.floor(p.k * pal.base.length)];
+        const col = p.c ? pal.accent : pal.tone ? pal.base[Math.min(pal.base.length - 1, Math.floor(p.t * pal.base.length))] : pal.base[Math.floor(p.k * pal.base.length)];
         let g = groups.get(col); if (!g) groups.set(col, g = []); g.push(p);
       }
+      const k = this.shrink;
       for (const [col, list] of groups) {
-        ctx.fillStyle = col; ctx.strokeStyle = col; ctx.lineWidth = 1;
+        ctx.fillStyle = col; ctx.strokeStyle = col; ctx.lineWidth = Math.max(0.8, this.s * 0.18);
         ctx.beginPath();
         for (const p of list) {
-          const r = p.c ? p.r * 1.15 : p.r;
+          const r = (p.c ? p.r * 1.12 : p.r) * k;
           if (shape === 'Dots') { ctx.moveTo(p.x + r, p.y); ctx.arc(p.x, p.y, r, 0, 6.2832); }
-          else if (shape === 'Squares') ctx.rect(p.x - r * 0.9, p.y - r * 0.9, r * 1.8, r * 1.8);
-          else if (shape === 'Diamonds') { const q = r * 1.25; ctx.moveTo(p.x, p.y - q); ctx.lineTo(p.x + q, p.y); ctx.lineTo(p.x, p.y + q); ctx.lineTo(p.x - q, p.y); ctx.closePath(); }
-          else { ctx.moveTo(p.x + r * 1.1, p.y); ctx.arc(p.x, p.y, r * 1.1, 0, 6.2832); }
+          else if (shape === 'Squares') ctx.rect(p.x - r * 0.86, p.y - r * 0.86, r * 1.72, r * 1.72);
+          else if (shape === 'Diamonds') { const q = r * 1.15; ctx.moveTo(p.x, p.y - q); ctx.lineTo(p.x + q, p.y); ctx.lineTo(p.x, p.y + q); ctx.lineTo(p.x - q, p.y); ctx.closePath(); }
+          else { const q = Math.max(r * 0.9, 0.9); ctx.moveTo(p.x + q, p.y); ctx.arc(p.x, p.y, q, 0, 6.2832); }
         }
         if (shape === 'Rings') ctx.stroke(); else ctx.fill();
       }
