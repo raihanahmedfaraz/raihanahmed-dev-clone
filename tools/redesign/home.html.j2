@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ seo_title }}</title>
+<meta name="description" content="{{ seo_description }}">
+<meta property="og:title" content="{{ seo_title }}">
+<meta property="og:description" content="{{ seo_description }}">
+<meta property="og:image" content="{{ hero.portrait }}">
+<meta name="theme-color" content="#f6f5f2">
+<link rel="icon" href="{{ base }}/wp-content/uploads/2024/11/Raihan-Ahmed-17-150x150.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Geist:wght@400..700&family=Geist+Mono:wght@400;500&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ asset }}site.css">
+</head>
+<body data-tone="paper">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="mark" href="{{ base }}/" aria-label="Raihan Ahmed, home">
+    <span class="mark-face"><img src="{{ base }}/wp-content/uploads/2024/11/Untitled-design-2.png" alt="" width="34" height="34"></span>
+    <span class="mark-txt">RA</span>
+  </a>
+  <nav class="pill nav" aria-label="Main">
+    <span class="nav-hl" aria-hidden="true"></span>
+    {% for n in nav %}<a href="{{ link(n.href) }}">{{ n.label }}</a>{% endfor %}
+  </nav>
+  <a class="pill cta-pill" href="{{ link(contact_cta.href) }}"><span class="dot-live" aria-hidden="true"></span>{{ contact_cta.label }}</a>
+  <button class="menu-btn" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+</header>
+
+<main id="main">
+
+<!-- HERO -->
+<section class="hero" data-tone="paper">
+  <h1 class="display hero-h">
+    <span class="ln"><span class="w">{{ hero.line1 }}</span></span>
+    <span class="ln dim"><span class="w">{{ hero.line2 }}</span></span>
+  </h1>
+  <p class="hero-sub reveal">{{ hero.sub }}</p>
+
+  <div class="stage">
+    <div class="glyphs" aria-hidden="true">
+      {% for g in hero.glyphs %}<span style="--i:{{ loop.index0 }}">{{ g }}</span>{% endfor %}
+    </div>
+    <figure class="portrait">
+      <canvas class="dots" aria-hidden="true"></canvas>
+      <img class="portrait-src" src="{{ hero.portrait }}" alt="Portrait of Raihan Ahmed" crossorigin="anonymous" width="768" height="881">
+    </figure>
+    <div class="note" aria-hidden="true">
+      <span>{{ hero.note }}</span>
+      <svg viewBox="0 0 140 70" fill="none"><path d="M6 10 C 30 60, 90 66, 130 44" /><path d="M118 34 L131 44 L116 52" /></svg>
+    </div>
+    <div class="bubble"><span>{{ hero.bubble }}</span><span class="wave" aria-hidden="true">👋</span></div>
+  </div>
+  <div class="scroll-hint" aria-hidden="true"><i></i></div>
+</section>
+
+<!-- ABOUT / SCROLL-LIT BIO -->
+<section class="about" id="about" data-tone="paper">
+  <p class="kicker reveal">{{ about.kicker }}</p>
+  <h2 class="display h2 reveal"><span>{{ about.title1 }}</span><span class="dim">{{ about.title2 }}</span></h2>
+  <p class="bio" data-scrub>
+    {% for l in about.lines %}<span class="ln">{{ l }} </span>{% endfor %}
+  </p>
+</section>
+
+<!-- ROLES -->
+<section class="roles" id="roles" data-tone="mist">
+  <h2 class="display h2 reveal"><span>{{ roles.title1 }}</span><span class="dim">{{ roles.title2 }}</span></h2>
+  <div class="role-grid">
+    {% for r in roles["items"] %}
+    <article class="role card tilt reveal" style="--r:{{ [-2,1.5,-1][loop.index0 % 3] }}deg;--d:{{ loop.index0 * 90 }}ms">
+      <div class="role-ico" aria-hidden="true">{{ icon(r.icon) }}</div>
+      <h3>{{ r.name }}</h3>
+      <p>{{ r.summary }}</p>
+      {% for g in r.groups %}
+      <div class="role-group">
+        <span class="mono-label">{{ g.label }}</span>
+        <ul class="chips">{% for c in g["items"] %}<li>{{ c }}</li>{% endfor %}</ul>
+      </div>
+      {% endfor %}
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- WORK -->
+<section class="work" id="work" data-tone="paper">
+  <div class="sec-head">
+    <h2 class="display h2 reveal"><span>{{ work.title1 }}</span><span class="dim">{{ work.title2 }}</span></h2>
+    <div class="pill tabs reveal" role="tablist" aria-label="Work categories">
+      <span class="tab-hl" aria-hidden="true"></span>
+      {% for c in work.categories %}<button role="tab" aria-selected="{{ 'true' if loop.first else 'false' }}" data-tab="{{ loop.index0 }}">{{ c.name }}</button>{% endfor %}
+    </div>
+  </div>
+  {% for c in work.categories %}
+  <div class="work-grid" role="tabpanel" data-panel="{{ loop.index0 }}" {% if not loop.first %}hidden{% endif %}>
+    {% for w in c["items"] %}
+    <a class="shot" href="{{ link(w.link) }}" {% if w.link.startswith('http') %}target="_blank" rel="noopener"{% endif %} style="--d:{{ loop.index0 * 60 }}ms">
+      <div class="shot-img"><img src="{{ w.image }}" alt="{{ w.title }}" loading="lazy"></div>
+      <div class="shot-meta">
+        <h3>{{ w.title }}</h3>
+        <p>{{ w.text }}</p>
+        <span class="shot-cta">{{ w.link_label }} <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8 3.5 12.5 8 8 12.5"/></svg></span>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+  {% endfor %}
+  <a class="btn ghost reveal more" href="{{ work.more_href }}" target="_blank" rel="noopener">{{ work.more_label }}</a>
+</section>
+
+<!-- CLIENTS MARQUEE -->
+<section class="clients" data-tone="paper" aria-label="{{ clients.title }}">
+  <p class="mono-label center reveal">{{ clients.title }}</p>
+  <div class="marquee">
+    <div class="marquee-track">
+      {% for _ in range(2) %}{% for l in clients.logos %}<img src="{{ l.image }}" alt="{{ l.name if _ == 0 else '' }}" loading="lazy">{% endfor %}{% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- STARTUPS -->
+<section class="startups" id="startups" data-tone="ink">
+  <h2 class="display h2 reveal"><span>{{ startups.title1 }}</span><span class="dim">{{ startups.title2 }}</span></h2>
+  <p class="lede reveal">{{ startups.intro }}</p>
+  <ul class="su-list">
+    {% for s in startups["items"] %}
+    <li class="su reveal" style="--d:{{ loop.index0 * 70 }}ms">
+      {% if s.link %}<a href="{{ s.link }}" target="_blank" rel="noopener">{% else %}<div>{% endif %}
+        <span class="su-logo"><img src="{{ s.logo }}" alt="" loading="lazy"></span>
+        <span class="su-name">{{ s.name }}</span>
+        <span class="su-text">{{ s.text }}</span>
+        <span class="status s-{{ s.status | replace(' ', '-') }}"><i></i>{{ s.status }}</span>
+      {% if s.link %}</a>{% else %}</div>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+
+<!-- BOOKS -->
+<section class="books" data-tone="butter">
+  <h2 class="display h2 reveal"><span>{{ books.title1 }}</span><span class="dim">{{ books.title2 }}</span></h2>
+  <div class="book-row">
+    {% for b in books["items"] %}
+    <a class="book reveal" href="{{ b.link }}" target="_blank" rel="noopener" style="--h:{{ [262, 18, 150][loop.index0 % 3] }};--r:{{ [-4,2,-1.5][loop.index0 % 3] }}deg;--d:{{ loop.index0 * 90 }}ms">
+      <div class="cover"><span class="cover-genre">{{ b.genre }}</span><span class="cover-title">{{ b.title.split(':')[0] }}</span><span class="cover-by">Raihan Ahmed</span></div>
+      <div class="book-meta"><span class="mono-label">Published {{ b.published }}</span><span class="book-link">Get it on eBay →</span></div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="quotes" data-tone="paper">
+  <h2 class="display h2 reveal"><span>{{ testimonials.title1 }}</span><span class="dim">{{ testimonials.title2 }}</span></h2>
+  <div class="quote-row">
+    {% for t in testimonials["items"] %}
+    <figure class="quote card tilt reveal" style="--r:{{ [-2.5,1.5,-1][loop.index0 % 3] }}deg;--d:{{ loop.index0 * 90 }}ms">
+      <blockquote>“{{ t.quote }}”</blockquote>
+      <figcaption><img src="{{ t.photo }}" alt="" loading="lazy" width="44" height="44"><span><b>{{ t.name }}</b><small>{{ t.role }}</small></span></figcaption>
+    </figure>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- ARTICLES -->
+<section class="articles" id="writing" data-tone="mist">
+  <h2 class="display h2 reveal"><span>{{ articles.title1 }}</span><span class="dim">{{ articles.title2 }}</span></h2>
+  <div class="art-grid">
+    {% for a in articles["items"] %}
+    <a class="art reveal" href="{{ link(a.link) }}" style="--d:{{ loop.index0 * 80 }}ms">
+      <div class="art-img"><img src="{{ a.image }}" alt="" loading="lazy"></div>
+      <span class="mono-label">{{ a.date }}</span>
+      <h3>{{ a.title }}</h3>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+</main>
+
+<footer class="end" data-tone="ink">
+  <h2 class="display end-h reveal"><span>{{ footer.title1 }}</span><span class="dim">{{ footer.title2 }}</span></h2>
+  <div class="end-ctas reveal">
+    <a class="btn primary magnet" href="{{ link(footer.cta_href) }}"><span>{{ footer.cta_label }}</span></a>
+    <a class="btn ghost light" href="{{ link(footer.secondary_href) }}">{{ footer.secondary_label }}</a>
+  </div>
+  <div class="end-bottom">
+    <p class="hand">{{ footer.tagline }}</p>
+    <ul class="socials">{% for s in footer.socials %}<li><a href="{{ s.href }}" target="_blank" rel="noopener">{{ s.label }}</a></li>{% endfor %}</ul>
+    <p class="mono-label">© {{ year }} Raihan Ahmed. Handcrafted by me.</p>
+  </div>
+</footer>
+
+<div class="grain" aria-hidden="true"></div>
+<script src="{{ asset }}site.js" defer></script>
+</body>
+</html>

@@ -12,6 +12,171 @@ media_folder: wp-content/uploads/cms
 public_folder: /wp-content/uploads/cms
 
 collections:
+  - name: home
+    label: "Homepage"
+    editor:
+      preview: false
+    files:
+      - name: home
+        label: "Homepage (redesign)"
+        file: content/home.json
+        format: json
+        fields:
+          - { label: "Page title (SEO)", name: seo_title, widget: string }
+          - { label: "Meta description", name: seo_description, widget: text }
+          - label: "Menu"
+            name: nav
+            widget: list
+            fields: [{ label: Label, name: label, widget: string }, { label: "Link", name: href, widget: string }]
+          - label: "Top-right button"
+            name: contact_cta
+            widget: object
+            fields: [{ label: Label, name: label, widget: string }, { label: Link, name: href, widget: string }]
+          - label: "Hero"
+            name: hero
+            widget: object
+            fields:
+              - { label: "Headline (dark line)", name: line1, widget: string }
+              - { label: "Headline (grey line)", name: line2, widget: string }
+              - { label: "Subtitle", name: sub, widget: string }
+              - { label: "Portrait (PNG with white or transparent background works best)", name: portrait, widget: image }
+              - { label: "Handwritten note", name: note, widget: string }
+              - { label: "Speech bubble", name: bubble, widget: string }
+              - { label: "Floating words", name: glyphs, widget: list, field: { label: Word, name: word, widget: string } }
+          - label: "About"
+            name: about
+            widget: object
+            fields:
+              - { label: "Small handwritten kicker", name: kicker, widget: string }
+              - { label: "Title (dark)", name: title1, widget: string }
+              - { label: "Title (grey)", name: title2, widget: string }
+              - { label: "Bio lines (light up one by one on scroll)", name: lines, widget: list, field: { label: Line, name: line, widget: string } }
+          - label: "Roles"
+            name: roles
+            widget: object
+            fields:
+              - { label: "Title (dark)", name: title1, widget: string }
+              - { label: "Title (grey)", name: title2, widget: string }
+              - label: "Roles"
+                name: items
+                widget: list
+                summary: "{{fields.name}}"
+                fields:
+                  - { label: Name, name: name, widget: string }
+                  - { label: Icon, name: icon, widget: select, options: [spark, code, chart] }
+                  - { label: Summary, name: summary, widget: text }
+                  - label: "Chip groups"
+                    name: groups
+                    widget: list
+                    summary: "{{fields.label}}"
+                    fields:
+                      - { label: Label, name: label, widget: string }
+                      - { label: Chips, name: items, widget: list, field: { label: Chip, name: chip, widget: string } }
+          - label: "Work"
+            name: work
+            widget: object
+            fields:
+              - { label: "Title (dark)", name: title1, widget: string }
+              - { label: "Title (grey)", name: title2, widget: string }
+              - { label: "More button label", name: more_label, widget: string }
+              - { label: "More button link", name: more_href, widget: string }
+              - label: "Categories (tabs)"
+                name: categories
+                widget: list
+                summary: "{{fields.name}}"
+                fields:
+                  - { label: "Tab name", name: name, widget: string }
+                  - label: Projects
+                    name: items
+                    widget: list
+                    summary: "{{fields.title}}"
+                    fields:
+                      - { label: Title, name: title, widget: string }
+                      - { label: Description, name: text, widget: text }
+                      - { label: Image, name: image, widget: image }
+                      - { label: Link, name: link, widget: string }
+                      - { label: "Link label", name: link_label, widget: string }
+          - label: "Client logos"
+            name: clients
+            widget: object
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Logos, name: logos, widget: list, summary: "{{fields.name}}", fields: [{ label: Name, name: name, widget: string }, { label: Logo, name: image, widget: image }] }
+          - label: "Startups"
+            name: startups
+            widget: object
+            fields:
+              - { label: "Title (dark)", name: title1, widget: string }
+              - { label: "Title (grey)", name: title2, widget: string }
+              - { label: Intro, name: intro, widget: text }
+              - label: Startups
+                name: items
+                widget: list
+                summary: "{{fields.name}} ({{fields.status}})"
+                fields:
+                  - { label: Name, name: name, widget: string }
+                  - { label: Description, name: text, widget: string }
+                  - { label: Logo, name: logo, widget: image }
+                  - { label: Status, name: status, widget: select, options: ["live", "in progress", "on hold"] }
+                  - { label: "Link (optional)", name: link, widget: string, required: false }
+          - label: "Books"
+            name: books
+            widget: object
+            fields:
+              - { label: "Title (dark)", name: title1, widget: string }
+              - { label: "Title (grey)", name: title2, widget: string }
+              - { label: "More link", name: more_href, widget: string, required: false }
+              - label: Books
+                name: items
+                widget: list
+                summary: "{{fields.title}}"
+                fields:
+                  - { label: Title, name: title, widget: string }
+                  - { label: Genre, name: genre, widget: string }
+                  - { label: Published, name: published, widget: string }
+                  - { label: Link, name: link, widget: string }
+          - label: "Testimonials"
+            name: testimonials
+            widget: object
+            fields:
+              - { label: "Title (dark)", name: title1, widget: string }
+              - { label: "Title (grey)", name: title2, widget: string }
+              - label: Testimonials
+                name: items
+                widget: list
+                summary: "{{fields.name}}"
+                fields:
+                  - { label: Quote, name: quote, widget: text }
+                  - { label: Name, name: name, widget: string }
+                  - { label: Role, name: role, widget: string }
+                  - { label: Photo, name: photo, widget: image }
+          - label: "Articles"
+            name: articles
+            widget: object
+            fields:
+              - { label: "Title (dark)", name: title1, widget: string }
+              - { label: "Title (grey)", name: title2, widget: string }
+              - label: Articles
+                name: items
+                widget: list
+                summary: "{{fields.title}}"
+                fields:
+                  - { label: Title, name: title, widget: string }
+                  - { label: Date, name: date, widget: string }
+                  - { label: Image, name: image, widget: image }
+                  - { label: Link, name: link, widget: string }
+          - label: "Footer"
+            name: footer
+            widget: object
+            fields:
+              - { label: "Title (dark)", name: title1, widget: string }
+              - { label: "Title (grey)", name: title2, widget: string }
+              - { label: "Main button label", name: cta_label, widget: string }
+              - { label: "Main button link", name: cta_href, widget: string }
+              - { label: "Second button label", name: secondary_label, widget: string }
+              - { label: "Second button link", name: secondary_href, widget: string }
+              - { label: "Handwritten tagline", name: tagline, widget: string }
+              - { label: Socials, name: socials, widget: list, summary: "{{fields.label}}", fields: [{ label: Label, name: label, widget: string }, { label: Link, name: href, widget: string }] }
   - name: pages
     label: Pages
     format: raw-html
@@ -112,11 +277,6 @@ collections:
       - name: page18
         label: "/how-to-rank-easily-and-effectively/"
         file: how-to-rank-easily-and-effectively/index.html
-        fields:
-          - { name: body, label: HTML, widget: code, default_language: html, output_code_only: true, allow_language_selection: false }
-      - name: page19
-        label: "/"
-        file: index.html
         fields:
           - { name: body, label: HTML, widget: code, default_language: html, output_code_only: true, allow_language_selection: false }
       - name: page20
