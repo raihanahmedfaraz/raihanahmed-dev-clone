@@ -1,0 +1,20 @@
+.elementor-kit-1510{--e-global-color-primary:#6E07F3;--e-global-color-secondary:#5BE9B9;--e-global-color-text:#141C3A;--e-global-color-accent:#E7EDF7;--e-global-color-f8ffd1d:#DDDDDD;--e-global-typography-primary-font-family:"Nova Slim";--e-global-typography-primary-font-size:20px;--e-global-typography-primary-font-weight:700;--e-global-typography-primary-line-height:28px;--e-global-typography-secondary-font-family:"Reem Kufi";--e-global-typography-secondary-font-size:18px;--e-global-typography-secondary-font-weight:400;--e-global-typography-secondary-line-height:33px;--e-global-typography-text-font-family:"Nova Slim";--e-global-typography-text-font-size:25px;--e-global-typography-text-font-weight:700;--e-global-typography-text-line-height:40px;--e-global-typography-accent-font-family:"Reem Kufi";--e-global-typography-accent-font-weight:500;color:#000000A6;font-family:"Monda", Sans-serif;font-size:18px;font-weight:500;}.elementor-kit-1510 e-page-transition{background-color:#FFBC7D;}.elementor-kit-1510 a{color:#205BC3;font-family:"Monda", Sans-serif;font-size:18px;}.elementor-kit-1510 a:hover{color:#6E17F3;font-family:"Monda", Sans-serif;font-size:18px;}.elementor-section.elementor-section-boxed > .elementor-container{max-width:1140px;}.e-con{--container-max-width:1140px;}.elementor-widget:not(:last-child){margin-block-end:20px;}.elementor-element{--widgets-spacing:20px 20px;--widgets-spacing-row:20px;--widgets-spacing-column:20px;}{}h1.entry-title{display:var(--page-title-display);}.site-header .site-branding{flex-direction:column;align-items:stretch;}.site-header{padding-inline-end:0px;padding-inline-start:0px;}.site-footer .site-branding{flex-direction:column;align-items:stretch;}@media(max-width:1024px){.elementor-section.elementor-section-boxed > .elementor-container{max-width:1024px;}.e-con{--container-max-width:1024px;}}@media(max-width:767px){.elementor-section.elementor-section-boxed > .elementor-container{max-width:767px;}.e-con{--container-max-width:767px;}}/* Start custom CSS *//*
+  GLASSMORPHISM STICKY HEADER
+  ID used: #glassmorphism
+  (Dropdown menu styles have been removed)
+*/
+
+/* -- Header state BEFORE scrolling -- */
+#glassmorphism {
+  background-color: transparent;
+  box-shadow: none;
+  transition: background-color 0.5s ease, box-shadow 0.5s ease;
+}
+
+/* -- Header state AFTER scrolling -- */
+#glassmorphism.elementor-sticky--effects {
+  background-color: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px); /* For Safari */
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}/* End custom CSS */
