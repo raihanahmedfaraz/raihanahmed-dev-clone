@@ -1,0 +1,31 @@
+{
+  "title1": "Articles.",
+  "title2": "Notes on freelancing, focus & growth.",
+  "sub": "Keep updated about the world of computer engineers with me. Honest notes from the work, no fluff.",
+  "seo_title": "Articles – Raihan Ahmed",
+  "seo_description": "Articles by Raihan Ahmed on freelancing, deep work, SEO, web development and growing a digital career.",
+  "all_label": "All",
+  "categories": [
+    "Freelancing",
+    "Self Improvement",
+    "SEO",
+    "Programming",
+    "Web Development"
+  ],
+  "empty_text": "Nothing here yet. New articles are on the way.",
+  "author": {
+    "name": "Raihan Ahmed",
+    "role": "Digital entrepreneur, web developer & SEO expert",
+    "bio": "I build websites, grow brands through SEO and automation, and mentor freelancers who want to do the same. Based in Dhaka, working with clients worldwide.",
+    "image": "/wp-content/uploads/2026/05/rai-e1779136927676-262x300.png",
+    "cta_label": "Work with me",
+    "cta_href": "/contact/",
+    "secondary_label": "About me",
+    "secondary_href": "/about-raihan-ahmed/"
+  },
+  "toc_title": "On this page",
+  "share_title": "Share",
+  "more_title1": "Keep reading.",
+  "more_title2": "More from the notebook.",
+  "back_label": "All articles"
+}

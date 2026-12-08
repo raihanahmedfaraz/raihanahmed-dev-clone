@@ -12,6 +12,304 @@ media_folder: wp-content/uploads/cms
 public_folder: /wp-content/uploads/cms
 
 collections:
+  - name: home
+    label: "Homepage"
+    editor:
+      preview: false
+    files:
+      - name: home
+        label: "Homepage (redesign)"
+        file: content/home.json
+        format: json
+        fields:
+          - { label: "Page title (SEO)", name: seo_title, widget: string }
+          - { label: "Meta description", name: seo_description, widget: text }
+          - label: "Menu"
+            name: nav
+            widget: list
+            summary: "{{fields.label}}"
+            fields:
+              - { label: "Label", name: label, widget: string }
+              - { label: "Link (#section or /page/)", name: href, widget: string }
+          - label: "Menu on other pages"
+            name: site_nav
+            widget: list
+            summary: "{{fields.label}}"
+            fields:
+                - { label: "Label", name: label, widget: string }
+                - { label: "Link", name: href, widget: string }
+          - label: "Top-right pill"
+            name: header_cta
+            widget: object
+            fields:
+              - { label: "Text", name: text, widget: string }
+              - { label: "Button label", name: button_label, widget: string }
+              - { label: "Button link", name: button_href, widget: string }
+          - label: "Hero"
+            name: hero
+            widget: object
+            fields:
+              - { label: "Headline (dark line)", name: line1, widget: string }
+              - { label: "Headline (grey line)", name: line2, widget: string }
+              - { label: "Subtitle", name: sub, widget: string }
+              - { label: "Portrait (white or transparent background works best)", name: portrait, widget: image }
+              - { label: "Handwritten note", name: note, widget: string }
+              - { label: "Speech bubble", name: bubble, widget: string }
+              - { label: "Floating words", name: glyphs, widget: list, field: { label: Item, name: item, widget: string } }
+              - { label: "Title after scrolling (dark)", name: after1, widget: string }
+              - { label: "Title after scrolling (grey)", name: after2, widget: string }
+          - label: "Intro sentence"
+            name: intro
+            widget: object
+            fields:
+              - label: "Small grey line (text and logo pills)"
+                name: lead
+                widget: list
+                summary: "{{fields.text}}"
+                fields:
+                  - { label: "Text (or logo name)", name: text, widget: string }
+                  - { label: "Logo (optional, turns this part into a pill)", name: logo, widget: image, required: false }
+              - label: "Big lines (light up on scroll)"
+                name: lines
+                widget: list
+                summary: "{{fields.pill}}"
+                fields:
+                  - { label: "Before pill", name: pre, widget: string, required: false }
+                  - { label: "Pill word", name: pill, widget: string }
+                  - { label: "After pill", name: post, widget: string }
+                  - { label: "Pill colour", name: color, widget: select, options: [purple, mint, navy] }
+          - label: "Process (pinned story)"
+            name: process
+            widget: object
+            fields:
+              - { label: "Title (dark)", name: title1, widget: string }
+              - { label: "Title (second line, grey after the colon)", name: title2, widget: string }
+              - { label: "Icon", name: icon, widget: image }
+              - { label: "Window title", name: window_title, widget: string }
+              - label: "Steps"
+                name: steps
+                widget: list
+                summary: "{{fields.name}}"
+                fields:
+                  - { label: "Step name", name: name, widget: string }
+                  - { label: "Scene", name: kind, widget: select, options: [notes, code, growth] }
+                  - { label: "Caption title", name: caption_title, widget: string }
+                  - { label: "Caption", name: caption, widget: text }
+                  - label: "Cards (for code/growth scenes, separate chips with a comma and space)"
+                    name: cards
+                    widget: list
+                    summary: "{{fields.label}}"
+                    fields:
+                      - { label: "Label", name: label, widget: string }
+                      - { label: "Text", name: text, widget: text }
+          - label: "Growth"
+            name: growth
+            widget: object
+            fields:
+              - { label: "Title (dark)", name: title1, widget: string }
+              - { label: "Title (grey)", name: title2, widget: string }
+              - { label: "Text", name: text, widget: text }
+              - label: "Stages"
+                name: stages
+                widget: list
+                summary: "{{fields.label}}"
+                fields:
+                  - { label: "Label", name: label, widget: string }
+                  - { label: "Question", name: q, widget: string }
+              - label: "Tiles"
+                name: tiles
+                widget: list
+                summary: "{{fields.title}}"
+                fields:
+                  - { label: "Title", name: title, widget: string }
+                  - { label: "Text", name: text, widget: text }
+                  - { label: "Illustration", name: art, widget: select, options: [search, ads, funnel, mail] }
+          - label: "AI & automation"
+            name: ai
+            widget: object
+            fields:
+              - { label: "Title (dark)", name: title1, widget: string }
+              - { label: "Title (grey)", name: title2, widget: string }
+              - { label: "Text", name: text, widget: text }
+              - label: "Workflows (first two are shown big)"
+                name: items
+                widget: list
+                summary: "{{fields.title}}"
+                fields:
+                  - { label: "Title", name: title, widget: string }
+                  - { label: "Description", name: text, widget: text }
+                  - { label: "Image", name: image, widget: image }
+                  - { label: "Link", name: link, widget: string }
+                  - { label: "Link label", name: link_label, widget: string }
+          - label: "Work"
+            name: work
+            widget: object
+            fields:
+              - { label: "Title (dark)", name: title1, widget: string }
+              - { label: "Title (grey, optional)", name: title2, widget: string, required: false }
+              - { label: "Text", name: text, widget: text }
+              - { label: "More button label", name: more_label, widget: string }
+              - { label: "More button link", name: more_href, widget: string }
+              - label: "Categories (tabs)"
+                name: categories
+                widget: list
+                summary: "{{fields.name}}"
+                fields:
+                  - { label: "Tab name", name: name, widget: string }
+                  - label: "Projects"
+                    name: items
+                    widget: list
+                    summary: "{{fields.title}}"
+                    fields:
+                      - { label: "Title", name: title, widget: string }
+                      - { label: "Description", name: text, widget: text }
+                      - { label: "Image", name: image, widget: image }
+                      - { label: "Link", name: link, widget: string }
+                      - { label: "Link label", name: link_label, widget: string }
+              - { label: "Client logos title", name: clients_title, widget: string }
+              - label: "Client logos"
+                name: clients
+                widget: list
+                summary: "{{fields.name}}"
+                fields:
+                  - { label: "Name", name: name, widget: string }
+                  - { label: "Logo", name: image, widget: image }
+          - label: "Startups"
+            name: startups
+            widget: object
+            fields:
+              - { label: "Title (dark)", name: title1, widget: string }
+              - { label: "Title (grey)", name: title2, widget: string }
+              - { label: "Intro", name: intro, widget: text }
+              - label: "Startups"
+                name: items
+                widget: list
+                summary: "{{fields.name}}"
+                fields:
+                  - { label: "Name", name: name, widget: string }
+                  - { label: "Description", name: text, widget: string }
+                  - { label: "Logo", name: logo, widget: image }
+                  - { label: Status, name: status, widget: select, options: ["live", "in progress", "on hold"] }
+                  - { label: "Link (optional)", name: link, widget: string, required: false }
+          - label: "Play board (books & testimonials)"
+            name: play
+            widget: object
+            fields:
+              - { label: "Pill", name: kicker, widget: string }
+              - { label: "Title (dark)", name: title1, widget: string }
+              - { label: "Title (grey)", name: title2, widget: string }
+              - { label: "Subtitle", name: sub, widget: string }
+              - label: "Books"
+                name: books
+                widget: list
+                summary: "{{fields.title}}"
+                fields:
+                  - { label: "Title", name: title, widget: string }
+                  - { label: "Genre", name: genre, widget: string }
+                  - { label: "Published", name: published, widget: string }
+                  - { label: "Link", name: link, widget: string }
+              - label: "Testimonials"
+                name: testimonials
+                widget: list
+                summary: "{{fields.name}}"
+                fields:
+                  - { label: "Quote", name: quote, widget: text }
+                  - { label: "Name", name: name, widget: string }
+                  - { label: "Role", name: role, widget: string }
+                  - { label: "Photo", name: photo, widget: image }
+          - label: "Articles"
+            name: articles
+            widget: object
+            hint: "The newest posts from the Blog collection are shown automatically."
+            fields:
+              - { label: "Title (dark)", name: title1, widget: string }
+              - { label: "Title (grey)", name: title2, widget: string }
+              - { label: "How many posts to show", name: count, widget: number, value_type: int, min: 1, max: 12, default: 6 }
+              - { label: "Button label", name: more_label, widget: string, default: "All articles" }
+              - { label: "Button link", name: more_href, widget: string, default: "/articles/" }
+          - label: "Contact footer"
+            name: footer
+            widget: object
+            fields:
+              - { label: "Line 1 (white)", name: line1, widget: string }
+              - { label: "Line 2 (faded)", name: line2, widget: string }
+              - label: "Clocks"
+                name: clocks
+                widget: list
+                summary: "{{fields.city}}"
+                fields:
+                  - { label: "City", name: city, widget: string }
+                  - { label: "Time zone (e.g. Asia/Dhaka)", name: tz, widget: string }
+                  - { label: "Code", name: code, widget: string }
+              - { label: "Main button label", name: cta_label, widget: string }
+              - { label: "Main button link", name: cta_href, widget: string }
+              - { label: "Second button label", name: secondary_label, widget: string }
+              - { label: "Second button link", name: secondary_href, widget: string }
+              - label: "Socials"
+                name: socials
+                widget: list
+                summary: "{{fields.label}}"
+                fields:
+                  - { label: "Label", name: label, widget: string }
+                  - { label: "Link", name: href, widget: string }
+              - { label: "Big name", name: wordmark, widget: string }
+              - { label: "Handwritten tagline", name: tagline, widget: string }
+  - name: posts
+    label: "Blog posts"
+    label_singular: "Blog post"
+    folder: content/posts
+    create: true
+    slug: "{{slug}}"
+    extension: md
+    format: frontmatter
+    sortable_fields: [date, title]
+    summary: "{{title}} ({{date}})"
+    fields:
+      - { label: "Title", name: title, widget: string }
+      - { label: "Publish date", name: date, widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
+      - { label: "Categories", name: categories, widget: list, hint: "First one is shown on cards. Usual ones: Freelancing, Self Improvement, SEO, Programming, Web Development", default: ["Freelancing"] }
+      - { label: "Cover image", name: image, widget: image, required: false }
+      - { label: "Short summary (cards)", name: excerpt, widget: text }
+      - { label: "Minutes to read", name: read_time, widget: number, value_type: int, required: false, hint: "Leave empty to work it out from the length" }
+      - { label: "Hide (draft)", name: draft, widget: boolean, default: false, required: false }
+      - { label: "SEO title", name: seo_title, widget: string, required: false }
+      - { label: "SEO description", name: seo_description, widget: text, required: false }
+      - { label: "Article", name: body, widget: markdown }
+  - name: blog
+    label: "Blog settings"
+    editor:
+      preview: false
+    files:
+      - name: blog
+        label: "Articles page, author box & labels"
+        file: content/blog.json
+        format: json
+        fields:
+          - { label: "Title (dark)", name: title1, widget: string }
+          - { label: "Title (grey)", name: title2, widget: string }
+          - { label: "Intro", name: sub, widget: text }
+          - { label: "SEO title", name: seo_title, widget: string }
+          - { label: "SEO description", name: seo_description, widget: text }
+          - { label: "'All' filter label", name: all_label, widget: string }
+          - { label: "Categories (order of the filter pills)", name: categories, widget: list }
+          - { label: "Text when a category is empty", name: empty_text, widget: string }
+          - label: "Author box"
+            name: author
+            widget: object
+            fields:
+              - { label: "Name", name: name, widget: string }
+              - { label: "Role", name: role, widget: string }
+              - { label: "Bio", name: bio, widget: text }
+              - { label: "Photo", name: image, widget: image }
+              - { label: "Button label", name: cta_label, widget: string }
+              - { label: "Button link", name: cta_href, widget: string }
+              - { label: "Second button label", name: secondary_label, widget: string }
+              - { label: "Second button link", name: secondary_href, widget: string }
+          - { label: "Table of contents title", name: toc_title, widget: string }
+          - { label: "Share title", name: share_title, widget: string }
+          - { label: "'Keep reading' title (dark)", name: more_title1, widget: string }
+          - { label: "'Keep reading' title (grey)", name: more_title2, widget: string }
+          - { label: "Back link label", name: back_label, widget: string }
   - name: pages
     label: Pages
     format: raw-html
@@ -19,69 +317,9 @@ collections:
     editor:
       preview: false
     files:
-      - name: page0
-        label: "/2024/11/25/"
-        file: 2024/11/25/index.html
-        fields:
-          - { name: body, label: HTML, widget: code, default_language: html, output_code_only: true, allow_language_selection: false }
-      - name: page1
-        label: "/2024/12/26/"
-        file: 2024/12/26/index.html
-        fields:
-          - { name: body, label: HTML, widget: code, default_language: html, output_code_only: true, allow_language_selection: false }
-      - name: page2
-        label: "/2025/01/20/"
-        file: 2025/01/20/index.html
-        fields:
-          - { name: body, label: HTML, widget: code, default_language: html, output_code_only: true, allow_language_selection: false }
-      - name: page3
-        label: "/2025/09/24/"
-        file: 2025/09/24/index.html
-        fields:
-          - { name: body, label: HTML, widget: code, default_language: html, output_code_only: true, allow_language_selection: false }
-      - name: page4
-        label: "/2025/09/25/"
-        file: 2025/09/25/index.html
-        fields:
-          - { name: body, label: HTML, widget: code, default_language: html, output_code_only: true, allow_language_selection: false }
-      - name: page5
-        label: "/2025/10/20/"
-        file: 2025/10/20/index.html
-        fields:
-          - { name: body, label: HTML, widget: code, default_language: html, output_code_only: true, allow_language_selection: false }
       - name: page6
         label: "/about-raihan-ahmed/"
         file: about-raihan-ahmed/index.html
-        fields:
-          - { name: body, label: HTML, widget: code, default_language: html, output_code_only: true, allow_language_selection: false }
-      - name: page7
-        label: "/author/raihanx/"
-        file: author/raihanx/index.html
-        fields:
-          - { name: body, label: HTML, widget: code, default_language: html, output_code_only: true, allow_language_selection: false }
-      - name: page8
-        label: "/category/freelancing/"
-        file: category/freelancing/index.html
-        fields:
-          - { name: body, label: HTML, widget: code, default_language: html, output_code_only: true, allow_language_selection: false }
-      - name: page9
-        label: "/category/programming/"
-        file: category/programming/index.html
-        fields:
-          - { name: body, label: HTML, widget: code, default_language: html, output_code_only: true, allow_language_selection: false }
-      - name: page10
-        label: "/category/self-improvement/"
-        file: category/self-improvement/index.html
-        fields:
-          - { name: body, label: HTML, widget: code, default_language: html, output_code_only: true, allow_language_selection: false }
-      - name: page11
-        label: "/category/seo/"
-        file: category/seo/index.html
-        fields:
-          - { name: body, label: HTML, widget: code, default_language: html, output_code_only: true, allow_language_selection: false }
-      - name: page12
-        label: "/category/web-development/"
-        file: category/web-development/index.html
         fields:
           - { name: body, label: HTML, widget: code, default_language: html, output_code_only: true, allow_language_selection: false }
       - name: page13
@@ -89,39 +327,9 @@ collections:
         file: contact/index.html
         fields:
           - { name: body, label: HTML, widget: code, default_language: html, output_code_only: true, allow_language_selection: false }
-      - name: page14
-        label: "/every-freelancers-secret-weapon-for-success/"
-        file: every-freelancers-secret-weapon-for-success/index.html
-        fields:
-          - { name: body, label: HTML, widget: code, default_language: html, output_code_only: true, allow_language_selection: false }
       - name: page15
         label: "/forma/"
         file: forma/index.html
-        fields:
-          - { name: body, label: HTML, widget: code, default_language: html, output_code_only: true, allow_language_selection: false }
-      - name: page16
-        label: "/freelancers-dilemma-of-self-discipline/"
-        file: freelancers-dilemma-of-self-discipline/index.html
-        fields:
-          - { name: body, label: HTML, widget: code, default_language: html, output_code_only: true, allow_language_selection: false }
-      - name: page17
-        label: "/how-raihan-ahmed-transitioned-from-mechanical-engineering-to-the-digital-world/"
-        file: how-raihan-ahmed-transitioned-from-mechanical-engineering-to-the-digital-world/index.html
-        fields:
-          - { name: body, label: HTML, widget: code, default_language: html, output_code_only: true, allow_language_selection: false }
-      - name: page18
-        label: "/how-to-rank-easily-and-effectively/"
-        file: how-to-rank-easily-and-effectively/index.html
-        fields:
-          - { name: body, label: HTML, widget: code, default_language: html, output_code_only: true, allow_language_selection: false }
-      - name: page19
-        label: "/"
-        file: index.html
-        fields:
-          - { name: body, label: HTML, widget: code, default_language: html, output_code_only: true, allow_language_selection: false }
-      - name: page20
-        label: "/lets-get-real-about-deep-work/"
-        file: lets-get-real-about-deep-work/index.html
         fields:
           - { name: body, label: HTML, widget: code, default_language: html, output_code_only: true, allow_language_selection: false }
       - name: page21
@@ -142,10 +350,5 @@ collections:
       - name: page24
         label: "/startup-inquiry/"
         file: startup-inquiry/index.html
-        fields:
-          - { name: body, label: HTML, widget: code, default_language: html, output_code_only: true, allow_language_selection: false }
-      - name: page25
-        label: "/who-is-raihan-ahmed/"
-        file: who-is-raihan-ahmed/index.html
         fields:
           - { name: body, label: HTML, widget: code, default_language: html, output_code_only: true, allow_language_selection: false }

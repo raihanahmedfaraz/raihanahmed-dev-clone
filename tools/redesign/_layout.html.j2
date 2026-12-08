@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page_title }}</title>
+<meta name="description" content="{{ page_desc }}">
+<link rel="canonical" href="https://raihanahmed.dev{{ page_url }}">
+<meta property="og:type" content="{{ og_type or 'website' }}">
+<meta property="og:title" content="{{ page_title }}">
+<meta property="og:description" content="{{ page_desc }}">
+<meta property="og:url" content="https://raihanahmed.dev{{ page_url }}">
+{% if page_image %}<meta property="og:image" content="{{ page_image }}">
+<meta name="twitter:card" content="summary_large_image">
+{% endif %}
+{% block meta %}{% endblock %}
+<meta name="theme-color" content="#6E07F3">
+<link rel="icon" href="/wp-content/uploads/2024/11/Raihan-Ahmed-17-150x150.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400..700&family=JetBrains+Mono:wght@400;500&family=Reenie+Beanie&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ asset }}site.css">
+<link rel="stylesheet" href="{{ asset }}blog.css">
+</head>
+<body class="rd-page rd-blog {{ body_class }}" data-nav="articles/">
+<a class="skip" href="#main">Skip to content</a>
+<span id="top"></span>
+{% include "_header.html.j2" %}
+<main id="main">
+{% block main %}{% endblock %}
+</main>
+{% include "_footer.html.j2" %}
+<div class="grain" aria-hidden="true"></div>
+<script src="{{ asset }}site.js" defer></script>
+<script src="{{ asset }}blog.js" defer></script>
+</body>
+</html>

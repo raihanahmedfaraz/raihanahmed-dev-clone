@@ -1,0 +1,760 @@
+{
+  "seo_title": "Raihan Ahmed · Entrepreneur, Full Stack Developer & Growth Strategist",
+  "seo_description": "I help businesses grow with high-converting websites, SEO, marketing, and automations powered by design, data, and development.",
+  "nav": [
+    {
+      "label": "Process",
+      "href": "#process"
+    },
+    {
+      "label": "Growth",
+      "href": "#growth"
+    },
+    {
+      "label": "AI",
+      "href": "#ai"
+    },
+    {
+      "label": "Work",
+      "href": "#work"
+    },
+    {
+      "label": "Play",
+      "href": "#play"
+    },
+    {
+      "label": "Contact",
+      "href": "#contact"
+    }
+  ],
+  "site_nav": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Work",
+      "href": "/#work"
+    },
+    {
+      "label": "About",
+      "href": "/about-raihan-ahmed/"
+    },
+    {
+      "label": "Mentorship",
+      "href": "/mentorship/"
+    },
+    {
+      "label": "Articles",
+      "href": "/articles/"
+    },
+    {
+      "label": "Contact",
+      "href": "/contact/"
+    }
+  ],
+  "header_cta": {
+    "text": "Open for new projects",
+    "button_label": "Say hi",
+    "button_href": "/contact/"
+  },
+  "hero": {
+    "line1": "I build websites,",
+    "line2": "grow brands & automate busywork.",
+    "sub": "Entrepreneur, full stack developer & sales strategist in Dhaka. Still hands-on.",
+    "portrait": "/wp-content/uploads/2026/05/rai-e1779136927676-768x881.png",
+    "note": "Raihan Ahmed, if we're being formal",
+    "bubble": "Hi, I'm Raihan",
+    "glyphs": [
+      "n8n",
+      "SEO",
+      "<div>",
+      "Next.js",
+      "CTR ↗",
+      "FlutterFlow",
+      "Strapi",
+      "PHP",
+      "workflow()",
+      "ROAS",
+      "Laravel",
+      "git push",
+      "Sanity",
+      "Firebase",
+      "200 OK",
+      "Tailwind",
+      "utm_source",
+      "API",
+      "Shopify",
+      "→ webhook"
+    ],
+    "after1": "That's me.",
+    "after2": "Here's how I work."
+  },
+  "intro": {
+    "lead": [
+      {
+        "text": "I run",
+        "logo": ""
+      },
+      {
+        "text": "Pelstack",
+        "logo": "/wp-content/uploads/2026/05/1-1.webp"
+      },
+      {
+        "text": "and build for brands like",
+        "logo": ""
+      },
+      {
+        "text": "Enabloo",
+        "logo": "/wp-content/uploads/2024/11/ENABLOO-by-Raihan-Ahmed.png"
+      },
+      {
+        "text": "&",
+        "logo": ""
+      },
+      {
+        "text": "Tonal",
+        "logo": "/wp-content/uploads/2024/11/Tonal-by-Raihan-Ahmed.png"
+      },
+      {
+        "text": ".",
+        "logo": ""
+      }
+    ],
+    "lines": [
+      {
+        "pre": "I",
+        "pill": "plan",
+        "post": "ideas into startups,",
+        "color": "purple"
+      },
+      {
+        "pre": "",
+        "pill": "build",
+        "post": "fast websites & apps,",
+        "color": "mint"
+      },
+      {
+        "pre": "and",
+        "pill": "grow",
+        "post": "them with SEO & ads,",
+        "color": "navy"
+      },
+      {
+        "pre": "while",
+        "pill": "n8n",
+        "post": "does the busywork.",
+        "color": "purple"
+      }
+    ]
+  },
+  "process": {
+    "title1": "Three hats,",
+    "title2": "one job: growth that lasts.",
+    "icon": "/wp-content/uploads/2024/11/Untitled-design-2.png",
+    "window_title": "Raihan · how a project moves",
+    "steps": [
+      {
+        "name": "Plan",
+        "kind": "notes",
+        "caption_title": "Entrepreneur.",
+        "caption": "I turn ideas into scalable impact by blending business strategy, innovation, and execution.",
+        "cards": [
+          {
+            "label": "Founder",
+            "text": "I have an idea. Is it a business?"
+          },
+          {
+            "label": "Startup",
+            "text": "We need an MVP before the next pitch."
+          },
+          {
+            "label": "Student",
+            "text": "How do I start freelancing?"
+          },
+          {
+            "label": "Agency",
+            "text": "Can you take overflow work?"
+          },
+          {
+            "label": "Small business",
+            "text": "Our site doesn't bring leads."
+          },
+          {
+            "label": "Freelancer",
+            "text": "I need a plan, not just tasks."
+          }
+        ]
+      },
+      {
+        "name": "Build",
+        "kind": "code",
+        "caption_title": "Full stack developer.",
+        "caption": "I design and develop fast, functional, and scalable websites and apps from front to back.",
+        "cards": [
+          {
+            "label": "Languages",
+            "text": "Python, PHP, C, JS, Java, Ruby, Kotlin"
+          },
+          {
+            "label": "Tools & platforms",
+            "text": "WordPress, Elementor, Crocoblock, Shopify, Wix, FlutterFlow, Firebase, Next.js, Laravel, Strapi, Sanity, Tailwind CSS, Netlify, GitHub"
+          },
+          {
+            "label": "What I build",
+            "text": "Websites & e-commerce, mobile & web apps, headless CMS platforms"
+          }
+        ]
+      },
+      {
+        "name": "Grow",
+        "kind": "growth",
+        "caption_title": "Growth strategist.",
+        "caption": "I help businesses grow through digital marketing, sales automation, and smart systems.",
+        "cards": [
+          {
+            "label": "Expertise",
+            "text": "Lead generation & funnels, email & CRM automation, SEO (on-page, off-page & technical), Google Ads, Meta Ads, PPC, n8n & API workflows"
+          },
+          {
+            "label": "Perfect for",
+            "text": "Coaches, agencies, SaaS, product launches, teams that want growth with less manual work"
+          }
+        ]
+      }
+    ]
+  },
+  "growth": {
+    "title1": "Growth,",
+    "title2": "start to finish.",
+    "text": "I work on the whole path, from the first search to the repeat customer. Every stage gets one job, and the site, the ads and the automations each do theirs.",
+    "stages": [
+      {
+        "label": "Find",
+        "q": "Can people find you?"
+      },
+      {
+        "label": "Visit",
+        "q": "Does the page load fast?"
+      },
+      {
+        "label": "Trust",
+        "q": "Do they believe you?"
+      },
+      {
+        "label": "Convert",
+        "q": "Is it easy to say yes?"
+      },
+      {
+        "label": "Follow up",
+        "q": "Does anyone reply?"
+      },
+      {
+        "label": "Return",
+        "q": "Do they come back?"
+      }
+    ],
+    "tiles": [
+      {
+        "title": "Get found",
+        "text": "SEO on-page, off-page and technical, so the right people land on you.",
+        "art": "search"
+      },
+      {
+        "title": "Buy reach",
+        "text": "Google Ads, Meta Ads and PPC campaigns that are built to convert, not just to spend.",
+        "art": "ads"
+      },
+      {
+        "title": "Capture leads",
+        "text": "Funnels and landing pages that turn visitors into conversations.",
+        "art": "funnel"
+      },
+      {
+        "title": "Never drop one",
+        "text": "Email and CRM automation that follows up while you sleep.",
+        "art": "mail"
+      }
+    ]
+  },
+  "ai": {
+    "title1": "Automation is my new toolkit.",
+    "title2": "The judgment is still mine.",
+    "text": "I build n8n workflows and AI agents that take repetitive work off a team's plate: security checks, reports, alerts and digests. Each one has clear inputs, clear outputs and a human in the loop where it matters.",
+    "items": [
+      {
+        "title": "AWS key compromise response",
+        "text": "Secure web form with auth, Slack-based approval, instant key deactivation, credential invalidation, policy analysis, AI-powered reports, real-time notifications, and full audit trails for fast, compliant response.",
+        "image": "/wp-content/uploads/2025/09/n8n2.png",
+        "link": "/project-planner/",
+        "link_label": "Plan a project"
+      },
+      {
+        "title": "Security news digest",
+        "text": "An AI assistant workflow that fetches the latest Security, Privacy & Compliance news from RSS feeds, summarizes key insights, removes duplicates, organizes by category, and sends polished HTML digests via Gmail. Fully customizable.",
+        "image": "/wp-content/uploads/2025/09/n8n.png",
+        "link": "/project-planner/",
+        "link_label": "Plan a project"
+      },
+      {
+        "title": "Exposed AWS key scanner",
+        "text": "Continuously scans GitHub repos for exposed AWS IAM keys, detects compromised keys, sends Slack alerts with remediation steps, generates detailed security reports, and supports interactive Slack buttons for rapid response and key disabling.",
+        "image": "/wp-content/uploads/2025/09/n8n3.png",
+        "link": "/project-planner/",
+        "link_label": "Plan a project"
+      },
+      {
+        "title": "WebSecScan",
+        "text": "AI-powered website security auditor. Uses OpenAI agents to detect vulnerabilities, misconfigurations, and header issues. Generates detailed HTML security reports with grades, recommendations, and remediation guidance, delivered via Gmail.",
+        "image": "/wp-content/uploads/2025/09/n8n4.png",
+        "link": "/project-planner/",
+        "link_label": "Plan a project"
+      },
+      {
+        "title": "AI Scam Detector",
+        "text": "Submit a URL and 4 GPT-4o agents analyze domain, search results, pricing, and content. A fifth agent aggregates findings, scores scam likelihood 1–10, and delivers a clear, structured report.",
+        "image": "/wp-content/uploads/2025/09/n8n5.png",
+        "link": "/project-planner/",
+        "link_label": "Plan a project"
+      },
+      {
+        "title": "AI JavaScript Scanner",
+        "text": "Enter a URL and the workflow uses Puppeteer to extract JS links, filters relevant ones, and an AI agent scans for API keys, emails, and PII. Generates a Gmail report for developers and ethical hackers.",
+        "image": "/wp-content/uploads/2025/09/n8n6.png",
+        "link": "/project-planner/",
+        "link_label": "Plan a project"
+      }
+    ]
+  },
+  "work": {
+    "title1": "Selected work.",
+    "title2": "",
+    "text": "Websites, apps, campaigns and SEO I've shipped for clients around the world.",
+    "more_label": "See more on Behance",
+    "more_href": "https://www.behance.net/raihanahmedfaraz",
+    "categories": [
+      {
+        "name": "WordPress",
+        "items": [
+          {
+            "title": "Creative Spark Films",
+            "text": "For me, wedding videography is the art of capturing feeling. My job is to film every moment as it happens, and then intuitively weave it all together into a sincere and beautifully immersive reminder of your wedding day.",
+            "image": "/wp-content/uploads/2024/11/479_1x_shots_so.png",
+            "link": "/project-planner/",
+            "link_label": "Plan a project"
+          },
+          {
+            "title": "Legal Shield",
+            "text": "When you need legal help, LegalShield is here. Our network of experienced lawyers can provide advice on legal issues for you, your family, or your business, all directly through our app.",
+            "image": "/wp-content/uploads/2024/11/793_1x_shots_so.png",
+            "link": "/project-planner/",
+            "link_label": "Plan a project"
+          },
+          {
+            "title": "WordStream",
+            "text": "Innovative tools and meaningful insights to help you learn, grow, and succeed.",
+            "image": "/wp-content/uploads/2024/11/38_1x_shots_so.png",
+            "link": "/project-planner/",
+            "link_label": "Plan a project"
+          },
+          {
+            "title": "Bause Biowein",
+            "text": "Our environment is important to us. We don’t just say that, we mean it. That is why we are happy to continue on the path on which our parents started.",
+            "image": "/wp-content/uploads/2024/11/224_1x_shots_so.png",
+            "link": "/project-planner/",
+            "link_label": "Plan a project"
+          },
+          {
+            "title": "AWMA",
+            "text": "Led by highly respected music producer and cultural specialist Vicki Gordon, the AWMA team is made up of experts with extensive experience in the production of large scale event management, digital media, strategic planning and development.",
+            "image": "/wp-content/uploads/2024/11/884_1x_shots_so.png",
+            "link": "/project-planner/",
+            "link_label": "Plan a project"
+          },
+          {
+            "title": "YMCA",
+            "text": "Together we work to ensure that everyone, regardless of ability, age, cultural background, ethnicity, faith, gender, gender identity, ideology, income, national origin, race or sexual orientation has the opportunity to reach their full potential with dignity.",
+            "image": "/wp-content/uploads/2024/11/347_1x_shots_so.png",
+            "link": "/project-planner/",
+            "link_label": "Plan a project"
+          }
+        ]
+      },
+      {
+        "name": "E-commerce",
+        "items": [
+          {
+            "title": "Vanderhall USA",
+            "text": "Since our inception in 2010, Vanderhall Motor Works has pushed the envelope of innovation and leadership in the vehicle manufacturing industry.",
+            "image": "/wp-content/uploads/2024/11/308_1x_shots_so.png",
+            "link": "/project-planner/",
+            "link_label": "Plan a project"
+          },
+          {
+            "title": "Nikki Hill Apothecary",
+            "text": "Nikki Hill Apothecary provides the highest quality, therapeutic herbal teas, tinctures, candles and body oils designed to support and balance your hormones whilst encouraging you to slow down, reconnect and be more mindful.",
+            "image": "/wp-content/uploads/2024/11/914shots_so.png",
+            "link": "/project-planner/",
+            "link_label": "Plan a project"
+          },
+          {
+            "title": "McIntyre Property",
+            "text": "McIntyre Property has grown since its beginning in 2007, we have a successful and wonderful team of sales agents and property managers who all specialize in giving you friendly, reliable and professional service.",
+            "image": "/wp-content/uploads/2024/11/419_1x_shots_so.png",
+            "link": "/project-planner/",
+            "link_label": "Plan a project"
+          },
+          {
+            "title": "Jambruna",
+            "text": "Jambruna brings you all the vibrancy of Pará's brega embraced by the flavor of cachaça that only people from Minas Gerais know how good it is ♥",
+            "image": "/wp-content/uploads/2024/11/590_1x_shots_so.png",
+            "link": "/project-planner/",
+            "link_label": "Plan a project"
+          },
+          {
+            "title": "SmokenStore",
+            "text": "We are distributors of well-known flavors such as Egoista and Tabu in Romania. Moreover, the Smoken Store project is a website for hookahs, accessories and consumables.",
+            "image": "/wp-content/uploads/2024/11/297_1x_shots_so.png",
+            "link": "/project-planner/",
+            "link_label": "Plan a project"
+          },
+          {
+            "title": "Palmina",
+            "text": "We are an avant-garde and traveling brand that collects fashion trends from around the world to transform them into designer pieces full of good energy.",
+            "image": "/wp-content/uploads/2024/11/76_1x_shots_so.png",
+            "link": "/project-planner/",
+            "link_label": "Plan a project"
+          }
+        ]
+      },
+      {
+        "name": "Apps",
+        "items": [
+          {
+            "title": "SONX",
+            "text": "A revolutionary app platform that enhances musician engagement and connects them with their followers, providing a comprehensive suite of features for seamless content sharing.",
+            "image": "/wp-content/uploads/2024/11/SonX.png",
+            "link": "https://apps.apple.com/ua/app/sonx/id6444367391",
+            "link_label": "See the app"
+          },
+          {
+            "title": "Denizen",
+            "text": "A Berlin app that connects users to ideal study, work, and meeting locations in Kreuzberg and Mitte, offering a dynamic and versatile environment.",
+            "image": "/wp-content/uploads/2024/11/Denizen.png",
+            "link": "https://apps.apple.com/ua/app/denizen/id1542599510",
+            "link_label": "See the app"
+          },
+          {
+            "title": "HYYP Home",
+            "text": "A comprehensive remote monitoring system for homes and businesses, offering 24/7 accessibility, secure multi-site management, flexible arm and disarm options, zone bypass functionality, and real-time notifications.",
+            "image": "/wp-content/uploads/2024/11/HYYP.png",
+            "link": "https://apps.apple.com/za/app/hyyp/id1228149662",
+            "link_label": "See the app"
+          },
+          {
+            "title": "Cefco Rewards",
+            "text": "An app that allows customers to earn points for fuel and in-store purchases, redeeming them for free gifts and financial benefits.",
+            "image": "/wp-content/uploads/2024/11/CEFCO-Rewards.png",
+            "link": "https://apps.apple.com/us/app/cefco-rewards/id1558133248",
+            "link_label": "See the app"
+          },
+          {
+            "title": "RealiseME",
+            "text": "A mobile educational app that connects students with licensed tutors, enhancing exam preparation and homework assistance, resulting in a 176% increase in user engagement.",
+            "image": "/wp-content/uploads/2024/11/RealiseME.png",
+            "link": "https://apps.apple.com/ua/app/realiseme/id1456372856",
+            "link_label": "See the app"
+          },
+          {
+            "title": "Makro PRO",
+            "text": "A major Oceania enterprise with a vast B2B marketplace of over 50,000 products and 1,000 suppliers, requiring efficient systems and robust technological infrastructure.",
+            "image": "/wp-content/uploads/2024/11/Makro-PRO.png",
+            "link": "https://apps.apple.com/ua/app/makro-pro/id1570380497?l=uk",
+            "link_label": "See the app"
+          }
+        ]
+      },
+      {
+        "name": "Google Ads",
+        "items": [
+          {
+            "title": "Suspender Mender",
+            "text": "A successful small business eager to use Google Ads to meet their marketing objectives. I set up a new Search campaign to boost their sales and increase the number of visitors to their website.",
+            "image": "/wp-content/uploads/2024/11/Suspender-Mender.jpg.webp",
+            "link": "/project-planner/",
+            "link_label": "Plan a campaign"
+          },
+          {
+            "title": "Advanced Roofing & Siding",
+            "text": "Resolved the suspension of two Google Ads accounts, recommending a new account and a successful search campaign for business promotion.",
+            "image": "/wp-content/uploads/2024/11/Advanced-Roofing-Siding.jpg.webp",
+            "link": "/project-planner/",
+            "link_label": "Plan a campaign"
+          },
+          {
+            "title": "Houston Homes Cash Buyers",
+            "text": "A brand-new business that needed a highly researched Search campaign and a targeted landing page built for a high conversion rate.",
+            "image": "/wp-content/uploads/2024/11/Houston-Homes-Cash-Buyers.jpg",
+            "link": "/project-planner/",
+            "link_label": "Plan a campaign"
+          },
+          {
+            "title": "UMAX",
+            "text": "The client struggled with their Google Ads campaign and needed a review and effective changes to boost website traffic.",
+            "image": "/wp-content/uploads/2024/11/UMAX.jpg",
+            "link": "/project-planner/",
+            "link_label": "Plan a campaign"
+          },
+          {
+            "title": "Sugar Hollow Solar",
+            "text": "Stopped outdated Google Search campaigns and set up new Search and Remarketing campaigns to hit their marketing objectives.",
+            "image": "/wp-content/uploads/2024/11/Sugar-Hollow-Solar.jpg",
+            "link": "/project-planner/",
+            "link_label": "Plan a campaign"
+          },
+          {
+            "title": "ProCare Health",
+            "text": "A new Google Search campaign for a client in a competitive industry, resulting in increased conversions and lower costs.",
+            "image": "/wp-content/uploads/2024/11/ProCare-Health.jpg.webp",
+            "link": "/project-planner/",
+            "link_label": "Plan a campaign"
+          }
+        ]
+      },
+      {
+        "name": "SEO",
+        "items": [
+          {
+            "title": "SEO growth report 1",
+            "text": "Organic traffic, keywords and backlink growth from a recent SEO engagement.",
+            "image": "/wp-content/uploads/2024/11/sss001.png",
+            "link": "/project-planner/",
+            "link_label": "Plan your SEO"
+          },
+          {
+            "title": "SEO growth report 2",
+            "text": "Organic traffic, keywords and backlink growth from a recent SEO engagement.",
+            "image": "/wp-content/uploads/2024/11/sss002.png",
+            "link": "/project-planner/",
+            "link_label": "Plan your SEO"
+          },
+          {
+            "title": "SEO growth report 3",
+            "text": "Organic traffic, keywords and backlink growth from a recent SEO engagement.",
+            "image": "/wp-content/uploads/2024/11/sss003.png",
+            "link": "/project-planner/",
+            "link_label": "Plan your SEO"
+          },
+          {
+            "title": "SEO growth report 4",
+            "text": "Organic traffic, keywords and backlink growth from a recent SEO engagement.",
+            "image": "/wp-content/uploads/2024/11/sss004.png",
+            "link": "/project-planner/",
+            "link_label": "Plan your SEO"
+          },
+          {
+            "title": "SEO growth report 5",
+            "text": "Organic traffic, keywords and backlink growth from a recent SEO engagement.",
+            "image": "/wp-content/uploads/2024/11/sss005.webp",
+            "link": "/project-planner/",
+            "link_label": "Plan your SEO"
+          },
+          {
+            "title": "SEO growth report 6",
+            "text": "Organic traffic, keywords and backlink growth from a recent SEO engagement.",
+            "image": "/wp-content/uploads/2024/11/sss006.webp",
+            "link": "/project-planner/",
+            "link_label": "Plan your SEO"
+          }
+        ]
+      }
+    ],
+    "clients_title": "Proud to have worked with",
+    "clients": [
+      {
+        "name": "Enabloo",
+        "image": "/wp-content/uploads/2024/11/ENABLOO-by-Raihan-Ahmed.png"
+      },
+      {
+        "name": "Erita",
+        "image": "/wp-content/uploads/2024/11/ERITA-by-Raihan-Ahmed.png"
+      },
+      {
+        "name": "be beau",
+        "image": "/wp-content/uploads/2024/11/be-beau-by-Raihan-Ahmed.png"
+      },
+      {
+        "name": "Tonal",
+        "image": "/wp-content/uploads/2024/11/Tonal-by-Raihan-Ahmed.png"
+      },
+      {
+        "name": "taz blogs",
+        "image": "/wp-content/uploads/2024/11/taz-blogs-by-Raihan-Ahmed-1.png"
+      },
+      {
+        "name": "fastaction",
+        "image": "/wp-content/uploads/2024/11/fastaction-by-Raihan-Ahmed.png"
+      },
+      {
+        "name": "Holzweiler",
+        "image": "/wp-content/uploads/2024/11/Holzweiler-by-Raihan-Ahmed.png"
+      },
+      {
+        "name": "GenixCell",
+        "image": "/wp-content/uploads/2025/10/GenixCell.png"
+      }
+    ]
+  },
+  "startups": {
+    "title1": "Things I've started.",
+    "title2": "Some live, some napping.",
+    "intro": "I'm a bit of a digital product junkie. After using hundreds of web and mobile apps, I decided it would be a fun challenge to design and build my own.",
+    "items": [
+      {
+        "name": "Pelstack",
+        "text": "An IT solutions agency built to help startups and founders on their journey.",
+        "logo": "/wp-content/uploads/2026/05/1-1.webp",
+        "status": "live",
+        "link": "https://pelstack.com"
+      },
+      {
+        "name": "AmarUni",
+        "text": "A platform to connect students and teachers around the world.",
+        "logo": "/wp-content/uploads/2024/11/AmarUni.png",
+        "status": "on hold",
+        "link": ""
+      },
+      {
+        "name": "RyanFusion",
+        "text": "An agency that builds WordPress websites for businesses.",
+        "logo": "/wp-content/uploads/2024/11/RyanFusion.png",
+        "status": "on hold",
+        "link": ""
+      },
+      {
+        "name": "GuideGalaxy",
+        "text": "Helps people find the right guide across the galaxy of techy things.",
+        "logo": "/wp-content/uploads/2024/11/GuideGalaxy.svg",
+        "status": "on hold",
+        "link": ""
+      },
+      {
+        "name": "PresenceAura",
+        "text": "Helping businesses elevate their presence and their value.",
+        "logo": "/wp-content/uploads/2025/09/presenceaura-6.webp",
+        "status": "on hold",
+        "link": ""
+      },
+      {
+        "name": "VaultMama",
+        "text": "An e-commerce shop for developers and gamers, at lower prices.",
+        "logo": "/wp-content/uploads/2024/11/VaultMama.png",
+        "status": "in progress",
+        "link": ""
+      }
+    ]
+  },
+  "play": {
+    "kicker": "About me",
+    "title1": "Off the clock.",
+    "title2": "Mostly.",
+    "sub": "Books I wrote for fun and kind words from clients. Drag them around, they don't mind.",
+    "books": [
+      {
+        "title": "Whispers in the Shadows: An Unforgivable Crime",
+        "genre": "Thrillers & Suspense",
+        "published": "March 4, 2023",
+        "link": "https://www.ebay.com/itm/397177268605"
+      },
+      {
+        "title": "Echoes of Sorrow: A Tragic Novel of Fiction",
+        "genre": "Psychological",
+        "published": "March 5, 2023",
+        "link": "https://www.ebay.com/itm/389120592636"
+      },
+      {
+        "title": "Unleash Your Potential: The Power of Motivation",
+        "genre": "Education Theory",
+        "published": "March 4, 2023",
+        "link": "http://ebay.com/itm/397162788063"
+      }
+    ],
+    "testimonials": [
+      {
+        "quote": "I cannot say anything but great things about Raihan. He is very responsive, reliable and very talented. he gets the job done no matter what I throw at him. I would highly recommend Raihan.",
+        "name": "Paul Young",
+        "role": "Founder & CEO",
+        "photo": "/wp-content/uploads/2024/11/1689153993107.jpg"
+      },
+      {
+        "quote": "Really enjoyed working with Raihan- he was efficient and detailed. Will happily use him again.",
+        "name": "Robert Grant",
+        "role": "Director",
+        "photo": "/wp-content/uploads/2024/11/1662658872089.jpg"
+      },
+      {
+        "quote": "Raihan's skill is unmatched. A pleasure working with him. He always do what needs to be done, with super speed and accuracy. Very easy to explain and he will never leave you unsatisfied.",
+        "name": "Taylor Bland",
+        "role": "Founder & CEO",
+        "photo": "/wp-content/uploads/2024/11/1694518060737.jpg"
+      }
+    ]
+  },
+  "articles": {
+    "title1": "Latest writing.",
+    "title2": "On freelancing, focus & growth.",
+    "count": 6,
+    "more_label": "All articles",
+    "more_href": "/articles/"
+  },
+  "footer": {
+    "line1": "Based in Dhaka.",
+    "line2": "Working with founders in the US, Europe & Australia, on their time too.",
+    "clocks": [
+      {
+        "city": "Dhaka",
+        "tz": "Asia/Dhaka",
+        "code": "BD"
+      },
+      {
+        "city": "London",
+        "tz": "Europe/London",
+        "code": "UK"
+      },
+      {
+        "city": "New York",
+        "tz": "America/New_York",
+        "code": "US"
+      },
+      {
+        "city": "Sydney",
+        "tz": "Australia/Sydney",
+        "code": "AU"
+      }
+    ],
+    "cta_label": "Plan a project",
+    "cta_href": "/project-planner/",
+    "secondary_label": "Book mentorship",
+    "secondary_href": "/mentorship/",
+    "socials": [
+      {
+        "label": "LinkedIn",
+        "href": "https://www.linkedin.com/in/raihanahmedfaraz/"
+      },
+      {
+        "label": "X",
+        "href": "https://x.com/imraihanahmed"
+      },
+      {
+        "label": "Behance",
+        "href": "https://www.behance.net/raihanahmedfaraz"
+      },
+      {
+        "label": "Facebook",
+        "href": "https://www.facebook.com/raihanahmedfaraz/"
+      }
+    ],
+    "wordmark": "Raihan Ahmed",
+    "tagline": "Living, learning & leveling up, one day at a time."
+  }
+}

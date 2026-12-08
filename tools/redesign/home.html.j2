@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ seo_title }}</title>
+{% if search_meta %}<meta name="claude:search" content="{{ search_meta }}">
+{% endif %}
+<meta name="description" content="{{ seo_description }}">
+<meta property="og:title" content="{{ seo_title }}">
+<meta property="og:description" content="{{ seo_description }}">
+<meta property="og:image" content="{{ hero.portrait }}">
+<meta name="theme-color" content="#6E07F3">
+<link rel="icon" href="{{ base }}/wp-content/uploads/2024/11/Raihan-Ahmed-17-150x150.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400..700&family=JetBrains+Mono:wght@400;500&family=Reenie+Beanie&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ asset }}site.css">
+<link rel="stylesheet" href="{{ asset }}blog.css">
+</head>
+<body data-tone="white">
+<a class="skip" href="#main">Skip to content</a>
+
+{% include "_header.html.j2" %}
+
+<main id="main">
+
+<!-- HERO: pinned scene -->
+<section class="hero" id="top">
+  <div class="pin">
+    <div class="hero-copy">
+      <h1 class="display h1"><span class="ln"><span>{{ hero.line1 }}</span></span><span class="ln g"><span>{{ hero.line2 }}</span></span></h1>
+      <p class="hero-sub">{{ hero.sub }}</p>
+    </div>
+    <h2 class="display h2 hero-after" aria-hidden="true"><span>{{ hero.after1 }}</span><span class="g">{{ hero.after2 }}</span></h2>
+    <div class="stage">
+      <div class="glyphs" aria-hidden="true">{% for g in hero.glyphs %}<span>{{ g }}</span>{% endfor %}</div>
+      <figure class="portrait">
+        <canvas class="dots" aria-hidden="true"></canvas>
+        <img class="portrait-src" src="{{ hero.portrait }}" alt="Portrait of Raihan Ahmed" width="768" height="881">
+      </figure>
+      <div class="note" aria-hidden="true"><span>{{ hero.note }}</span>
+        <svg viewBox="0 0 120 60" fill="none"><path d="M4 8 C 24 50, 70 58, 110 36"/><path d="M98 27 L111 36 L97 44"/></svg></div>
+      <div class="hi"><span class="hi-t">{{ hero.bubble }}</span><span class="wave" aria-hidden="true">👋</span></div>
+    </div>
+    <div class="hint" aria-hidden="true"><i></i></div>
+  </div>
+</section>
+
+<!-- INTRO: scroll-lit sentence -->
+<section class="intro" id="about">
+  <p class="lead">{% for p in intro.lead %}{% if p.logo %} <span class="lp raised"><img src="{{ p.logo }}" alt="{{ p.text }}"></span>{% else %} {{ p.text }}{% endif %}{% endfor %}</p>
+  <p class="bio display">
+    {% for l in intro.lines %}<span class="ln">{% if l.pre %}{{ l.pre }} {% endif %}<span class="vt c-{{ l.color }}">{{ l.pill }}</span> {{ l.post }}</span>{% endfor %}
+  </p>
+</section>
+
+<!-- PROCESS: pinned story -->
+<section class="process" id="process" data-tone="lav" style="--n:{{ process.steps|length }}">
+  <div class="pin">
+    <div class="ph">
+      <img class="ph-ico" src="{{ process.icon }}" alt="" width="64" height="64">
+      <h2 class="display h3"><span>{{ process.title1 }}</span><span>{% if ':' in process.title2 %}{{ process.title2.split(':')[0] }}:<span class="g">{{ process.title2.split(':',1)[1] }}</span>{% else %}{{ process.title2 }}{% endif %}</span></h2>
+    </div>
+    <ol class="steps" aria-hidden="true">
+      {% for s in process.steps %}<li class="si" data-i="{{ loop.index0 }}"><i>{{ '%02d' % loop.index }}</i>{{ s.name }}</li>{% if not loop.last %}<li class="sl"><i></i></li>{% endif %}{% endfor %}
+    </ol>
+    <div class="win">
+      <div class="win-bar"><i></i><i></i><i></i><span>{{ process.window_title }}</span><b class="win-badge">sample view</b></div>
+      <div class="win-body">
+        {% for s in process.steps %}
+        <div class="scene k-{{ s.kind }}" data-i="{{ loop.index0 }}">
+          {% if s.kind == 'notes' %}
+            {% for c in s.cards %}<div class="sticky" style="--k:{{ loop.index0 }}"><small>{{ c.label }}</small>{{ c.text }}</div>{% endfor %}
+          {% else %}
+            {% if s.kind == 'code' %}
+            <div class="editor"><div class="ed-tabs"><span class="on">index.tsx</span><span>api.php</span><span>flow.json</span></div>
+<pre><code><span class="c1">// your idea, shipped</span>
+<span class="k">export default function</span> <span class="t">Site</span>() {
+  <span class="k">const</span> leads = <span class="t">useForm</span>(<span class="s">'project'</span>)
+  <span class="k">return</span> &lt;<span class="t">Page</span> fast seo responsive&gt;
+    &lt;<span class="t">Hero</span> /&gt;
+    &lt;<span class="t">Work</span> /&gt;
+    &lt;<span class="t">Contact</span> onSubmit={leads} /&gt;
+  &lt;/<span class="t">Page</span>&gt;
+}</code></pre></div>
+            {% else %}
+            <div class="dash">
+              <div class="dash-top"><div><small>Organic visits · sample</small><b class="num" data-to="48213">0</b></div><span class="up">↗ trending up</span></div>
+              <svg class="chart" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><path class="area" d="M0 110 C 60 104, 90 96, 140 88 S 220 70, 260 52 S 340 22, 400 10 L400 120 L0 120Z"/><path class="line" pathLength="1" d="M0 110 C 60 104, 90 96, 140 88 S 220 70, 260 52 S 340 22, 400 10"/></svg>
+            </div>
+            {% endif %}
+            <div class="stack-cards">
+              {% for c in s.cards %}<div class="sc"><small>{{ c.label }}</small><ul>{% for x in c.text.split(', ') %}<li style="--j:{{ loop.index0 }}">{{ x }}</li>{% endfor %}</ul></div>{% endfor %}
+            </div>
+          {% endif %}
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="caps">
+      {% for s in process.steps %}<p class="cap" data-i="{{ loop.index0 }}"><b>{{ s.caption_title }}</b> {{ s.caption }}</p>{% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- GROWTH -->
+<section class="growth" id="growth">
+  <div class="wrap">
+    <div class="split">
+      <h2 class="display h2 bl"><span>{{ growth.title1 }} <span class="g">{{ growth.title2 }}</span></span></h2>
+      <p class="side bl">{{ growth.text }}</p>
+    </div>
+    <div class="funnel">
+      <svg viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true">
+        <path class="fz" d="M10 40 L 1000 70 L 1000 182 C 880 176, 760 166, 660 160 S 440 136, 330 128 S 120 60, 10 40 Z"/>
+        <path class="fl leak" pathLength="1" d="M10 40 C 120 60, 220 120, 330 128 S 560 150, 660 160 S 880 176, 1000 182"/>
+        <path class="fl fixd" pathLength="1" d="M10 40 L 1000 70"/>
+      </svg>
+      <span class="drop">↘ people drop off here</span>
+      <span class="tag-fix mono">with a system</span><span class="tag-leak mono">without one</span>
+      <ol class="stages">{% for s in growth.stages %}<li><span class="mono">{{ '%02d' % loop.index }} · {{ s.label }}</span><b>{{ s.q }}</b></li>{% endfor %}</ol>
+    </div>
+    <div class="tiles4">
+      {% for t in growth.tiles %}
+      <article class="tile gt bl" style="--d:{{ loop.index0 * 80 }}ms">
+        <div class="art art-{{ t.art }}" aria-hidden="true">
+          {% if t.art == 'search' %}<div class="sbar"><span class="typing">web developer near me</span></div><div class="res me"><b>raihanahmed.dev</b><span></span></div><div class="res"><span></span></div><div class="res"><span></span></div>
+          {% elif t.art == 'ads' %}<div class="tog"><i></i></div><div class="chips3"><span>Search</span><span class="on">Remarketing</span><span>Meta</span></div>
+          {% elif t.art == 'funnel' %}<div class="bars"><i style="--h:100%"></i><i style="--h:72%"></i><i style="--h:51%"></i><i style="--h:38%"></i></div>
+          {% else %}<div class="mails"><span>New lead ✦</span><span class="sent">Follow-up sent ✓</span><span>Call booked</span></div>{% endif %}
+        </div>
+        <span class="num-pill raised">{{ '%02d' % loop.index }}</span>
+        <h3>{{ t.title }}</h3>
+        <p>{{ t.text }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- AI -->
+<section class="ai" id="ai">
+  <div class="wrap">
+    <h2 class="display h2 bl"><span>{{ ai.title1 }}</span><span class="g">{{ ai.title2 }}</span></h2>
+    <p class="side bl">{{ ai.text }}</p>
+    <div class="ai-grid">
+      {% for w in ai["items"] %}
+      <article class="tile ai-t bl {{ 'big' if loop.index0 < 2 else '' }}" style="--d:{{ (loop.index0 % 2) * 80 }}ms">
+        <span class="tagp raised">n8n · AI agent</span>
+        <div class="ai-img"><img src="{{ w.image }}" alt="{{ w.title }} workflow" loading="lazy"></div>
+        <div class="tile-foot"><h3>{{ w.title }}</h3><span class="mono">{{ '%02d' % loop.index }}</span></div>
+        <p>{{ w.text }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section class="work" id="work">
+  <div class="wrap">
+    <div class="split">
+      <h2 class="display h2 bl"><span>{{ work.title1 }}{% if work.title2 %} <span class="g">{{ work.title2 }}</span>{% endif %}</span></h2>
+      <p class="side bl">{{ work.text }}</p>
+    </div>
+    <div class="board work-board bl">
+      <div class="tabs raised" role="tablist" aria-label="Work categories">
+        <span class="tab-hl" aria-hidden="true"></span>
+        {% for c in work.categories %}<button role="tab" aria-selected="{{ 'true' if loop.first else 'false' }}" data-tab="{{ loop.index0 }}">{{ c.name }}</button>{% endfor %}
+      </div>
+      {% for c in work.categories %}
+      <div class="wgrid" data-panel="{{ loop.index0 }}" {% if not loop.first %}hidden{% endif %}>
+        {% for w in c["items"] %}
+        <a class="wk" href="{{ w.link }}" {% if w.link.startswith('http') %}target="_blank" rel="noopener"{% endif %} style="--d:{{ loop.index0 * 55 }}ms;--r:{{ [-1.2, 0.8, -0.6, 1, -0.9, 0.7][loop.index0 % 6] }}deg">
+          <div class="wk-img"><img src="{{ w.image }}" alt="{{ w.title }}" loading="lazy"></div>
+          <div class="wk-m"><h3>{{ w.title }}</h3><span class="go">{{ w.link_label }} ↗</span></div>
+          <p>{{ w.text }}</p>
+        </a>
+        {% endfor %}
+      </div>
+      {% endfor %}
+      <a class="btn blue more" href="{{ work.more_href }}" target="_blank" rel="noopener">{{ work.more_label }} ↗</a>
+    </div>
+    <p class="mono center clients-t bl">{{ work.clients_title }}</p>
+    <div class="clients">
+      {% for l in work.clients %}<span class="cl raised bl" style="--r:{{ [-6, 4, -3, 7, -5, 3, -7, 5][loop.index0 % 8] }}deg;--d:{{ loop.index0 * 50 }}ms"><img src="{{ l.image }}" alt="{{ l.name }}" loading="lazy"></span>{% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- STARTUPS -->
+<section class="startups" id="startups">
+  <div class="wrap">
+    <div class="split">
+      <h2 class="display h2 bl"><span>{{ startups.title1 }}</span><span class="g">{{ startups.title2 }}</span></h2>
+      <p class="side bl">{{ startups.intro }}</p>
+    </div>
+    <div class="su-grid">
+      {% for s in startups["items"] %}
+      {% if s.link %}<a class="tile su bl" href="{{ s.link }}" target="_blank" rel="noopener" style="--d:{{ (loop.index0 % 3) * 70 }}ms">{% else %}<div class="tile su bl" style="--d:{{ (loop.index0 % 3) * 70 }}ms">{% endif %}
+        <span class="su-logo raised"><img src="{{ s.logo }}" alt="" loading="lazy"></span>
+        <span class="st st-{{ s.status|replace(' ','-') }}"><i></i>{{ s.status }}</span>
+        <h3>{{ s.name }}</h3>
+        <p>{{ s.text }}</p>
+      {% if s.link %}</a>{% else %}</div>{% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- PLAY: draggable board -->
+<section class="play" id="play">
+  <div class="wrap center">
+    <span class="kick raised bl">{{ play.kicker }}</span>
+    <h2 class="display h2 bl"><span>{{ play.title1 }} <span class="g">{{ play.title2 }}</span></span></h2>
+    <p class="sub bl">{{ play.sub }}</p>
+    <div class="board play-board bl">
+      <div class="pb-bar">
+        <span class="mono">books · kind words</span>
+        <button class="tidy raised" aria-pressed="false"><span class="sw"><i></i></span>Tidy up</button>
+      </div>
+      <div class="pile">
+        {% for b in play.books %}
+        <a class="it book" href="{{ b.link }}" target="_blank" rel="noopener" draggable="false" style="--h:{{ [252, 12, 150][loop.index0 % 3] }};--x:{{ [8, 40, 72][loop.index0 % 3] }};--y:{{ [10, 18, 8][loop.index0 % 3] }};--r:{{ [-9, 6, -4][loop.index0 % 3] }}deg">
+          <span class="bk-g">{{ b.genre }}</span><span class="bk-t">{{ b.title.split(':')[0] }}</span><span class="bk-a">Raihan Ahmed</span><span class="bk-buy">Get it on eBay ↗</span>
+        </a>
+        {% endfor %}
+        {% for t in play.testimonials %}
+        <figure class="it note-card" style="--x:{{ [3, 36, 68][loop.index0 % 3] }};--y:{{ [60, 64, 58][loop.index0 % 3] }};--r:{{ [5, -4, 6][loop.index0 % 3] }}deg">
+          <blockquote>“{{ t.quote }}”</blockquote>
+          <figcaption><img src="{{ t.photo }}" alt="" width="30" height="30" loading="lazy" draggable="false"><span><b>{{ t.name }}</b> · {{ t.role }}</span></figcaption>
+        </figure>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WRITING -->
+<section class="writing" id="writing">
+  <div class="wrap">
+    <div class="more-head">
+      <h2 class="display h2 bl"><span>{{ articles.title1 }}</span><span class="g">{{ articles.title2 }}</span></h2>
+      <a class="btn ghost bl" href="{{ articles.more_href or '/articles/' }}">{{ articles.more_label or 'All articles' }} <i>→</i></a>
+    </div>
+    <div class="pgrid">
+      {% for p in latest_posts %}{% set i = loop.index0 %}{% include "_card.html.j2" %}{% endfor %}
+    </div>
+  </div>
+</section>
+
+</main>
+
+{% include "_footer.html.j2" %}
+
+<div class="grain" aria-hidden="true"></div>
+<script src="{{ asset }}site.js" defer></script>
+</body>
+</html>
