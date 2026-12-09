@@ -1,8 +1,4 @@
 {% extends "_layout.html.j2" %}
-{% block meta %}<meta property="article:published_time" content="{{ post.date_iso }}">
-<meta property="article:section" content="{{ post.categories[0] }}">
-<script type="application/ld+json">{{ post.ld|safe }}</script>
-{% endblock %}
 {% block main %}
 <div class="readbar" aria-hidden="true"><i></i></div>
 <article class="post">

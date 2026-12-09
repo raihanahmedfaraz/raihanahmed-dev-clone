@@ -7,7 +7,7 @@ categories:
 image: "/wp-content/uploads/2026/12/ra-cover-ink.png"
 excerpt: "Discover Raihan Ahmed's journey as a digital entrepreneur, SEO expert, and web developer. Learn how Raihan helps businesses and freelancers thrive online."
 read_time: 2
-seo_title: "About Raihan Ahmed - Digital Entrepreneur & Web Development Expert"
+seo_title: "Who Is Raihan Ahmed? Web Developer & Digital Marketer"
 seo_description: "Discover Raihan Ahmed's journey as a digital entrepreneur, SEO expert, and web developer. Learn how Raihan helps businesses and freelancers thrive online."
 ---
 ## About Raihan Ahmed

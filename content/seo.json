@@ -1,0 +1,27 @@
+{
+  "site_url": "https://raihanahmed.dev",
+  "site_name": "Raihan Ahmed",
+  "title_suffix": " – Raihan Ahmed",
+  "default_image": "/wp-content/uploads/2026/12/ra-og.png",
+  "twitter_handle": "@imraihanahmed",
+  "locale": "en_US",
+  "noindex_date_archives": true,
+  "google_verification": "",
+  "bing_verification": "",
+  "person": {
+    "name": "Raihan Ahmed",
+    "job_title": "Entrepreneur, Full Stack Developer & Growth Strategist",
+    "description": "Raihan Ahmed builds high-converting websites, runs SEO and paid growth, and automates busywork with n8n and AI agents for founders worldwide.",
+    "city": "Dhaka",
+    "country": "BD",
+    "email": "",
+    "knows_about": ["Web development", "SEO", "Digital marketing", "Marketing automation", "n8n", "WordPress", "Entrepreneurship", "Mentoring"]
+  },
+  "categories": [
+    { "name": "Freelancing", "description": "Practical notes on winning clients, pricing and staying sane as a freelancer, from Raihan Ahmed." },
+    { "name": "Self Improvement", "description": "Focus, discipline and deep work for people who build things, written by Raihan Ahmed." },
+    { "name": "SEO", "description": "SEO strategies for startups and small businesses: rank, get found and turn search traffic into customers." },
+    { "name": "Programming", "description": "Programming and career notes from an engineer turned full stack developer, by Raihan Ahmed." },
+    { "name": "Web Development", "description": "Web development guides on fast, high-converting websites for startups and growing brands, by Raihan Ahmed." }
+  ]
+}
